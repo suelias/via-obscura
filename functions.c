@@ -5,6 +5,9 @@
 #include <signal.h>
 #include <string.h>//manupulation of chars and strings
 
+#define BARRIER '#'
+
+
 
 //---------------------------Game Setup (and close)------------------------------
 /*
