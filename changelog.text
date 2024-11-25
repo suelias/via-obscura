@@ -1,5 +1,20 @@
-Elias 25.11, 16:30
-    Ich hab die gameSetup() methode gemacht die das terminal in den spielmode setzen soll aber noch nciht fertig ist
-    weil die aber dafür sorgt dass das terminal dann komplett useless wird hab ich einen gegenspieler gemacht.
-    gameEnd() setzt alles wieder zurück und terminal wieder normal nutzbar.
-    und eine paint function will sie aber in zukunft in draw umbenennen.
+Elias 25.11, 19:00
+    Ich hab die gameSetup() Methode erstellt die das Terminal umwandelt in in ein leeres Feld,
+    das nicht mehr auf userinputs reagiert. 
+
+    Um aus dem Zustand wieder zurück zu kommen und wieder ein normales Terminal zu bekommen habe ich die 
+    gameEnd() Methode erstellt. Quasi der Gegenspieler zu gameSetup().
+
+    Dann habe ich noch die drawGame() Methode erstellt, die Spielfelder aus dateien heraus printen kann.
+    Zum testen habe ich eine lev1.txt und eine lev2.txt erstellt. 
+
+    Um alles für dich übersichtlich zu gestalten habe ich die main so geschrieben dass wenn du sie ausführst du 
+    für 5 Sekunden ein "Spielterminal" siehst in dem das lev1.txt Spielfeld gedrawed wurde.
+    Danach ist das Terminal wieder normal.
+
+    Da die MAKEFILE noch nicht funktioniert so kannst dus ausführen: 
+    
+    gcc main.c functions.c -o main -lncurses
+    ./main
+    
+
