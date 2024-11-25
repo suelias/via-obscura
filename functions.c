@@ -41,59 +41,40 @@ void gameEnd() {
 
 
 
-void draw() {
-    clear(); // clear the screen
+void drawGame() {
+    clear();                            //clear the screen
 
-    // Example map
-    FILE* fp = fopen("lev1.txt", "r");
-    if(fp == NULL)
+    FILE* fp = fopen("lev1.txt", "r");  //open file
+
+    if(fp == NULL)                      //check if open file was a succsess
     {
-        mvprintw(0,0,"Error");
-        refresh();
-        return;
-    }
-    char c;
-    int z = 0;
-    int s = 0;
-    while (fgetc(fp)!=EOF)
-    {
-        if(fgetc(fp) == 'n')
+        mvprintw(0,0,"Error");          //print at top left cornor "Error" (mvprintw explained a few lines down)
+        refresh();                      //refresh to show changes
+        return;                         //end
+    }   
+
+
+
+    char c;                             //the current char
+    int z = 0;                          //zeilen counter
+    int s = 0;                          //spalten counter
+
+
+    while ((c = fgetc(fp))!=EOF)        //do it as long as u get chars 
+    {                                   //c=fgetc(fp) because every time u do fgetc(fp) the next time u get the next char
+                                        //so we just change the char to the next at the beginn of the procedure
+        if(c == '\n')                   //if Zeilenumbruch then no print just z +1 and s back to zero
         {
             z++;
             s=0;
-            fgetc(fp);
-        }else
+            
+        }else                           //mvprintw is a print method of ncurses the u can print at a curse position (for example position (0,0) is the top left corner)
         {
-            mvprintw(z,s++,"%c",fgetc(fp));
+            mvprintw(z,s++,"%c",c);     //if no Zeilenumbruch then print at curser position z, s (s+1 after the print) %c and the char for that is c
         }
     }
-    fclose(fp);
-
-    
-
-
-/*
-
-    char *map[] = {
-        "   ####   ",
-        "   ####   ",
-        "   #  #   ",
-        "   #  #   ",
-        "####  ####",
-        "#  #  #  #",
-        "##########"
-    };
-
-    int rows = sizeof(map) / sizeof(map[0]);
-    int cols = strlen(map[0]);
-
-    for (int i = 0; i < rows; i++) {
-        mvprintw(i, 0, "%s", map[i]);
-    }
-
-    */
-
-    refresh(); // refresh the screen to show changes
+    fclose(fp);                         //close doc 
+    refresh();                          //refresh the screen to show changes
 }
 
 //-----------------------------------------------------------------------

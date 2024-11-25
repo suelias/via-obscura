@@ -2,5 +2,5 @@
 #define MAIN_H
 void gameSetup();
 void gameEnd();
-void paint();
+void drawGame();
 #endif
