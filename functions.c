@@ -7,11 +7,20 @@
 
 
 
-void game_setup()
+void gameSetup()
 {
     initscr();  //starts ncruses-Mode
     cbreak();   //schaltet zeilenpuffer aus
     noecho();   //kein visuelles Feedback auf tastaturinput
     keypad(stdscr, 1); //stdscr ist das Window (bei uns standartscreen) auf true gestezt für keypad also keys können im standart screen eingelesen werden
     timeout(100000); //timeout für eingabe. in ms
+    curs_set(0); //curser wird auf null gesetzt 
+}
+void gameEnd() {
+    nocbreak(); // re-enable line buffering
+    echo();     // re-enable echo
+    keypad(stdscr, FALSE); // disable keypad input for stdscr
+    timeout(-1); // disable input timeout
+    curs_set(1); // show cursor
+    endwin();    // ends ncurses mode
 }

@@ -16,7 +16,8 @@
 int main()
 {
     printf("HI");
-    game_setup();
+    gameSetup();
+    gameEnd();
     return 0;
 }
 
