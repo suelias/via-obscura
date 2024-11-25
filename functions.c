@@ -7,6 +7,14 @@
 
 
 //---------------------------Game Setup (and close)------------------------------
+/*
+Es fehlt noch die ermittlung der 
+windowgröße umd das "Spielfeld" daran anzupassen.
+fraglich inwieweit umsetzbar weil map ja durch die 
+spielfeldgröße vorgegeben ist und nicht 
+durch die windowgröße.
+*/
+
 void gameSetup()
 {
     initscr();  //starts ncruses-Mode
@@ -25,4 +33,33 @@ void gameEnd() {
     endwin();    // ends ncurses mode
 }
 
-//-------------------------------------------------------------------------------
+
+//----------------------paint Gamefield-----------------------------------------------------
+
+
+
+void paint() {
+    clear(); // clear the screen
+
+    // Example map
+    char *map[] = {
+        "   ####   ",
+        "   ####   ",
+        "   #  #   ",
+        "   #  #   ",
+        "####  ####",
+        "#  #  #  #",
+        "##########"
+    };
+
+    int rows = sizeof(map) / sizeof(map[0]);
+    int cols = strlen(map[0]);
+
+    for (int i = 0; i < rows; i++) {
+        mvprintw(i, 0, "%s", map[i]);
+    }
+
+    refresh(); // refresh the screen to show changes
+}
+
+//-----------------------------------------------------------------------

@@ -6,10 +6,7 @@
 #include <string.h>//manupulation of chars and strings
 
 
-
-
-
-
+#include <unistd.h> //sleep for elias thanks nur vorrübergehend!
 
 
 //----------------------- MAIN ------------------------------------------
@@ -17,6 +14,8 @@ int main()
 {
     printf("HI");
     gameSetup();
+    paint();
+    sleep(5);
     gameEnd();
     return 0;
 }
