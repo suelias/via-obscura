@@ -41,10 +41,39 @@ void gameEnd() {
 
 
 
-void paint() {
+void draw() {
     clear(); // clear the screen
 
     // Example map
+    FILE* fp = fopen("lev1.txt", "r");
+    if(fp == NULL)
+    {
+        mvprintw(0,0,"Error");
+        refresh();
+        return;
+    }
+    char c;
+    int z = 0;
+    int s = 0;
+    while (fgetc(fp)!=EOF)
+    {
+        if(fgetc(fp) == 'n')
+        {
+            z++;
+            s=0;
+            fgetc(fp);
+        }else
+        {
+            mvprintw(z,s++,"%c",fgetc(fp));
+        }
+    }
+    fclose(fp);
+
+    
+
+
+/*
+
     char *map[] = {
         "   ####   ",
         "   ####   ",
@@ -61,6 +90,8 @@ void paint() {
     for (int i = 0; i < rows; i++) {
         mvprintw(i, 0, "%s", map[i]);
     }
+
+    */
 
     refresh(); // refresh the screen to show changes
 }

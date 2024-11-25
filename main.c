@@ -14,7 +14,7 @@ int main()
 {
     printf("HI");
     gameSetup();
-    paint();
+    draw();
     sleep(5);
     gameEnd();
     return 0;
