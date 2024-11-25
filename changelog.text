@@ -2,3 +2,4 @@ Elias 25.11, 16:30
     Ich hab die gameSetup() methode gemacht die das terminal in den spielmode setzen soll aber noch nciht fertig ist
     weil die aber dafür sorgt dass das terminal dann komplett useless wird hab ich einen gegenspieler gemacht.
     gameEnd() setzt alles wieder zurück und terminal wieder normal nutzbar.
+    und eine paint function will sie aber in zukunft in draw umbenennen.
