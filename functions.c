@@ -6,7 +6,7 @@
 #include <string.h>//manupulation of chars and strings
 
 
-
+//---------------------------Game Setup (and close)------------------------------
 void gameSetup()
 {
     initscr();  //starts ncruses-Mode
@@ -24,3 +24,5 @@ void gameEnd() {
     curs_set(1); // show cursor
     endwin();    // ends ncurses mode
 }
+
+//-------------------------------------------------------------------------------
