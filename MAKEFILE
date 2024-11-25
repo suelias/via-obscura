@@ -1,0 +1,16 @@
+.PHONY: compile test clean
+
+compile: main
+
+main: main.o
+    gcc main.o -o main
+
+main.o: main.c main.h
+    gcc -c main.c -o main.o
+
+test: test_functions.c
+    gcc -o test test_functions.c
+
+clean:
+    rm -f main main.o test
+
