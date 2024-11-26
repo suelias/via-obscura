@@ -26,7 +26,8 @@ void gameSetup()
     keypad(stdscr, 1);                  //stdscr ist das Window (bei uns standartscreen) auf true gestezt für keypad also keys können im standart screen eingelesen werden
     timeout(100000);                    //timeout für eingabe. in ms
     curs_set(0);                        //curser wird auf null gesetzt 
-    drawGame();
+
+    
 }
 void gameEnd() {
     nocbreak();                         // re-enable line buffering
@@ -42,10 +43,10 @@ void gameEnd() {
 
 
 
-void drawGame() {
+void drawGame(int *startX, int *startY) {
     clear();                            //clear the screen
 
-    FILE* fp = fopen("lev2.txt", "r");  //open file
+    FILE* fp = fopen("lev1.txt", "r");  //open file
 
     if(fp == NULL)                      //check if open file was a succsess
     {
@@ -59,7 +60,7 @@ void drawGame() {
     char c;                             //the current char
     int z = 0;                          //zeilen counter
     int s = 0;                          //spalten counter
-
+    int foundStart = 0;                 //foundStart works as boolean, if true -> position in board where charakter starts found
 
     while ((c = fgetc(fp))!=EOF)        //do it as long as u get chars 
     {                                   //c=fgetc(fp) because every time u do fgetc(fp) the next time u get the next char
@@ -69,13 +70,25 @@ void drawGame() {
             z++;
             s=0;
             
-        }else                           //mvprintw is a print method of ncurses the u can print at a curse position (for example position (0,0) is the top left corner)
-        {
-            mvprintw(z,s++,"%c",c);     //if no Zeilenumbruch then print at curser position z, s (s+1 after the print) %c and the char for that is c
+        }else   { 
+            if(foundStart != 1 && c == ' ') //finds first free spot in board
+            {
+                *startX = z;
+                *startY = s;
+                foundStart = 1;
+            }                           
+            mvprintw(z,s++,"%c",c);     // WAS IST DAS?! -Johannes
         }
     }
     fclose(fp);                         //close doc 
     refresh();                          //refresh the screen to show changes
 }
 
-//-----------------------------------------------------------------------
+//-------------------------------draw Charakter----------------------------------------
+
+void drawCharakter(int x, int y, char symbol)
+{
+    move(x,y); //brings cursor to position x,y
+    addch(symbol); //add symbol to position of cursor
+    refresh(); //refreshes display for charakter movement
+}

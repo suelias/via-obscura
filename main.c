@@ -14,6 +14,10 @@ int main()
 {
     printf("HI");
     gameSetup();
+
+    int startX, startY; //starting positon of charakter
+    drawGame(&startX, &startY); //adress of starting positon is handed over to drawGame() as two pointer
+    drawCharakter(startX,startY,'@'); //draw charakter at top left free spot
     sleep(5);
     gameEnd();
     return 0;

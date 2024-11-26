@@ -26,4 +26,20 @@ Elias 25.11, 19:00
     make compile -> nur kompilieren
     make clean -> .o Datein löschen
     
+    Habe eine drawCharakter()-Methode erstellt.
+
+    Ich habe die drawGame()-Methode aus gameSetUp() entfernt! Unnötig das ineinander aufzurufen.
+    Außerdem habe ich sie wie folgt angepasst:
+
+    ich übergebe drawGame zwei pointer. diese repräsentieren die starting position vom Spieler.
+    Pointer zeigen auf Adresse von zwei Ints -> in draw game wird oberste linke freie Ecke ermittelt -> 
+    pointer ändern wert an Adresse -> die Werte werden drawCharakter übergeben -> drawCharakter zeichnet an
+    oberste linker Stelle im Board ein '@'-Zeichen. 
+
+    Funktoniert für beide Level.
+
+   
+
+
+
 
