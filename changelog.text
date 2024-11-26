@@ -52,7 +52,7 @@ Elias 26.11, 13:11
     
     int getTerminalSizey(void);                         //            "
    
-
+    used it to draw the gamepitch in the middle of the screen.
 
 
 
