@@ -1,12 +1,36 @@
 -Farben der chars anpassen (je nach dem welche es sind) Playercolor, startcolor, keycolor...
--Select level screen (print and selector)
+-keyinput(arrows) einlesen
+-start screen selection möglich machen
+-spieler bewegbar machen
+-
+-...
 -
 -
 -
--game over screen (print)
 -
 -
--
+MACHT ES SINN DIE HEADER AUFZUSPLITTEN??? sind shcon bei 200 zeilen
+Wenn ja wie braucht ja system
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

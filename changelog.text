@@ -55,4 +55,16 @@ Elias 26.11, 13:11
     used it to draw the gamepitch in the middle of the screen.
 
 
+    ich hab printfuntion mit animationsmöglichkeit und der möglichkeit zentriert zu printen erstellt.
+    void printAtHight(char* Text, int higth, int xpos, int animation);
+    
+    Man kann aber auch einfach sagen Printe "Text" an x,y und dann wird das an x,y geprintet.
+
+
+    Startscreen wurde damit erstellt aber noch ohne funktion.
+    void printStartScreen(); 
+
+    kommentare und ein bisschen aufgeräumt.
+
+
 

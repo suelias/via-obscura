@@ -11,4 +11,17 @@ int getMapSizex(char* filename);                            //get the x size of 
 int getMapSizey(char* filename);                            //            "
 int getTerminalSizex(void);                                 //get the x size of the terminal
 int getTerminalSizey(void);                                 //            "
+void printAtHight(char* Text, int higth, int xpos, int animation);         //prints a Text (just oneliner) at the hight u want an xcoord with nice animation (if xcoord <0 then in the center)
+void printStartScreen();                                    //prints the startscreen
+
+
+
+struct Leveldat                                             //simplyfies way to store level information
+{
+    char* name;
+    char* filename;
+    char* highscorefilename;
+};
+
+
 #endif

@@ -12,14 +12,16 @@
 //----------------------- MAIN ------------------------------------------
 int main()
 {
-    printf("HI");
-    gameSetup();
+    printf("i like switsches");                               //i dont know  its a no brainer 
+    gameSetup();                                //starts game
 
     int startX, startY;                         //starting positon of charakter
+    printStartScreen();                         //prints startscreen
+    sleep(5);
     drawGame(&startX, &startY,"lev2.txt");      //adress of starting positon is handed over to drawGame() as two pointer (and doc name of lev)
     drawCharakter(startX,startY,'@');           //draw charakter at top left free spot
     sleep(5);
-    gameEnd();
+    gameEnd();                                  //ends game
     return 0;
 }
 
