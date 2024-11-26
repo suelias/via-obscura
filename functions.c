@@ -45,7 +45,7 @@ void gameEnd() {
 void drawGame() {
     clear();                            //clear the screen
 
-    FILE* fp = fopen("lev1.txt", "r");  //open file
+    FILE* fp = fopen("lev2.txt", "r");  //open file
 
     if(fp == NULL)                      //check if open file was a succsess
     {

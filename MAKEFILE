@@ -1,16 +1,18 @@
-.PHONY: compile test clean
+.PHONY: compile test clean run
 
 compile: main
 
-main: main.o
-    gcc main.o -o main
+clean:
+	rm -f *.o main
+
+main: main.o functions.o
+	gcc main.o functions.o -o main -lncurses
 
 main.o: main.c main.h
-    gcc -c main.c -o main.o
+	gcc -c main.c -o main.o
 
-test: test_functions.c
-    gcc -o test test_functions.c
+functions.o: functions.c main.h
+	gcc -c functions.c -o functions.o
 
-clean:
-    rm -f main main.o test
-
+run: compile
+	./main

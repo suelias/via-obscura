@@ -16,5 +16,14 @@ Elias 25.11, 19:00
     
     gcc main.c functions.c -o main -lncurses
     ./main
+
+
+    Johannes 26.11, 10:40
+
+    makefile läuft :)
+
+    make run -> komiliert und führt aus
+    make compile -> nur kompilieren
+    make clean -> .o Datein löschen
     
 
