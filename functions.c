@@ -64,7 +64,7 @@ void drawGame(int *startX, int *startY) {
 
     while ((c = fgetc(fp))!=EOF)        //do it as long as u get chars 
     {                                   //c=fgetc(fp) because every time u do fgetc(fp) the next time u get the next char
-                                        //so we just change the char to the next at the beginn of the procedure
+        //8=====D//                     //so we just change the char to the next at the beginn of the procedure
         if(c == '\n')                   //if Zeilenumbruch then no print just z +1 and s back to zero
         {
             z++;
@@ -77,7 +77,7 @@ void drawGame(int *startX, int *startY) {
                 *startY = s;
                 foundStart = 1;
             }                           
-            mvprintw(z,s++,"%c",c);     // WAS IST DAS?! -Johannes
+            mvprintw(z,s++,"%c",c);     // at the "coords" z and s you print "%c" (a char) and what char u ask, the char c! siu
         }
     }
     fclose(fp);                         //close doc 
@@ -88,7 +88,7 @@ void drawGame(int *startX, int *startY) {
 
 void drawCharakter(int x, int y, char symbol)
 {
-    move(x,y); //brings cursor to position x,y
-    addch(symbol); //add symbol to position of cursor
-    refresh(); //refreshes display for charakter movement
+    move(x,y);                          //brings cursor to position x,y
+    addch(symbol);                      //add symbol to position of cursor
+    refresh();                          //refreshes display for charakter movement
 }

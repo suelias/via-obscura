@@ -1,5 +1,9 @@
--Farben der chars anpassen
+-Spielfeld immer in die MItte des Bildschirms printen lassen
+-Farben der chars anpassen (je nach dem welche es sind) Playercolor, startcolor, keycolor...
 -Select level screen (print and selector)
+-
+-
+-
 -game over screen (print)
 -
 -
