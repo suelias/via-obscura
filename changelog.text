@@ -18,7 +18,7 @@ Elias 25.11, 19:00
     ./main
 
 
-    Johannes 26.11, 10:40
+Johannes 26.11, 10:40
 
     makefile läuft :)
 
@@ -38,6 +38,19 @@ Elias 25.11, 19:00
 
     Funktoniert für beide Level.
 
+
+Elias 26.11, 13:11
+
+    MAKEFILE läuft bei mir nicht :( aber egal kann ich mit leben
+    hab folgende Methoden erstellt die später die arbeit erleichtern sollen: (bisher noch nicht eingebettet)
+    
+    int getMapSizex(char* filename);                    //get the x size of a map in a file
+    
+    int getMapSizey(char* filename);                    //            "
+    
+    int getTerminalSizex(void);                         //get the x size of the terminal
+    
+    int getTerminalSizey(void);                         //            "
    
 
 

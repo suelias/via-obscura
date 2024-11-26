@@ -62,6 +62,7 @@ void drawGame(int *startX, int *startY) {
     int s = 0;                          //spalten counter
     int foundStart = 0;                 //foundStart works as boolean, if true -> position in board where charakter starts found
 
+
     while ((c = fgetc(fp))!=EOF)        //do it as long as u get chars 
     {                                   //c=fgetc(fp) because every time u do fgetc(fp) the next time u get the next char
         //8=====D//                     //so we just change the char to the next at the beginn of the procedure
@@ -92,3 +93,61 @@ void drawCharakter(int x, int y, char symbol)
     addch(symbol);                      //add symbol to position of cursor
     refresh();                          //refreshes display for charakter movement
 }
+
+//-----------------------------------getMapsize-----------------------------------------
+
+
+int getMapSizex(char* filename)         //input == filename;
+{
+FILE* fp =fopen(filename, "r");         //open file
+
+if(fp == NULL)                          //safety check
+{
+    return 0;
+}
+
+int xcoord=0;                           
+while(fgetc(fp)!='\n')                  //count until u get the first \n
+{
+    xcoord++;
+}
+fclose(fp);                             //close doc IMPORTANT
+return xcoord;
+}
+
+int getMapSizey(char* filename)         //same as top
+{
+FILE* fp =fopen(filename, "r");
+
+if(fp == NULL)                          //safety check
+{
+    return 0;
+}
+
+int ycoord=1;                           //if ycoord = O, we wouldnt count the last row
+char c;
+while((c=fgetc(fp))!=EOF)               //go through until end of doc
+{
+    if(c=='\n')                         //just count if u gat a \n
+    {
+        ycoord++;
+    }
+    
+}
+fclose(fp);                             //close doc
+return ycoord;
+}
+
+//--------------------------------------getTerminalSize-------------------------------------
+
+int getTerminalSizex(void)              //the getmax is a method frome ncurses and tells u the max x or y coord of the window
+{                                       //in our case the standartscreen.
+    return getmaxx(stdscr);             //get x
+}
+
+int getTerminalSizey(void)
+{
+    return getmaxy(stdscr);             //get y
+}
+
+//------------------------------------------------------------------------------------------
