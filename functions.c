@@ -29,6 +29,7 @@ void gameSetup()
 
     
 }
+
 void gameEnd() {
     nocbreak();                         // re-enable line buffering
     echo();                             // re-enable echo
