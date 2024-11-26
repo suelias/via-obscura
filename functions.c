@@ -33,7 +33,7 @@ void gameSetup()
 void gameEnd() {
     nocbreak();                         // re-enable line buffering
     echo();                             // re-enable echo
-    keypad(stdscr, FALSE);              // disable keypad input for stdscr
+    keypad(stdscr, 0);                  // disable keypad input for stdscr
     timeout(-1);                        // disable input timeout
     curs_set(1);                        // show cursor
     endwin();                           // ends ncurses mode
@@ -44,10 +44,12 @@ void gameEnd() {
 
 
 
-void drawGame(int *startX, int *startY) {
+void drawGame(int *startX, int *startY, char* levname) {
     clear();                            //clear the screen
 
-    FILE* fp = fopen("lev1.txt", "r");  //open file
+
+
+    FILE* fp = fopen(levname, "r");     //open file
 
     if(fp == NULL)                      //check if open file was a succsess
     {
@@ -57,11 +59,16 @@ void drawGame(int *startX, int *startY) {
     }   
 
 
+    int mapsizex = getMapSizex(levname);                    //get values.
+    int mapsizey = getMapSizey(levname);
+    int terminalsizex = getTerminalSizex();
+    int terminalsizey = getTerminalSizey();
 
-    char c;                             //the current char
-    int z = 0;                          //zeilen counter
-    int s = 0;                          //spalten counter
-    int foundStart = 0;                 //foundStart works as boolean, if true -> position in board where charakter starts found
+
+    char c;                                                 //the current char
+    int z = (int)((terminalsizey/2)-mapsizey/2);            //zeilen start (middle of terminal - half of the map lenght)
+    int s = (int)((terminalsizex/2)-mapsizex/2);            //spalten start
+    int foundStart = 0;                                     //foundStart works as boolean, if true -> position in board where charakter starts found
 
 
     while ((c = fgetc(fp))!=EOF)        //do it as long as u get chars 
@@ -70,7 +77,7 @@ void drawGame(int *startX, int *startY) {
         if(c == '\n')                   //if Zeilenumbruch then no print just z +1 and s back to zero
         {
             z++;
-            s=0;
+            s=(int)((terminalsizex/2)-mapsizex/2);      //start at the s coord we calculated a few lines up
             
         }else   { 
             if(foundStart != 1 && c == ' ') //finds first free spot in board
@@ -85,6 +92,9 @@ void drawGame(int *startX, int *startY) {
     fclose(fp);                         //close doc 
     refresh();                          //refresh the screen to show changes
 }
+
+
+
 
 //-------------------------------draw Charakter----------------------------------------
 

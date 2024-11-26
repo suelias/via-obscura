@@ -16,7 +16,7 @@ int main()
     gameSetup();
 
     int startX, startY;                         //starting positon of charakter
-    drawGame(&startX, &startY);                 //adress of starting positon is handed over to drawGame() as two pointer
+    drawGame(&startX, &startY,"lev1.txt");      //adress of starting positon is handed over to drawGame() as two pointer (and doc name of lev)
     drawCharakter(startX,startY,'@');           //draw charakter at top left free spot
     sleep(5);
     gameEnd();
