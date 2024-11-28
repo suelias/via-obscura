@@ -88,9 +88,7 @@ void drawGame(int *startX, int *startY, char* levname) {
 void drawCharakter(int x, int y, char symbol)
 {
     move(x,y);                          //brings cursor to position x,y
-    attron(COLOR_PAIR(2));              //prints yellow on black backgorund
     addch(symbol);                      //add symbol to position of cursor
-    attroff(COLOR_PAIR(2));             //print normal again
     refresh();                          //refreshes display for charakter movement
 }
 
