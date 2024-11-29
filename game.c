@@ -5,7 +5,7 @@
 #include "header_files/maze.h"
 #include "header_files/utils.h"
 
-void game_Setup() {
+void gameSetup() {
     initscr();                          //
     cbreak();                           //
     noecho();                           //
@@ -16,7 +16,7 @@ void game_Setup() {
     keypad(stdscr, TRUE);
 }
 
-void game_End() {
+void gameEnd() {
     nocbreak();                         // 
     echo();                             //
     keypad(stdscr, 0);                  // 
@@ -27,7 +27,7 @@ void game_End() {
     keypad(stdscr, FALSE);
 }
 
-void draw_Game(int *startX, int *startY, char* levname) {
+void drawGame(int *startX, int *startY, char* levname) {
     clear();
 
     //char filepath[256];
