@@ -2,22 +2,30 @@
 #include "header_files/player.h"
 #include "header_files/utils.h"
 
-void drawCharakter(int x, int y, char symbol) {
-    move(x, y);
-    addch(symbol);
+void drawCharakter(Player *player) {
+    move(player->x, player->y);
+    addch(player->symbol);
     refresh();
 }
 
-void handle_input(char move)
+void handle_input(Player *player,char move)
 {
     if(is_valid_move(move))
     {
         switch (move)
         {
         case 'u':
-            //move(player.x++,player.y);
+            player->x++;
             break;
-        
+        case 'd':
+            player->x--;
+            break;
+        case 'r':
+            player->y++;
+            break;
+        case 'l':
+            player->y--;
+            break;
         default:
             break;
         }

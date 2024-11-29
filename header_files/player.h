@@ -7,7 +7,7 @@ typedef struct {
     char symbol;
 } Player;
 
-void drawCharakter(int x, int y, char symbol); // Zeichnet den Charakter
-void handle_input(char move);
+void drawCharakter(Player *player); // Zeichnet den Charakter
+void handle_input(Player *player, char move);
 int is_valid_move(char input);
 #endif // PLAYER_H
