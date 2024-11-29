@@ -3,35 +3,36 @@
 #include "header_files/utils.h"
 
 void drawCharakter(Player *player) {
-    move(player->x, player->y);
+    move(player->y, player->x); 
     addch(player->symbol);
     refresh();
 }
 
-void handle_input(Player *player, int move)
+void handle_input(Player *player, int input)
 {
-    move(player->x, player->y);
-    addch(' ');
     
-    if(is_valid_move(move))
+    move(player->y, player->x); 
+    addch(' ');
+
+    if(is_valid_move(input))
     {
-        switch (move)
+        switch (input)
         {
         case KEY_UP:
-            player->x++;
+            player->y--; 
             break;
         case KEY_DOWN:
-            player->x--;
-            break;
-        case KEY_RIGHT:
-            player->y++;
+            player->y++; 
             break;
         case KEY_LEFT:
-            player->y--;
+            player->x--; 
+            break;
+        case KEY_RIGHT:
+            player->x++; 
             break;
         default:
             break;
         }
     }
+    drawCharakter(player);
 }
-

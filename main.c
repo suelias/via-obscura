@@ -17,11 +17,11 @@
 //----------------------- MAIN ------------------------------------------
 int main()
 {
-    char* levelname = "lev2.txt";
+    char* levelname = "lev1.txt";
     int playerX, playerY; 
     int inputkey;
 
-    int ihateJohannes = 0;
+  /*  int ihateJohannes = 0;
     if(ihateJohannes == 1)
     {
          
@@ -36,7 +36,7 @@ int main()
         sleep(5);
         gameEnd();                                  //ends game
         return 0;
-    }
+    }*/
 
     Player player = {playerX, playerY, '@'};
     
@@ -44,36 +44,34 @@ int main()
     drawGame(&playerX,&playerY,levelname);
     drawCharakter(&player);
     bool running = true;
+    bool check = true;
 
     while(running)
     {
         inputkey = getch();
-        if(inputkey != ERR)
+        if(inputkey != ERR && check)
         {
+            check = false;
             switch(inputkey)
             {
-            case KEY_ENTER:
+            case 10:
                 running = false;
                 break;
             case KEY_UP:
-                handle_input(&player, inputkey);
-                break;
-            case KEY_DOWN:
-                handle_input(&player, inputkey);
-                break;  
-            case KEY_LEFT:
-                handle_input(&player, inputkey);
-                break;  
+            case KEY_DOWN: 
+            case KEY_LEFT:  
             case KEY_RIGHT:
                 handle_input(&player, inputkey);
                 break;    
             default:
                 break;
             }
+        }else 
+        {
+            check = true;
         }
-        usleep(100000);
+        usleep(10000);
     }
-
     gameEnd();
     return 0;
 }
