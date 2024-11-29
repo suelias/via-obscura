@@ -32,7 +32,7 @@ int main()
         printStartScreen();                         //prints startscreen
         sleep(5);
         drawGame(&playerX, &playerY,"lev2.txt");      //adress of starting positon is handed over to drawGame() as two pointer (and doc name of lev)
-        drawCharakter(playerX,playerY,'@');           //draw charakter at top left free spot
+        drawCharakter(&player);           //draw charakter at top left free spot
         sleep(5);
         gameEnd();                                  //ends game
         return 0;
@@ -42,7 +42,7 @@ int main()
     
     gameSetup();
     drawGame(&playerX,&playerY,levelname);
-    drawCharakter(playerX,playerY,'@');
+    drawCharakter(&player);
     bool running = true;
 
     while(running)
