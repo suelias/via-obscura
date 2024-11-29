@@ -21,7 +21,7 @@ int main()
     int playerX, playerY; 
     int inputkey;
 
-    int ihateJohannes = 1;
+    int ihateJohannes = 0;
     if(ihateJohannes == 1)
     {
          
@@ -57,7 +57,16 @@ int main()
                 break;
             case KEY_UP:
                 handle_input(&player, inputkey);
+                break;
+            case KEY_DOWN:
+                handle_input(&player, inputkey);
                 break;  
+            case KEY_LEFT:
+                handle_input(&player, inputkey);
+                break;  
+            case KEY_RIGHT:
+                handle_input(&player, inputkey);
+                break;    
             default:
                 break;
             }
