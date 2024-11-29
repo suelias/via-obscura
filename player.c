@@ -8,7 +8,7 @@ void drawCharakter(Player *player) {
     refresh();
 }
 
-void handle_input(Player *player,short move)
+void handle_input(Player *player,int move)
 {
     move(player->x, player->y);
     addch(' ');

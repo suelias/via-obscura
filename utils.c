@@ -9,7 +9,7 @@ int getTerminalSizey(void) {
    return getmaxy(stdscr);     
 }
 
-int is_valid_move(char input)
+int is_valid_move(int input)
 {
     switch (input)
     {
