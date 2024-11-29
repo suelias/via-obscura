@@ -18,10 +18,13 @@ int is_valid_move(int input)
         break;
     case KEY_DOWN:
         return 1;
+        break;
     case KEY_RIGHT:
         return 1;
+        break;
     case KEY_LEFT:
         return 1;
+        break;
     default:
         return 0;
         break;
