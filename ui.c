@@ -1,0 +1,65 @@
+#include <ncurses.h>
+#include <string.h>
+#include "../header_files/ui.h"
+#include "../header_files/utils.h"
+#include <unistd.h>  
+
+void printAtHight(char* Text, int y, int xpos, int animation)   //animation ==> boolean (1=true) | y = ycoords | Text = text u wanna print
+{                                                               //xpos = xpos of print but if xpos == -1 than print in the center of the terminal
+    char* c = Text;                                             //c is initialized extra so that it can be moved and set back to text
+    int x;                                                      //is going to be the x coord
+
+    if(xpos == -1)                                              //if -1 then it should be printed in the middle of the terminal
+    {
+        int charcount = 0;                                      //We count all the chars to determine at which point we have to start 
+        while (*c != '\0')                                      //printing in the console so that it is really in the middle
+        {
+            charcount++;
+            c++;
+        }
+        x = (int)((getTerminalSizex()/2)-charcount/2);          //we set x to the middle of console - half of the text
+
+
+    }else if (xpos > 0 && xpos <getTerminalSizex())             //if xpos is in range it makes sense and we set x to xpos
+    {
+        x = xpos;
+    }else                                                       //else we have an error
+    {
+        return;
+    }
+    
+
+    move(y,x);                                                  //move curser to x,y (move is a function of ncurses)
+
+    c = Text;                                                   //c is set back to the first char of Array
+    while (*c != '\0') {
+        addch(*c);                                              //prints char on witch c points at the current curserposition and 
+//                                                              //shifts curser one to the rigth(addch is function of ncurses)
+        c++;                                                    //pointer c is shifted to the next char
+
+
+        if(animation==1)                                        //if "animationmode" is true --> drawing effect
+        {
+            usleep((int)(30000));                               //wait to get drawingeffect
+        }
+        refresh();                                              //refresh to refresh
+    }
+}
+
+void printStartScreen()
+{
+    struct Leveldat level1;                             //struct for level1
+    level1.name = "Level 1";                            
+    level1.filename = "lev1.txt";
+
+    struct Leveldat level2;                             //struct for level2
+    level2.name = "Level 2";
+    level2.filename = "lev2.txt";
+
+    
+    printAtHight("Via Obscura - Der dunkle Weg",(int)getTerminalSizey()/4,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title (via...)
+    usleep((int)(300000));                                                          //wait
+    printAtHight(level1.name,(int)getTerminalSizey()/2,-1,0);                       //print in the middle (x and y middle) without animation level1.name
+    usleep((int)(300000));                                                          //wait
+    printAtHight(level2.name,(int)getTerminalSizey()/2+2,-1,0);                     //print in the middle (2 lines under prev lev) without animation level2.name
+}

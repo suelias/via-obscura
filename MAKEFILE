@@ -5,14 +5,26 @@ compile: main
 clean:
 	rm -f *.o main
 
-main: main.o functions.o
-	gcc main.o functions.o -o main -lncurses
+main: main.o player.o maze.o ui.o game.o utils.o
+	gcc main.o player.o maze.o ui.o game.o utils.o -o main -lncurses
 
-main.o: main.c main.h
-	gcc -c main.c -o main.o
+main.o: main.c header_files/main.h
+	gcc -c main.c -o main.o -Iheader_files
 
-functions.o: functions.c main.h
-	gcc -c functions.c -o functions.o
+player.o: player.c header_files/player.h
+	gcc -c player.c -o player.o -Iheader_files
+
+maze.o: maze.c header_files/maze.h
+	gcc -c maze.c -o maze.o -Iheader_files
+
+ui.o: ui.c header_files/ui.h
+	gcc -c ui.c -o ui.o -Iheader_files
+
+game.o: game.c header_files/game.h
+	gcc -c game.c -o game.o -Iheader_files
+
+utils.o: utils.c header_files/utils.h
+	gcc -c utils.c -o utils.o -Iheader_files
 
 run: compile
 	./main

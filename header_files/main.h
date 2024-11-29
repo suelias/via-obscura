@@ -1,7 +1,19 @@
 #ifndef MAIN_H
 #define MAIN_H
 
+#include "player.h"
+#include "maze.h"
+#include "ui.h"
+#include "game.h"
+#include "utils.h"
 
+/*
+struct Leveldat                                             //simplyfies way to store level information
+{
+    char* name;
+    char* filename;
+    char* highscorefilename;
+};
 
 void gameSetup();                                           //Terminal prepared for game
 void gameEnd();                                             //uno-reverse to gameSetup
@@ -12,16 +24,12 @@ int getMapSizey(char* filename);                            //            "
 int getTerminalSizex(void);                                 //get the x size of the terminal
 int getTerminalSizey(void);                                 //            "
 void printAtHight(char* Text, int higth, int xpos, int animation);         //prints a Text (just oneliner) at the hight u want an xcoord with nice animation (if xcoord <0 then in the center)
-void printStartScreen();                                    //prints the startscreen
+void printStartScreen();   
 
 
 
-struct Leveldat                                             //simplyfies way to store level information
-{
-    char* name;
-    char* filename;
-    char* highscorefilename;
-};
 
+*/
+                                 //prints the startscreen
 
-#endif
+#endif // MAIN_H

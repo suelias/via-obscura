@@ -1,0 +1,41 @@
+main.c main.h
+    •	Hauptfunktionen:
+	•	Initialisierung von ncurses.
+	•	Laden der Spielwelt (Labyrinth, Spieler, Schlüssel).
+	•	Aufruf der Hauptspiel-Schleife.
+	•	Beenden des Spiels und Ressourcenfreigabe.
+
+game.c head.c
+    •	Hauptfunktionen:
+	•	Initialisieren und Reset des Spiels.
+	•	Hauptspiel-Schleife (Zeichnen, Eingabe verarbeiten, Updates).
+	•	Überprüfen von Sieg- oder Verlustbedingungen.
+	•	Koordinieren der Spiellogik (z. B. Kollisionsabfragen).
+
+maze.c maze.h
+    •	Hauptfunktionen:
+	•	Laden des Labyrinths aus einer Datei oder Konstanten.
+	•	Zeichnen des Labyrinths auf dem Bildschirm.
+	•	Überprüfen von Kollisionen (z. B. Spieler vs. Wand).
+	•	Bereitstellen von Positionen für Schlüssel oder Ziel.
+    	•	Hauptfunktionen für key:
+	•	Platzieren der Schlüssel im Labyrinth.
+	•	Überprüfen, ob ein Schlüssel eingesammelt wurde.
+	•	Verwalten der Anzahl eingesammelter Schlüssel.
+
+player.c player.h
+	•	Hauptfunktionen:
+	•	Initialisieren der Spielerposition.
+	•	Aktualisieren der Position basierend auf Benutzereingaben.
+	•	Überprüfen, ob der Spieler einen Schlüssel aufhebt oder das Ziel erreicht.
+
+ui.c ui.h
+	•	Hauptfunktionen:
+	•	Anzeigen des Spielbildschirms (z. B. Statusleiste mit verbleibenden Schlüsseln).
+	•	Verarbeiten der Eingaben (z. B. Pfeiltasten, Escape-Taste).
+	•	Anzeigen von Nachrichten (z. B. Sieg oder Niederlage).
+
+utils.c utils.h
+    •	Zufallszahlengenerator.
+	•	Datei-Handling (z. B. Laden von Labyrinth-Dateien).
+	•	Debugging-Hilfen (z. B. Protokollierung).
