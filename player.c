@@ -10,6 +10,9 @@ void drawCharakter(Player *player) {
 
 void handle_input(Player *player,char move)
 {
+    move(player->x, player->y);
+    addch(' ');
+    
     if(is_valid_move(move))
     {
         switch (move)
