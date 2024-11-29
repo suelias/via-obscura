@@ -5,6 +5,7 @@ typedef struct {
     int x;
     int y;
     char symbol;
+    short color;
 } Player;
 
 void drawCharakter(Player *player); // Zeichnet den Charakter

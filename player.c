@@ -5,7 +5,7 @@
 
 void drawCharakter(Player *player) {
     move(player->y, player->x); 
-    setColor(COLOR_CYAN);
+    setColor(player->color);
     addch(player->symbol);
     resetColor();
     refresh();

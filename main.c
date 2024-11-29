@@ -38,7 +38,7 @@ int main()
         return 0;
     }*/
 
-    Player player = {playerX, playerY, '@'};
+    Player player = {playerX, playerY, '@', COLOR_GREEN};
     
     gameSetup();
     drawGame(&playerX,&playerY,levelname);
