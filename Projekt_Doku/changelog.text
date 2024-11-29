@@ -66,5 +66,11 @@ Elias 26.11, 13:11
 
     kommentare und ein bisschen aufgeräumt.
 
+    und hab eine funktion erstellt die die Farbe der Schrift ändert. 
+    setColor(COLOR_BLACK)
+
+    wird wieder zurückgesetzt durch 
+    resetColor()
+
 
 
