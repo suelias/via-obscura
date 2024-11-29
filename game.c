@@ -1,9 +1,9 @@
 #include <ncurses.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "../header_files/game.h"
-#include "../header_files/maze.h"
-#include "../header_files/utils.h"
+#include "header_files/game.h"
+#include "header_files/maze.h"
+#include "header_files/utils.h"
 
 void gameSetup() {
     initscr();

@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../header_files/maze.h"
+#include "header_files/maze.h"
 
 int getMapSizex(char* filename) {
     FILE* fp = fopen(filename, "r");

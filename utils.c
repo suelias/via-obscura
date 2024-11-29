@@ -1,5 +1,5 @@
 #include <ncurses.h>
-#include "../header_files/utils.h"
+#include "header_files/utils.h"
 
 int getTerminalSizex(void) {
     return getmaxx(stdscr);     

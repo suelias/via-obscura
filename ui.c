@@ -1,7 +1,7 @@
 #include <ncurses.h>
 #include <string.h>
-#include "../header_files/ui.h"
-#include "../header_files/utils.h"
+#include "header_files/ui.h"
+#include "header_files/utils.h"
 #include <unistd.h>  
 
 void printAtHight(char* Text, int y, int xpos, int animation)   //animation ==> boolean (1=true) | y = ycoords | Text = text u wanna print
