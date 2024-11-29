@@ -9,5 +9,5 @@ typedef struct {
 
 void drawCharakter(Player *player); // Zeichnet den Charakter
 void handle_input(Player *player, int move);
-int is_valid_move(char input);
+
 #endif // PLAYER_H
