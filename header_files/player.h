@@ -1,13 +1,11 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
-struct player
-{
+typedef struct {
     int x;
     int y;
     char symbol;
-};
-
+} Player;
 
 void drawCharakter(int x, int y, char symbol); // Zeichnet den Charakter
 void handle_input(char move);

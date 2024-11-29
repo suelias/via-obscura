@@ -22,10 +22,13 @@ int main()
     int ihateJohannes = 1;
     if(ihateJohannes == 1)
     {
+        int startX, startY;  
+        Player player = {startX, startY, '@'};
+
         printf("i like switsches");                 //i dont know  its a no brainer 
         gameSetup();                                //starts game
 
-        int startX, startY;                         //starting positon of charakter
+                              
         printStartScreen();                         //prints startscreen
         sleep(5);
         drawGame(&startX, &startY,"lev2.txt");      //adress of starting positon is handed over to drawGame() as two pointer (and doc name of lev)
