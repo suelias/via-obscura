@@ -8,7 +8,7 @@ void drawCharakter(Player *player) {
     refresh();
 }
 
-void handle_input(Player *player,char move)
+void handle_input(Player *player,short move)
 {
     move(player->x, player->y);
     addch(' ');
@@ -17,16 +17,16 @@ void handle_input(Player *player,char move)
     {
         switch (move)
         {
-        case 'u':
+        case KEY_UP:
             player->x++;
             break;
-        case 'd':
+        case KEY_DOWN:
             player->x--;
             break;
-        case 'r':
+        case KEY_RIGHT:
             player->y++;
             break;
-        case 'l':
+        case KEY_LEFT:
             player->y--;
             break;
         default:

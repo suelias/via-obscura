@@ -56,8 +56,8 @@ int main()
                 running = false;
                 break;
             case KEY_UP:
-                //johannes bums
-                running = false;    //muss später weg
+                handle_input(&player, inputkey);
+                break;  
             default:
                 break;
             }
