@@ -17,17 +17,29 @@
 //----------------------- MAIN ------------------------------------------
 int main()
 {
-    printf("i like switsches");                               //i dont know  its a no brainer 
-    gameSetup();                                //starts game
+    char* levelname;
 
-    int startX, startY;                         //starting positon of charakter
-    printStartScreen();                         //prints startscreen
-    sleep(5);
-    drawGame(&startX, &startY,"lev2.txt");      //adress of starting positon is handed over to drawGame() as two pointer (and doc name of lev)
-    drawCharakter(startX,startY,'@');           //draw charakter at top left free spot
-    sleep(5);
-    gameEnd();                                  //ends game
-    return 0;
+    int ihateJohannes = 1;
+    if(ihateJohannes == 1)
+    {
+        printf("i like switsches");                 //i dont know  its a no brainer 
+        gameSetup();                                //starts game
+
+        int startX, startY;                         //starting positon of charakter
+        printStartScreen();                         //prints startscreen
+        sleep(5);
+        drawGame(&startX, &startY,"lev2.txt");      //adress of starting positon is handed over to drawGame() as two pointer (and doc name of lev)
+        drawCharakter(startX,startY,'@');           //draw charakter at top left free spot
+        sleep(5);
+        gameEnd();                                  //ends game
+        return 0;
+    }
+
+    int playerX, playerY;
+    gameSetup();
+    drawGame(&playerX,&playerY,levelname);
+
+
 }
 
 

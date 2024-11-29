@@ -5,25 +5,29 @@
 #include "header_files/maze.h"
 #include "header_files/utils.h"
 
-void gameSetup() {
+void game_Setup() {
     initscr();                          //
     cbreak();                           //
     noecho();                           //
     keypad(stdscr, 1);                  //
     curs_set(0);                        // 
     start_color();                      //
+    nodelay(stdscr, TRUE);
+    keypad(stdscr, TRUE);
 }
 
-void gameEnd() {
+void game_End() {
     nocbreak();                         // 
     echo();                             //
     keypad(stdscr, 0);                  // 
     timeout(-1);                        // 
     curs_set(1);                        // 
     endwin();                           // 
+    nodelay(stdscr, FALSE);
+    keypad(stdscr, FALSE);
 }
 
-void drawGame(int *startX, int *startY, char* levname) {
+void draw_Game(int *startX, int *startY, char* levname) {
     clear();
 
     //char filepath[256];
