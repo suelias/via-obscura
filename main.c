@@ -17,7 +17,7 @@
 //----------------------- MAIN ------------------------------------------
 int main()
 {
-    char* levelname;
+    char* levelname = "lev2.txt";
     int playerX, playerY; 
     int inputkey;
 
