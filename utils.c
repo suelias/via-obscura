@@ -13,14 +13,14 @@ int is_valid_move(int input)
 {
     switch (input)
     {
-    case 'u':
+    case KEY_UP:
         return 1;
         break;
-    case 'd':
+    case KEY_DOWN:
         return 1;
-    case 'l':
+    case KEY_RIGHT:
         return 1;
-    case 'r':
+    case KEY_LEFT:
         return 1;
     default:
         return 0;
