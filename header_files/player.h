@@ -1,6 +1,15 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
-void drawCharakter(int x, int y, char symbol); // Zeichnet den Charakter
+struct player
+{
+    int x;
+    int y;
+    char symbol;
+};
 
+
+void drawCharakter(int x, int y, char symbol); // Zeichnet den Charakter
+void handle_input(char move);
+int is_valid_move(char input);
 #endif // PLAYER_H
