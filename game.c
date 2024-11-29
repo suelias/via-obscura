@@ -15,11 +15,12 @@ void gameSetup() {
 }
 
 void gameEnd() {
-    nocbreak();
-    echo();
-    keypad(stdscr, FALSE);
-    curs_set(1);
-    endwin();
+    nocbreak();                         // 
+    echo();                             //
+    keypad(stdscr, 0);                  // 
+    timeout(-1);                        // 
+    curs_set(1);                        // 
+    endwin();                           // 
 }
 
 void drawGame(int *startX, int *startY, char* levname) {
