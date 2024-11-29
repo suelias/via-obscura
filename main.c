@@ -18,31 +18,55 @@
 int main()
 {
     char* levelname;
+    int playerX, playerY; 
+    int inputkey;
 
     int ihateJohannes = 1;
     if(ihateJohannes == 1)
     {
-        int startX, startY;  
-        Player player = {startX, startY, '@'};
+         
+        Player player = {playerX, playerY, '@'};
 
         printf("i like switsches");                 //i dont know  its a no brainer 
-        gameSetup();                                //starts game
-
-                              
+        gameSetup();                                //starts game        
         printStartScreen();                         //prints startscreen
         sleep(5);
-        drawGame(&startX, &startY,"lev2.txt");      //adress of starting positon is handed over to drawGame() as two pointer (and doc name of lev)
-        drawCharakter(startX,startY,'@');           //draw charakter at top left free spot
+        drawGame(&playerX, &playerY,"lev2.txt");      //adress of starting positon is handed over to drawGame() as two pointer (and doc name of lev)
+        drawCharakter(playerX,playerY,'@');           //draw charakter at top left free spot
         sleep(5);
         gameEnd();                                  //ends game
         return 0;
     }
 
-    int playerX, playerY;
+    Player player = {playerX, playerY, '@'};
+    
     gameSetup();
     drawGame(&playerX,&playerY,levelname);
+    drawCharakter(playerX,playerY,'@');
+    bool running = true;
 
+    while(running)
+    {
+        inputkey = getch();
+        if(inputkey != ERR)
+        {
+            switch(inputkey)
+            {
+            case KEY_ENTER:
+                running = false;
+                break;
+            case KEY_UP:
+                //johannes bums
+                running = false;    //muss später weg
+            default:
+                break;
+            }
+        }
+        usleep(100000);
+    }
 
+    gameEnd();
+    return 0;
 }
 
 
