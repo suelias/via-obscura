@@ -1,10 +1,13 @@
 #include <ncurses.h>
+#include "header_files/ui.h"
 #include "header_files/player.h"
 #include "header_files/utils.h"
 
 void drawCharakter(Player *player) {
     move(player->y, player->x); 
+    setColor(COLOR_CYAN);
     addch(player->symbol);
+    resetColor();
     refresh();
 }
 
