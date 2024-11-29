@@ -1,4 +1,4 @@
-.PHONY: compile test clean run
+.PHONY: compile test clean run 
 
 compile: main
 

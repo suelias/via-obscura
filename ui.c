@@ -56,10 +56,51 @@ void printStartScreen()
     level2.name = "Level 2";
     level2.filename = "lev2.txt";
 
-    
+    setColor(COLOR_YELLOW);
     printAtHight("Via Obscura - Der dunkle Weg",(int)getTerminalSizey()/4,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title (via...)
+    resetColor();
     usleep((int)(300000));                                                          //wait
     printAtHight(level1.name,(int)getTerminalSizey()/2,-1,0);                       //print in the middle (x and y middle) without animation level1.name
     usleep((int)(300000));                                                          //wait
     printAtHight(level2.name,(int)getTerminalSizey()/2+2,-1,0);                     //print in the middle (2 lines under prev lev) without animation level2.name
 }
+
+//------------------------change Color-------------------------------------------
+
+void setColor(short color)
+{
+    switch (color)                          //Define color pair 1 as selected Color for text on black background
+    {
+    case COLOR_MAGENTA:
+        init_pair(1, COLOR_MAGENTA, COLOR_BLACK);   
+        break;
+    case COLOR_YELLOW:
+        init_pair(1, COLOR_YELLOW, COLOR_BLACK);      
+        break;
+    case COLOR_RED:
+        init_pair(1, COLOR_RED, COLOR_BLACK);
+        break;
+    case COLOR_GREEN:
+        init_pair(1, COLOR_GREEN, COLOR_BLACK);
+        break;
+    case COLOR_BLUE:
+        init_pair(1, COLOR_BLUE, COLOR_BLACK);
+        break;
+    case COLOR_CYAN:
+        init_pair(1, COLOR_CYAN, COLOR_BLACK);
+        break;
+    case COLOR_WHITE:
+        init_pair(1, COLOR_WHITE, COLOR_BLACK);
+        break;
+    default:
+        break;
+    }
+    attron(COLOR_PAIR(1));                  //turns color-attribut (Pair 1 (the one e defiend)) on
+}
+
+void resetColor()                           //turns color-attribut off
+{
+    attroff(COLOR_PAIR(1));                 
+}
+
+//---------------------------

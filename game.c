@@ -6,11 +6,12 @@
 #include "header_files/utils.h"
 
 void gameSetup() {
-    initscr();
-    cbreak();
-    noecho();
-    keypad(stdscr, TRUE);
-    curs_set(0);
+    initscr();                          //
+    cbreak();                           //
+    noecho();                           //
+    keypad(stdscr, 1);                  //
+    curs_set(0);                        // 
+    start_color();                      //
 }
 
 void gameEnd() {
