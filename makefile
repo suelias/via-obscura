@@ -1,6 +1,7 @@
 .PHONY: compile test clean run 
 
 compile: main
+	rm -f *.o
 
 clean:
 	rm -f *.o main
