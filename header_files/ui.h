@@ -8,8 +8,6 @@ struct Leveldat                                             //simplyfies way to 
     char* highscorefilename;
 };
 
-
-
 void printAtHight(char* Text, int higth, int xpos, int animation); // Druckt Text an einer bestimmten Höhe
 void printStartScreen(); // Druckt den Startbildschirm
 
