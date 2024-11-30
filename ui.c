@@ -56,7 +56,7 @@ void printStartScreen()
     level2.name = "Level 2";
     level2.filename = "lev2.txt";
 
-    setColor(COLOR_YELLOW);
+    setColor(COLOR_MAGENTA);
     printAtHight("Via Obscura - Der dunkle Weg",(int)getTerminalSizey()/4,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title (via...)
     resetColor();
     usleep((int)(300000));                                                          //wait

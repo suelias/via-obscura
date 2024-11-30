@@ -49,12 +49,12 @@ int main()
     while(running)
     {
         inputkey = getch();
-        if(inputkey != ERR && check)
+        if(inputkey != ERR && check || inputkey == 27)
         {
             check = false;
             switch(inputkey)
             {
-            case 10:
+            case 27:                        //escape 
                 running = false;
                 break;
             case KEY_UP:
@@ -66,7 +66,7 @@ int main()
             default:
                 break;
             }
-        }else 
+        } else if(!check)
         {
             check = true;
         }
