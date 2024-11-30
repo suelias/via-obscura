@@ -17,7 +17,7 @@
 //----------------------- MAIN ------------------------------------------
 int main()
 {
-    char* levelname = "lev1.txt";
+    char* levelname = "lev2.txt";
     int playerX, playerY; 
     int inputkey;
 
@@ -45,7 +45,7 @@ int main()
     drawCharakter(&player);
     bool running = true;
     bool check = true;
-
+    int isBorderHit = 0;
     while(running)
     {
         inputkey = getch();
@@ -61,7 +61,7 @@ int main()
             case KEY_DOWN: 
             case KEY_LEFT:  
             case KEY_RIGHT:
-                handle_input(&player, inputkey);
+                isBorderHit = handle_input(&player, inputkey);
                 break;    
             default:
                 break;
@@ -71,7 +71,17 @@ int main()
             check = true;
         }
         usleep(10000);
+        if(isBorderHit == 1)
+        {
+            running = false;
+        }
     }
+    int noneed;
+    setColor(COLOR_YELLOW);
+    drawGame(&noneed,&noneed,"gameover.txt");
+    resetColor();
+    printAtHight("presse <ENTER> to restart",3*(int)getTerminalSizey()/4,-1,1);
+    sleep(10);
     gameEnd();
     return 0;
 }

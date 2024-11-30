@@ -1,12 +1,10 @@
--Farben der chars anpassen (je nach dem welche es sind) Playercolor, startcolor, keycolor...
--keyinput(arrows) einlesen
--start screen selection möglich machen
--spieler bewegbar machen
--
--...
+-game over screen
+-start screen 
+-player am anfang an die richtige stelle setzen
+-timer wie lange man braucht
 -
 -
--
+-(anpassen ans terminalsize)
 -
 -
 MACHT ES SINN DIE HEADER AUFZUSPLITTEN??? sind shcon bei 200 zeilen

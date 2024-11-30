@@ -27,9 +27,8 @@ void printAtHight(char* Text, int higth, int xpos, int animation);         //pri
 void printStartScreen();   
 
 
-
-
 */
+
                                  //prints the startscreen
 
-#endif // MAIN_H
+#endif //MAIN_H

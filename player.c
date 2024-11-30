@@ -3,15 +3,25 @@
 #include "header_files/player.h"
 #include "header_files/utils.h"
 
-void drawCharakter(Player *player) {
+int drawCharakter(Player *player) {
     move(player->y, player->x); 
-    setColor(player->color);
-    addch(player->symbol);
-    resetColor();
-    refresh();
+    char c = inch();
+    if(c == '#')
+    {
+        return 1;
+    }
+    else
+    {
+        setColor(player->color);
+        addch(player->symbol);
+        resetColor();
+        refresh();
+        return 0;
+    }
+   
 }
 
-void handle_input(Player *player, int input)
+int handle_input(Player *player, int input)
 {
     
     move(player->y, player->x); 
@@ -37,5 +47,6 @@ void handle_input(Player *player, int input)
             break;
         }
     }
-    drawCharakter(player);
+    int i =  drawCharakter(player);
+    return i;
 }
