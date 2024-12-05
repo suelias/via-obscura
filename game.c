@@ -63,12 +63,13 @@ void drawGame(int *startX, int *startY, char* levname) {
             z++;
             s = (int)((terminalsizex/2)-mapsizex/2);
         } else {
-            if(foundStart != 1 && c == ' ') {
-                *startX = z;
-                *startY = s;
-                foundStart = 1;
+            if(c != 's')
+            {
+                mvprintw(z, s++, "%c", c);
+            }else{
+                s++;
             }
-            mvprintw(z, s++, "%c", c);
+            
         }
     }
     fclose(fp);

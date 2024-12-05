@@ -2,6 +2,7 @@
 #include "header_files/ui.h"
 #include "header_files/player.h"
 #include "header_files/utils.h"
+#include "header_files/maze.h"
 
 int drawCharakter(Player *player) {
     move(player->y, player->x); 
@@ -49,4 +50,39 @@ int handle_input(Player *player, int input)
     }
     int i =  drawCharakter(player);
     return i;
+}
+
+void init_player(Player *player, char* levelname)
+{
+    FILE* fp = fopen(levelname, "r");
+
+    if(fp == NULL) {
+        mvprintw(0, 0, "Error: Could not open file %s", levelname);
+        refresh();
+        return;
+    }
+    
+    char currentchar;
+    int mapsizex = getMapSizex(levelname);
+    int mapsizey = getMapSizey(levelname);
+    int terminalsizex = getTerminalSizex();
+    int terminalsizey = getTerminalSizey();
+    int z = (int)((terminalsizey/2)-mapsizey/2);
+    int s = (int)((terminalsizex/2)-mapsizex/2);
+
+    while ((currentchar = fgetc(fp)) != EOF)
+    {
+        if(currentchar != 's' && currentchar != '\n')
+        {
+            s++;
+        }else if(currentchar != 's' && currentchar == '\n')
+        {
+            z++;
+            s = (int)((terminalsizex/2)-mapsizex/2);
+        } else if (currentchar == 's')
+        {
+            player->x = s;
+            player->y = z;
+        }
+    }
 }
