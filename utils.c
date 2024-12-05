@@ -6,11 +6,11 @@ clock_t start_time = 0;
 double elapsed_time = 0.0;
 static int clock_running = 0;
 
-int getTerminalSizex(void) {
+int get_Terminal_Size_x(void) {
     return getmaxx(stdscr);     
 }
 
-int getTerminalSizey(void) {
+int get_Terminal_Size_y(void) {
    return getmaxy(stdscr);     
 }
 

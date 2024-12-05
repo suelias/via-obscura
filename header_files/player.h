@@ -1,6 +1,7 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+
 typedef struct {
     int x;
     int y;
@@ -8,7 +9,8 @@ typedef struct {
     short color;
 } Player;
 
-int drawCharakter(Player *player); // Zeichnet den Charakter
-int handle_input(Player *player, int move);
+bool draw_Charakter(Player *player); // Zeichnet den Charakter
+bool handle_input(Player *player, int move);
+
 
 #endif // PLAYER_H

@@ -15,74 +15,48 @@
 
 
 //----------------------- MAIN ------------------------------------------
+
 int main()
 {
     char* levelname = "lev2.txt";
-    int playerX, playerY; 
-    int inputkey;
-
-  /*  int ihateJohannes = 0;
-    if(ihateJohannes == 1)
-    {
-         
-        Player player = {playerX, playerY, '@'};
-
-        printf("i like switsches");                 //i dont know  its a no brainer 
-        gameSetup();                                //starts game        
-        printStartScreen();                         //prints startscreen
-        sleep(5);
-        drawGame(&playerX, &playerY,"lev2.txt");      //adress of starting positon is handed over to drawGame() as two pointer (and doc name of lev)
-        drawCharakter(&player);           //draw charakter at top left free spot
-        sleep(5);
-        gameEnd();                                  //ends game
-        return 0;
-    }*/
-
-    Player player = {playerX, playerY=2, '@', COLOR_GREEN};
+    int playerX=0, playerY=0;           //stores startcoordinfos of player
+    int inputKey;                       //stores pressed key info
+    Player player = {playerX, playerY, '@', COLOR_GREEN}; 
     
-    gameSetup();
-    drawGame(&playerX,&playerY,levelname);
-    drawCharakter(&player);
+
+    game_Setup();
+    draw_Game(&player.x,&player.y,levelname);
+    draw_Charakter(&player);
+    
+    
+    
     bool running = true;
-    bool check = true;
-    int isBorderHit = 0;
+    bool isBorderHit = false;
+
     while(running)
     {
-        inputkey = getch();
-        if(inputkey != ERR && check || inputkey == 27)
+        inputKey = getch();         //getch ncurses-function -> get keyinput
+
+        if(inputKey != ERR)
         {
-            check = false;
-            switch(inputkey)
-            {
-            case 27:                        //escape 
-                running = false;
-                break;
-            case KEY_UP:
-            case KEY_DOWN: 
-            case KEY_LEFT:  
-            case KEY_RIGHT:
-                isBorderHit = handle_input(&player, inputkey);
-                break;    
-            default:
-                break;
-            }
-        } else if(!check)
-        {
-            check = true;
+            isBorderHit = handle_input(&player, inputKey); 
         }
-        usleep(10000);
-        if(isBorderHit == 1)
+
+        if(isBorderHit)
         {
             running = false;
         }
+
+        usleep(10000);              //just for performance that the cpu gets some vacation
     }
-    int noneed;
-    setColor(COLOR_YELLOW);
-    drawGame(&noneed,&noneed,"gameover.txt");
-    resetColor();
-    printAtHight("presse <ENTER> to restart",3*(int)getTerminalSizey()/4,-1,1);
-    sleep(10);
-    gameEnd();
+
+    int noneed;                     //alles ab hier noch entwicklungsland
+    set_Color(COLOR_YELLOW);
+    draw_Game(&noneed,&noneed,"gameover.txt");
+    reset_Color();
+    print_At_Hight("presse <ENTER> to restart",3*(int)get_Terminal_Size_y()/4,-1,1);
+    sleep(5);
+    game_End();
     return 0;
 }
 
