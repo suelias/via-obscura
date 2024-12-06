@@ -61,14 +61,7 @@ int timer(int timestart)
     return seconds;
 }
 
-void timer2(long clockspeed, int* mil, int *sec,int  *min)
-{
-    clock_t elapsed_time = clock() - start_time;
 
-     *sec = (int)(elapsed_time /clockspeed);
-     *mil = (int)(elapsed_time/clockspeed);
-     *min = (int)((elapsed_time/clockspeed)/60);
-}
 
 
 

@@ -1,6 +1,11 @@
 #ifndef GAME_H
 #define GAME_H
 #define START_POSITION_CHAR 's'
+#define FINISH_CHAR '0'
+#define BORDER_CHAR '#'
+#define KEY_CHAR '*'
+#define FINISH_COLOR COLOR_RED
+#define KEY_COLOR COLOR_YELLOW
 
 typedef struct 
 {

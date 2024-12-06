@@ -2,6 +2,7 @@
 #define PLAYER_H
 
 extern int keyCount;
+extern bool gameWon;
 
 typedef struct {
     int x;

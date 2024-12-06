@@ -44,7 +44,7 @@ int main()
 
     
 
-    while(true)
+    while(!gameWon)
     {
         inputKey = getch();         //getch ncurses-function -> get keyinput
         

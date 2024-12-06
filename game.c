@@ -86,19 +86,21 @@ void draw_Game(int *startX, int *startY, char* levname)
 
             mvprintw(row, column++, "%c", current); 
 
-            if(current == '*')
+            if(current == KEY_CHAR)
             {
                 keyCount++;
-                set_Color(COLOR_YELLOW);
+                set_Color(KEY_COLOR);
                 move(row, column-1);
                 addch(current);
                 reset_Color();
             }
-            
-                   
-            
-                
-            
+            if(current == FINISH_CHAR)    
+            {
+                set_Color(FINISH_COLOR);
+                move(row, column-1);
+                addch(current);
+                reset_Color();
+            }
                
         }
     }
