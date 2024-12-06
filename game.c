@@ -5,6 +5,7 @@
 #include "header_files/maze.h"
 #include "header_files/utils.h"
 #include "header_files/ui.h"
+#include "header_files/player.h"
 
 void game_Setup() 
 {
@@ -28,7 +29,7 @@ void game_End()
     endwin();                           // End ncurses mode
 }
 
-void draw_Game(int *startX, int *startY, char* levname, int* count) 
+void draw_Game(int *startX, int *startY, char* levname) 
 {
     clear();
 
@@ -75,19 +76,29 @@ void draw_Game(int *startX, int *startY, char* levname, int* count)
             column = (int)((terminalsizex/2)-mapsizex/2);   //column set to startvalue after \n
         } else 
         {
+            
             if(!foundStart && current == START_POSITION_CHAR)
             {
                 *startX = column;   //if startposition found: set player coords
                 *startY = row;
                 foundStart = true;  
             } 
-            else if( current == '*')
-            {
-                *count = *count + 1;
 
+            mvprintw(row, column++, "%c", current); 
+
+            if(current == '*')
+            {
+                keyCount++;
+                set_Color(COLOR_YELLOW);
+                move(row, column-1);
+                addch(current);
+                reset_Color();
             }
+            
+                   
+            
                 
-                mvprintw(row, column++, "%c", current);
+            
                
         }
     }

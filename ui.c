@@ -80,35 +80,48 @@ void set_Color(short color)
     switch (color)                          //Define color pair 1 as selected Color for text on black background
     {
     case COLOR_MAGENTA:
-        init_pair(1, COLOR_MAGENTA, COLOR_BLACK);   
+        init_pair(1, COLOR_MAGENTA, COLOR_BLACK); 
+        attron(COLOR_PAIR(1));  
         break;
     case COLOR_YELLOW:
-        init_pair(1, COLOR_YELLOW, COLOR_BLACK);      
+        init_pair(2, COLOR_YELLOW, COLOR_BLACK); 
+        attron(COLOR_PAIR(2));      
         break;
     case COLOR_RED:
-        init_pair(1, COLOR_RED, COLOR_BLACK);
+        init_pair(3, COLOR_RED, COLOR_BLACK);
+        attron(COLOR_PAIR(3));  
         break;
     case COLOR_GREEN:
-        init_pair(1, COLOR_GREEN, COLOR_BLACK);
+        init_pair(4, COLOR_GREEN, COLOR_BLACK);
+        attron(COLOR_PAIR(4));  
         break;
     case COLOR_BLUE:
-        init_pair(1, COLOR_BLUE, COLOR_BLACK);
+        init_pair(5, COLOR_BLUE, COLOR_BLACK);
+        attron(COLOR_PAIR(5));  
         break;
     case COLOR_CYAN:
-        init_pair(1, COLOR_CYAN, COLOR_BLACK);
+        init_pair(6, COLOR_CYAN, COLOR_BLACK);
+        attron(COLOR_PAIR(6));  
         break;
     case COLOR_WHITE:
-        init_pair(1, COLOR_WHITE, COLOR_BLACK);
+        init_pair(7, COLOR_WHITE, COLOR_BLACK);
+        attron(COLOR_PAIR(7));  
         break;
     default:
         break;
     }
-    attron(COLOR_PAIR(1));                  //turns color-attribut (Pair 1 (the one e defiend)) on
+                      //turns color-attribut (Pair 1 (the one e defiend)) on
 }
 
 void reset_Color()                           //turns color-attribut off
 {
-    attroff(COLOR_PAIR(1));                 
+    attroff(COLOR_PAIR(1));
+    attroff(COLOR_PAIR(2));
+    attroff(COLOR_PAIR(3));
+    attroff(COLOR_PAIR(4));
+    attroff(COLOR_PAIR(5));
+    attroff(COLOR_PAIR(6));
+    attroff(COLOR_PAIR(7));                
 }
 
 //---------------------------

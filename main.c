@@ -7,7 +7,7 @@
 #include <signal.h>
 #include <string.h>                             //manupulation of chars and strings
 
-#include <unistd.h>                             //sleep for elias thanks nur vorrübergehend!
+#include <unistd.h>                             //sleep 
 
 //------------------------HEADER-----------------------------------------
 
@@ -19,36 +19,36 @@
 int main()
 {
 
-    int noneed; 
+    char* levelname = "lev1.txt";               //stores level path
+    int inputKey;                               //stores pressed key info
+    Player player = {0, 0, '@', COLOR_GREEN}; 
+    Keys keys = {keyCount, COLOR_YELLOW};
+    bool all_keys_collected = false;
 
-    char* levelname = "lev1.txt";
-    int playerX=0, playerY=0;           //stores startcoordinfos of player
-    int inputKey;                       //stores pressed key info
-    Player player = {playerX, playerY, '@', COLOR_GREEN}; 
-    double time;
+ 
 
     //----------------------------
 
-    bool all_keys_collected = false;
-    int count = 0;
-    Keys keys = {count, COLOR_YELLOW};
-
     game_Setup();
-    draw_Game(&player.x,&player.y,levelname,&keys.count);
-    draw_Charakter(&player, &noneed);
+    draw_Game(&player.x,&player.y,levelname);
+    draw_Charakter(&player);
+    
+    //----------------------------
+
     
     int test;  
     test = start_timer();
     
 
     bool isBorderHit = false;
-   
+
     
 
     while(true)
     {
         inputKey = getch();         //getch ncurses-function -> get keyinput
-         mvprintw(10, 10, "%d", keys.count);
+        
+        mvprintw(5, 5, "%d", keyCount); //just for debugging
 
         double seconds = timer(test);
         mvprintw(1,1,"%f",seconds);
@@ -56,7 +56,7 @@ int main()
 
         if(inputKey != ERR)
         {
-            isBorderHit = handle_input(&player, inputKey, &keys.count); 
+            isBorderHit = handle_input(&player, inputKey); 
         }
 
         if(isBorderHit)
@@ -77,8 +77,9 @@ int main()
  
 
             //alles ab hier noch entwicklungsland
+    int noneed; 
     set_Color(COLOR_YELLOW);
-    draw_Game(&noneed,&noneed,"gameover.txt",&noneed);
+    draw_Game(&noneed,&noneed,"gameover.txt");
     reset_Color();
     print_At_Hight("presse <ENTER> to restart",3*(int)get_Terminal_Size_y()/4,-1,1);
     sleep(5);
