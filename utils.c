@@ -1,10 +1,8 @@
 #include <ncurses.h>
 #include "header_files/utils.h"
 #include <time.h>
+#include <unistd.h>
 
-clock_t start_time = 0;
-double elapsed_time = 0.0;
-static int clock_running = 0;
 
 int get_Terminal_Size_x(void) {
     return getmaxx(stdscr);     
@@ -36,31 +34,42 @@ int is_valid_move(int input)
     }
 }
 
-void start_timer()
+clock_t start_time = 0;
+
+long get_Clock()
 {
-    if(!clock_running)
-    {
-        start_time = clock();
-        clock_running = 1;
-    }
+    clock_t start = clock();
+    sleep(1);
+    return (long)(clock()-start);
 }
 
-int stop_timer()
+
+
+int start_timer()
 {
-    if(clock_running)
-    {
-        clock_t stop_time = clock();
-        elapsed_time += ((double)(stop_time - start_time) )/CLOCKS_PER_SEC;
-        clock_running = 0;
-    }
-    return elapsed_time;
+    start_time = clock();
+    return clock();
 
 }
 
-/*
-double get_elapsed_time()
+int timer(int timestart)
 {
+    clock_t elapsed_time = clock() - start_time;
 
+    double seconds = (double)(elapsed_time*100 /CLOCKS_PER_SEC);
+    
+    return seconds;
 }
 
-*/
+void timer2(long clockspeed, int* mil, int *sec,int  *min)
+{
+    clock_t elapsed_time = clock() - start_time;
+
+     *sec = (int)(elapsed_time /clockspeed);
+     *mil = (int)(elapsed_time/clockspeed);
+     *min = (int)((elapsed_time/clockspeed)/60);
+}
+
+
+
+

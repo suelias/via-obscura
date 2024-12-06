@@ -56,6 +56,11 @@ void print_Start_Screen()
     level2.name = "Level 2";
     level2.filename = "lev2.txt";
 
+    struct Leveldat level3;                             //struct for level3
+    level2.name = "Level 3";
+    level2.filename = "lev3.txt";
+
+
     set_Color(COLOR_MAGENTA);
     print_At_Hight("Via Obscura - Der dunkle Weg",(int)get_Terminal_Size_y()/4,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title (via...)
     reset_Color();
@@ -63,6 +68,9 @@ void print_Start_Screen()
     print_At_Hight(level1.name,(int)get_Terminal_Size_y()/2,-1,0);                       //print in the middle (x and y middle) without animation level1.name
     usleep((int)(300000));                                                          //wait
     print_At_Hight(level2.name,(int)get_Terminal_Size_y()/2+2,-1,0);                     //print in the middle (2 lines under prev lev) without animation level2.name
+    usleep((int)(300000));
+    print_At_Hight(level3.name,(int)get_Terminal_Size_y()/2+4,-1,0);
+    mvprintw((int)get_Terminal_Size_x()/2-4,(int)get_Terminal_Size_y()/2,"◆");
 }
 
 //------------------------change Color-------------------------------------------
