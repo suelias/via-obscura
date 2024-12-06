@@ -4,6 +4,7 @@
 #include "header_files/game.h"
 #include "header_files/maze.h"
 #include "header_files/utils.h"
+#include "header_files/ui.h"
 
 void game_Setup() 
 {
@@ -27,7 +28,7 @@ void game_End()
     endwin();                           // End ncurses mode
 }
 
-void draw_Game(int *startX, int *startY, char* levname) 
+void draw_Game(int *startX, int *startY, char* levname, int* count) 
 {
     clear();
 
@@ -63,10 +64,11 @@ void draw_Game(int *startX, int *startY, char* levname)
     int row = (int)((terminalsizey/2)-mapsizey/2);    //startvalues to CENTER map
     int column = (int)((terminalsizex/2)-mapsizex/2); 
     bool foundStart = false; 
-    int count_key;
+    
 
     while ((current = fgetc(fp)) != EOF) 
     {
+
         if(current == '\n') 
         {                           
             row++;
@@ -79,13 +81,14 @@ void draw_Game(int *startX, int *startY, char* levname)
                 *startY = row;
                 foundStart = true;  
             } 
-            else if( current == 'k')
+            else if( current == '*')
             {
-                count_key++;
-                mvprintw(row, column++, "%c", current);
+                *count = *count + 1;
+
             }
+                
                 mvprintw(row, column++, "%c", current);
-            
+               
         }
     }
     fclose(fp);

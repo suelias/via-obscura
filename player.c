@@ -4,7 +4,7 @@
 #include "header_files/utils.h"
 #include "header_files/maze.h"
 
-bool draw_Charakter(Player *player) 
+bool draw_Charakter(Player *player, int* count) 
 {
     move(player->y, player->x); 
     char current = inch();              //get prev char at new location of player
@@ -12,17 +12,22 @@ bool draw_Charakter(Player *player)
     {
         return true;                    //true -> borderhit
     }
-    else
+    else 
     {
+        if(current == '*')
+        {
+            *count = *count -1;
+        }
         set_Color(player->color);
         addch(player->symbol);
         reset_Color();
         refresh();
+       
         return false;
     }
 }
 
-bool handle_input(Player *player, int input)
+bool handle_input(Player *player, int input, int* count)
 {
     move(player->y, player->x); 
     addch(' ');
@@ -47,7 +52,7 @@ bool handle_input(Player *player, int input)
             break;
         }
     }
-    bool i =  draw_Charakter(player);
+    bool i =  draw_Charakter(player, count);
     return i;
 }
 

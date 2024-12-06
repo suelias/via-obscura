@@ -18,33 +18,45 @@
 
 int main()
 {
+
+    int noneed; 
+
     char* levelname = "lev1.txt";
     int playerX=0, playerY=0;           //stores startcoordinfos of player
     int inputKey;                       //stores pressed key info
     Player player = {playerX, playerY, '@', COLOR_GREEN}; 
     double time;
 
+    //----------------------------
+
+    bool all_keys_collected = false;
+    int count = 0;
+    Keys keys = {count, COLOR_YELLOW};
+
     game_Setup();
-    draw_Game(&player.x,&player.y,levelname);
-    draw_Charakter(&player);
+    draw_Game(&player.x,&player.y,levelname,&keys.count);
+    draw_Charakter(&player, &noneed);
     
     int test;  
     test = start_timer();
     
 
     bool isBorderHit = false;
+   
+    
 
     while(true)
     {
         inputKey = getch();         //getch ncurses-function -> get keyinput
-        
+         mvprintw(10, 10, "%d", keys.count);
+
         double seconds = timer(test);
         mvprintw(1,1,"%f",seconds);
         
 
         if(inputKey != ERR)
         {
-            isBorderHit = handle_input(&player, inputKey); 
+            isBorderHit = handle_input(&player, inputKey, &keys.count); 
         }
 
         if(isBorderHit)
@@ -52,6 +64,11 @@ int main()
             break;
         }
 
+        if(keys.count == 0)
+        {
+            all_keys_collected = true;
+        }
+       
         usleep(10000);              //just for performance that the cpu gets some vacation
     }
 
@@ -59,9 +76,9 @@ int main()
   
  
 
-    int noneed;                     //alles ab hier noch entwicklungsland
+            //alles ab hier noch entwicklungsland
     set_Color(COLOR_YELLOW);
-    draw_Game(&noneed,&noneed,"gameover.txt");
+    draw_Game(&noneed,&noneed,"gameover.txt",&noneed);
     reset_Color();
     print_At_Hight("presse <ENTER> to restart",3*(int)get_Terminal_Size_y()/4,-1,1);
     sleep(5);

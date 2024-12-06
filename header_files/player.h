@@ -9,8 +9,8 @@ typedef struct {
     short color;
 } Player;
 
-bool draw_Charakter(Player *player); // Zeichnet den Charakter
-bool handle_input(Player *player, int move);
+bool draw_Charakter(Player *player, int* count); // Zeichnet den Charakter
+bool handle_input(Player *player, int input, int* count);
 
 
 #endif // PLAYER_H
