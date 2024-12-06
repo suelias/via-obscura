@@ -1,4 +1,4 @@
-.PHONY: compile test clean run 
+.PHONY: compile test clean run
 
 compile: main
 	rm -f *.o
@@ -28,4 +28,8 @@ utils.o: utils.c header_files/utils.h
 	gcc -c utils.c -o utils.o -Iheader_files
 
 run: compile
+	./main
+
+test: 
+	gcc test_Functions.c player.c maze.c ui.c game.c utils.c -o main -lncurses
 	./main
