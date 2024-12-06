@@ -18,7 +18,7 @@
 
 int main()
 {
-    char* levelname = "lev2.txt";
+    char* levelname = "lev1.txt";
     int playerX=0, playerY=0;           //stores startcoordinfos of player
     int inputKey;                       //stores pressed key info
     Player player = {playerX, playerY, '@', COLOR_GREEN}; 

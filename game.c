@@ -63,6 +63,7 @@ void draw_Game(int *startX, int *startY, char* levname)
     int row = (int)((terminalsizey/2)-mapsizey/2);    //startvalues to CENTER map
     int column = (int)((terminalsizex/2)-mapsizex/2); 
     bool foundStart = false; 
+    int count_key;
 
     while ((current = fgetc(fp)) != EOF) 
     {
@@ -78,6 +79,11 @@ void draw_Game(int *startX, int *startY, char* levname)
                 *startY = row;
                 foundStart = true;  
             } 
+            else if( current == 'k')
+            {
+                count_key++;
+                mvprintw(row, column++, "%c", current);
+            }
                 mvprintw(row, column++, "%c", current);
             
         }
