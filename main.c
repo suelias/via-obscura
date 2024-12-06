@@ -18,8 +18,41 @@
 
 int main()
 {
+    game_Setup();
+    
+    int y1 = print_Start_Screen();
+    y1 = start_input(y1, KEY_UP);
+    y1 = start_input(y1, KEY_DOWN);
 
-    char* levelname = "lev1.txt";               //stores level path
+    while(true)
+    {
+        int keyInput = getch();
+        if(keyInput != ERR)
+        {
+            y1 = start_input(y1, keyInput);
+        }
+        if (keyInput == '\n')
+        {
+            break;
+        }
+    }
+
+    char* levelname;               //stores level path
+
+    if(y1 == (int)(get_Terminal_Size_y()/2))
+    {
+        levelname = "lev1.txt";
+    }else if(y1 == (int)(get_Terminal_Size_y()/2)+2)
+    {
+        levelname = "lev2.txt";
+    }else
+    {
+        levelname = "lev3.txt";
+    }
+
+
+
+    
     int inputKey;                               //stores pressed key info
     Player player = {0, 0, '@', COLOR_GREEN}; 
     Keys keys = {keyCount, COLOR_YELLOW};
@@ -53,6 +86,7 @@ int main()
         double seconds = timer(test);
         mvprintw(1,1,"%f",seconds);
         
+     
 
         if(inputKey != ERR)
         {
@@ -85,6 +119,7 @@ int main()
     sleep(5);
     game_End();         
     return 0;
+    
 }
 
 

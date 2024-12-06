@@ -9,8 +9,10 @@ struct Leveldat                                             //simplyfies way to 
 };
 
 void print_At_Hight(char* Text, int higth, int xpos, int animation); // Druckt Text an einer bestimmten Höhe
-void print_Start_Screen(); // Druckt den Startbildschirm
+int print_Start_Screen(); // Druckt den Startbildschirm
 void set_Color(short color);
 void reset_Color();
+int start_input(int y1, int keyInput);
+
 
 #endif // UI_H

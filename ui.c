@@ -3,6 +3,7 @@
 #include "header_files/ui.h"
 #include "header_files/utils.h"
 #include <unistd.h>  
+#include <time.h>
 
 void print_At_Hight(char* Text, int y, int xpos, int animation)   //animation ==> boolean (1=true) | y = ycoords | Text = text u wanna print
 {                                                               //xpos = xpos of print but if xpos == -1 than print in the center of the terminal
@@ -46,7 +47,7 @@ void print_At_Hight(char* Text, int y, int xpos, int animation)   //animation ==
     }
 }
 
-void print_Start_Screen()
+int print_Start_Screen()
 {
     struct Leveldat level1;                             //struct for level1
     level1.name = "Level 1";                            
@@ -57,21 +58,66 @@ void print_Start_Screen()
     level2.filename = "lev2.txt";
 
     struct Leveldat level3;                             //struct for level3
-    level2.name = "Level 3";
-    level2.filename = "lev3.txt";
+    level3.name = "Level 3";
+    level3.filename = "lev3.txt";
 
-
+    
     set_Color(COLOR_MAGENTA);
     print_At_Hight("Via Obscura - Der dunkle Weg",(int)get_Terminal_Size_y()/4,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title (via...)
     reset_Color();
-    usleep((int)(300000));                                                          //wait
-    print_At_Hight(level1.name,(int)get_Terminal_Size_y()/2,-1,0);                       //print in the middle (x and y middle) without animation level1.name
-    usleep((int)(300000));                                                          //wait
-    print_At_Hight(level2.name,(int)get_Terminal_Size_y()/2+2,-1,0);                     //print in the middle (2 lines under prev lev) without animation level2.name
-    usleep((int)(300000));
-    print_At_Hight(level3.name,(int)get_Terminal_Size_y()/2+4,-1,0);
-    mvprintw((int)get_Terminal_Size_x()/2-4,(int)get_Terminal_Size_y()/2,"◆");
+
+    int y1 = (int)get_Terminal_Size_y()/2;
+    for(int i = 0; i<3; i++)
+    {
+        char c[8];
+        sprintf(c,"Level %d",i+1);
+        print_At_Hight(c,(y1 + i*2),-1,0);
+        usleep(300000);
+    }
+    refresh();
+    return y1;
+    
 }
+int start_input(int y1, int keyInput)
+{
+    if(keyInput == KEY_UP || keyInput == KEY_DOWN)
+    {
+        move(y1,(int)(get_Terminal_Size_x()/2)-4);
+        addch(' ');
+        move(y1,(int)(get_Terminal_Size_x()/2)+4);
+        addch(' ');
+        switch (keyInput)
+        {
+        case KEY_UP:
+            y1 -= 2;
+            break;
+        case KEY_DOWN:
+            y1 += 2;
+            break;
+        default:
+            break;
+        }
+        if(y1<(int)(get_Terminal_Size_y()/2))
+        {
+            y1 = (int)(get_Terminal_Size_y()/2) + 4;
+        }
+        if(y1>(int)(get_Terminal_Size_y()/2) + 4)
+        {
+            y1 = (int)(get_Terminal_Size_y()/2);
+        }
+        
+        set_Color(COLOR_YELLOW);
+        move(y1,(int)(get_Terminal_Size_x()/2)-4);
+        addch('>');
+        move(y1,(int)(get_Terminal_Size_x()/2)+4);
+        addch('<');
+        reset_Color();
+        refresh();
+        return y1;
+    }
+}
+
+
 
 //------------------------change Color-------------------------------------------
 
