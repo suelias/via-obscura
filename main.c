@@ -19,107 +19,79 @@
 int main()
 {
     game_Setup();
-    
-    int y1 = print_Start_Screen();
-    y1 = start_input(y1, KEY_UP);
-    y1 = start_input(y1, KEY_DOWN);
-
-    while(true)
-    {
-        int keyInput = getch();
-        if(keyInput != ERR)
-        {
-            y1 = start_input(y1, keyInput);
-        }
-        if (keyInput == '\n')
-        {
-            break;
-        }
-    }
-
-    char* levelname;               //stores level path
-
-    if(y1 == (int)(get_Terminal_Size_y()/2))
-    {
-        levelname = "lev1.txt";
-    }else if(y1 == (int)(get_Terminal_Size_y()/2)+2)
-    {
-        levelname = "lev2.txt";
-    }else
-    {
-        levelname = "lev3.txt";
-    }
-
-
-
-    
-    int inputKey;                               //stores pressed key info
+    bool gameRunning = true;
+    bool showStart = true;
     Player player = {0, 0, '@', COLOR_GREEN}; 
     Keys keys = {keyCount, COLOR_YELLOW};
-    bool all_keys_collected = false;
+    int inputKey;                                   //stores pressed key info
 
- 
-
-    //----------------------------
-
-    game_Setup();
-    draw_Game(&player.x,&player.y,levelname);
-    draw_Charakter(&player);
-    
-    //----------------------------
-
-    
-    int test;  
-    test = start_timer();
-    
-
-    bool isBorderHit = false;
-
-    
-
-    while(!gameWon)
+    while(gameRunning)
     {
-        inputKey = getch();         //getch ncurses-function -> get keyinput
+        //------------- Startscreen ------------
+        char levelName[20];                         //stores level path
+
+        if(showStart)                               //dont show startscreen if we want to replay level
+        {
+            int y1 = print_Start_Screen();
+
+            while(true)                             //startscreen keycheck loop
+            {
+                inputKey = getch();
+                if(inputKey != ERR)
+                {
+                    y1 = start_input(y1, inputKey);
+                }
+                if (inputKey == '\n')
+                {
+                    break;
+                }
+                usleep((int)10000);                 //just for performance that the cpu gets some vacation
+            }                 
+            get_level_path(y1, levelName);               
+        }
+
+        //----------- Gamescreen ----------------
+        draw_Game(&player.x,&player.y,levelName);   
+        draw_Charakter(&player);
         
-        mvprintw(5, 5, "%d", keyCount); //just for debugging
+        bool isBorderHit = false;
 
-        double seconds = timer(test);
-        mvprintw(1,1,"%f",seconds);
+        while(!gameWon)                             //gamescreen keycheckup loop
+        {
+            //mvprintw(5, 5, "%d", keyCount);       //just for debugging
+            inputKey = getch();         
+
+            if(inputKey != ERR)
+            {
+                isBorderHit = handle_input(&player, inputKey); 
+            }
+            if(isBorderHit)
+            {
+                break;
+            }
+            usleep((int)10000);                     //just for performance
+        }
         
-     
+        
+        //------------- EndScreen ------------
+        draw_bye_bye_screen(gameWon);
 
-        if(inputKey != ERR)
-        {
-            isBorderHit = handle_input(&player, inputKey); 
-        }
+        gameWon = false;                            
+        showStart = true;
 
-        if(isBorderHit)
+        bool selectionMade = false;
+        while (!selectionMade)
         {
-            break;
+            inputKey = getch();
+            if(inputKey!= ERR)
+            {
+                selectionMade = handle_end_user_input(inputKey, &showStart, &gameRunning);
+            }
+            usleep((int)10000);                     //just for performance
         }
-
-        if(keys.count == 0)
-        {
-            all_keys_collected = true;
-        }
-       
-        usleep(10000);              //just for performance that the cpu gets some vacation
     }
-
-   
-  
- 
-
-            //alles ab hier noch entwicklungsland
-    int noneed; 
-    set_Color(COLOR_YELLOW);
-    draw_Game(&noneed,&noneed,"gameover.txt");
-    reset_Color();
-    print_At_Hight("presse <ENTER> to restart",3*(int)get_Terminal_Size_y()/4,-1,1);
-    sleep(5);
     game_End();         
     return 0;
-    
 }
 
 

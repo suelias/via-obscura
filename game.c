@@ -32,7 +32,7 @@ void game_End()
 void draw_Game(int *startX, int *startY, char* levname) 
 {
     clear();
-
+    keyCount = 0;
     /*
     char filepath[256];
     snprintf(filepath, sizeof(filepath), "../LevelFiles/%s", levname);
@@ -49,8 +49,8 @@ void draw_Game(int *startX, int *startY, char* levname)
                                         
     int mapsizex = get_Map_Size_x(levname);    //get sizes
     int mapsizey = get_Map_Size_y(levname);
-    int terminalsizex = get_Terminal_Size_x();
-    int terminalsizey = get_Terminal_Size_y();
+    int terminalsizex = get_terminal_size_x_center();
+    int terminalsizey = get_terminal_size_y_center();
 
     if(mapsizex == -1 || mapsizey == -1)    //Errorcheck
     {
@@ -62,8 +62,8 @@ void draw_Game(int *startX, int *startY, char* levname)
 
 
     char current;
-    int row = (int)((terminalsizey/2)-mapsizey/2);    //startvalues to CENTER map
-    int column = (int)((terminalsizex/2)-mapsizex/2); 
+    int row = (int)((terminalsizey)-mapsizey/2);    //startvalues to CENTER map
+    int column = (int)((terminalsizex)-mapsizex/2); 
     bool foundStart = false; 
     
 
@@ -73,7 +73,7 @@ void draw_Game(int *startX, int *startY, char* levname)
         if(current == '\n') 
         {                           
             row++;
-            column = (int)((terminalsizex/2)-mapsizex/2);   //column set to startvalue after \n
+            column = (int)((terminalsizex)-mapsizex/2);   //column set to startvalue after \n
         } else 
         {
             

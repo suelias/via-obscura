@@ -13,6 +13,7 @@ int print_Start_Screen(); // Druckt den Startbildschirm
 void set_Color(short color);
 void reset_Color();
 int start_input(int y1, int keyInput);
+void draw_bye_bye_screen(bool winCheck);
 
 
 #endif // UI_H

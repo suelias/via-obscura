@@ -2,8 +2,10 @@
 #include <string.h>
 #include "header_files/ui.h"
 #include "header_files/utils.h"
+#include "header_files/maze.h"
 #include <unistd.h>  
 #include <time.h>
+
 
 void print_At_Hight(char* Text, int y, int xpos, int animation)   //animation ==> boolean (1=true) | y = ycoords | Text = text u wanna print
 {                                                               //xpos = xpos of print but if xpos == -1 than print in the center of the terminal
@@ -18,10 +20,10 @@ void print_At_Hight(char* Text, int y, int xpos, int animation)   //animation ==
             charcount++;
             c++;
         }
-        x = (int)((get_Terminal_Size_x()/2)-charcount/2);          //we set x to the middle of console - half of the text
+        x = (int)((get_terminal_size_x_center())-charcount/2);          //we set x to the middle of console - half of the text
 
 
-    }else if (xpos > 0 && xpos <get_Terminal_Size_x())             //if xpos is in range it makes sense and we set x to xpos
+    }else if (xpos > 0 && xpos <get_terminal_size_x())             //if xpos is in range it makes sense and we set x to xpos
     {
         x = xpos;
     }else                                                       //else we have an error
@@ -49,6 +51,7 @@ void print_At_Hight(char* Text, int y, int xpos, int animation)   //animation ==
 
 int print_Start_Screen()
 {
+    clear();
     struct Leveldat level1;                             //struct for level1
     level1.name = "Level 1";                            
     level1.filename = "lev1.txt";
@@ -63,10 +66,10 @@ int print_Start_Screen()
 
     
     set_Color(COLOR_MAGENTA);
-    print_At_Hight("Via Obscura - Der dunkle Weg",(int)get_Terminal_Size_y()/4,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title (via...)
+    print_At_Hight("Via Obscura - Der dunkle Weg",(int)get_terminal_size_y()/4,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title (via...)
     reset_Color();
 
-    int y1 = (int)get_Terminal_Size_y()/2;
+    int y1 = (int)get_terminal_size_y_center();
     for(int i = 0; i<3; i++)
     {
         char c[8];
@@ -74,17 +77,25 @@ int print_Start_Screen()
         print_At_Hight(c,(y1 + i*2),-1,0);
         usleep(300000);
     }
+    set_Color(COLOR_YELLOW);
+    move((int)get_terminal_size_y_center(),(int)(get_terminal_size_x_center())-4);
+    addch('>');
+    move((int)get_terminal_size_y_center(),(int)(get_terminal_size_x_center())+4);
+    addch('<');
+    reset_Color();
+        
     refresh();
     return y1;
     
 }
+
 int start_input(int y1, int keyInput)
 {
     if(keyInput == KEY_UP || keyInput == KEY_DOWN)
     {
-        move(y1,(int)(get_Terminal_Size_x()/2)-4);
+        move(y1,(int)(get_terminal_size_x_center())-4);
         addch(' ');
-        move(y1,(int)(get_Terminal_Size_x()/2)+4);
+        move(y1,(int)(get_terminal_size_x_center())+4);
         addch(' ');
         switch (keyInput)
         {
@@ -97,19 +108,19 @@ int start_input(int y1, int keyInput)
         default:
             break;
         }
-        if(y1<(int)(get_Terminal_Size_y()/2))
+        if(y1<(int)(get_terminal_size_y_center()))
         {
-            y1 = (int)(get_Terminal_Size_y()/2) + 4;
+            y1 = (int)(get_terminal_size_y_center()) + 4;
         }
-        if(y1>(int)(get_Terminal_Size_y()/2) + 4)
+        if(y1>(int)(get_terminal_size_y_center()) + 4)
         {
-            y1 = (int)(get_Terminal_Size_y()/2);
+            y1 = (int)(get_terminal_size_y_center());
         }
         
         set_Color(COLOR_YELLOW);
-        move(y1,(int)(get_Terminal_Size_x()/2)-4);
+        move(y1,(int)(get_terminal_size_x_center())-4);
         addch('>');
-        move(y1,(int)(get_Terminal_Size_x()/2)+4);
+        move(y1,(int)(get_terminal_size_x_center())+4);
         addch('<');
         reset_Color();
         refresh();
@@ -117,7 +128,59 @@ int start_input(int y1, int keyInput)
     }
 }
 
+void draw_bye_bye_screen(bool winCheck) 
+{
+    clear();
 
+    char documentName[20];
+
+    if(winCheck)
+    {
+        strcpy(documentName,"win.txt");
+    } else
+    {
+        strcpy(documentName,"gameover.txt");
+    }
+    
+    FILE* fp = fopen(documentName, "r");     //open file and READ ("r")
+
+    if(fp == NULL)                      //Errorcheck
+    {                    
+        mvprintw(0, 0, "Error: Could not open file %s", documentName);
+        refresh();
+        return;
+    }
+                                        
+    int mapsizex = get_Map_Size_x(documentName);    //get sizes
+    int mapsizey = get_Map_Size_y(documentName);
+    int terminalsizex = get_terminal_size_x_center();
+    int terminalsizey = get_terminal_size_y_center();
+
+    
+
+    
+    int row = (int)((terminalsizey)-mapsizey/2);    //startvalues to CENTER map
+    int column = (int)((terminalsizex)-mapsizex/2); 
+    
+
+    char current;
+
+    set_Color(COLOR_YELLOW);
+    while ((current = fgetc(fp)) != EOF) 
+    {
+
+        if(current == '\n') 
+        {                           
+            row++;
+            column = (int)((terminalsizex)-mapsizex/2);   //column set to startvalue after \n
+        } else 
+        {
+            mvprintw(row, column++, "%c", current); 
+        }
+    }
+    reset_Color();
+    print_At_Hight("presse <ENTER> to restart",(int)3*terminalsizey/2,-1,1);        
+}
 
 //------------------------change Color-------------------------------------------
 

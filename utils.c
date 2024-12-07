@@ -2,14 +2,26 @@
 #include "header_files/utils.h"
 #include <time.h>
 #include <unistd.h>
+#include <string.h>
 
-
-int get_Terminal_Size_x(void) {
+int get_terminal_size_x(void) 
+{
     return getmaxx(stdscr);     
 }
 
-int get_Terminal_Size_y(void) {
+int get_terminal_size_x_center(void)
+{
+    return (int)getmaxx(stdscr)/2; 
+}
+
+int get_terminal_size_y(void) 
+{
    return getmaxy(stdscr);     
+}
+
+int get_terminal_size_y_center(void) 
+{
+   return (int)getmaxy(stdscr)/2;     
 }
 
 int is_valid_move(int input)
@@ -33,6 +45,64 @@ int is_valid_move(int input)
         break;
     }
 }
+
+void get_level_path(int ycurservalue, char* path)
+{
+    
+
+    if(ycurservalue == (int)(get_terminal_size_y_center()))
+    {
+        strcpy(path, "lev1.txt");
+    }else if(ycurservalue == (int)(get_terminal_size_y_center())+2)
+    {
+        strcpy(path,"lev2.txt");
+    }else
+    {
+        strcpy(path,"lev3.txt");
+    }
+    
+    
+}
+
+/*inputKey = getch();
+            if(inputKey!= ERR)
+            {
+                switch (inputKey)
+                {
+                case '\n':
+                    showStart = false;
+                    selectionMade = true;
+                    break;
+                case 27:
+                    gameRunning = false;
+                    selectionMade = true;
+                    break;
+                default:
+                    selectionMade = true;
+                    break;
+                }
+            }*/
+
+bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning)
+{
+    switch (keyInput)
+    {
+        case '\n':
+            *showStart = false;
+            return true;
+            break;
+        case 27:
+            *gameRunning = false;
+            return true;
+            break;
+        default:
+            return true;
+            break;
+    }
+}
+
+
+
 
 clock_t start_time = 0;
 
