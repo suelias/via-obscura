@@ -49,13 +49,15 @@ int main()
             }                 
             get_level_path(y1, levelName);               
         }
-
+      
         //----------- Gamescreen ----------------
         draw_Game(&player.x,&player.y,levelName);   
         draw_Charakter(&player);
         
         bool isBorderHit = false;
 
+        clock_t start_time = clock();
+        double seconds = 0;
         while(!gameWon)                             //gamescreen keycheckup loop
         {
             //mvprintw(5, 5, "%d", keyCount);       //just for debugging
@@ -69,8 +71,22 @@ int main()
             {
                 break;
             }
+
+            clock_t elapsed_time = clock() - start_time;
+            seconds = (double)elapsed_time/CLOCKS_PER_SEC;
+            mvprintw(5,5,"Time %.2f seconds", seconds);
+            refresh();
+
+
+
             usleep((int)10000);                     //just for performance
         }
+        
+        if(isBorderHit == false)
+        {
+             add_highscore(seconds);
+        }
+       
         
         
         //------------- EndScreen ------------
@@ -89,6 +105,7 @@ int main()
             }
             usleep((int)10000);                     //just for performance
         }
+         
     }
     game_End();         
     return 0;

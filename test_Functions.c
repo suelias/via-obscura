@@ -20,10 +20,10 @@ void test_get_level_path(void)
 {
     char levelName[20];
     get_level_path(0,levelName);
-    TEST_ASSERT_EQUAL_STRING("lev1.txt",levelName); // test if y1 equals correct txt-input
+    TEST_ASSERT_EQUAL_STRING("lev1.txt",levelName); // tests if y1 equals correct txt-input
 }
 
-void test_handle_input(void) // test if player coordinates gets updated correctly
+void test_handle_input(void) // tests if player coordinates gets updated correctly
 {
     Player player = {5,5,'@',COLOR_GREEN};
 

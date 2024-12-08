@@ -104,12 +104,12 @@ bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning)
 
 
 
-clock_t start_time = 0;
+ clock_t start_time = 0;
 
 long get_Clock()
 {
     clock_t start = clock();
-    sleep(1);
+    
     return (long)(clock()-start);
 }
 
@@ -131,7 +131,53 @@ int timer(int timestart)
     return seconds;
 }
 
+void add_highscore(double score)
+{
+    FILE* fp = fopen("highscore.txt","r");
+    double current_highscore = 1e9;
+    
+    if(fp != NULL)
+    {
+        if(fscanf(fp,"Time %lf seconds", &current_highscore) != 1)
+        {
+            current_highscore = 1e9;
+        }
+        fclose(fp);
+    }
 
+    if(score < current_highscore)
+    {
+        fp = fopen("highscore.txt", "w");
+        if(fp == NULL)
+        {
+            perror("Could not open file");
+            return;
+        }
+        fprintf(fp, "Time %.2f seconds\n", score);
+        fclose(fp);
+    }
+
+    
+
+}
+
+void display_highscore()
+{
+    FILE* fp = fopen("highscore.txt","r");
+    if(fp == NULL)
+    {
+        perror("Could not open file");
+        return;
+    }
+    char buffer[256]; // only a temporer variable to store input from data
+    int row = 0;
+    while(fgets(buffer, sizeof(buffer),fp)!= NULL)
+    {
+        mvprintw(row++, (get_terminal_size_y()/2), "%s", buffer);
+    }
+    fclose(fp);
+    refresh();
+}
 
 
 

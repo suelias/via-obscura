@@ -11,5 +11,7 @@ int start_timer();
 long get_Clock();
 void get_level_path(int ycurservalue, char* path);
 bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning);
+void add_highscore(double score);
+void display_highscore();
 
 #endif // UTILS_H
