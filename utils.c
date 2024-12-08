@@ -49,7 +49,6 @@ int is_valid_move(int input)
 void get_level_path(int ycurservalue, char* path)
 {
     
-
     if(ycurservalue == (int)(get_terminal_size_y_center()))
     {
         strcpy(path, "lev1.txt");
@@ -60,28 +59,9 @@ void get_level_path(int ycurservalue, char* path)
     {
         strcpy(path,"lev3.txt");
     }
-    
-    
 }
 
-/*inputKey = getch();
-            if(inputKey!= ERR)
-            {
-                switch (inputKey)
-                {
-                case '\n':
-                    showStart = false;
-                    selectionMade = true;
-                    break;
-                case 27:
-                    gameRunning = false;
-                    selectionMade = true;
-                    break;
-                default:
-                    selectionMade = true;
-                    break;
-                }
-            }*/
+
 
 bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning)
 {
@@ -103,7 +83,7 @@ bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning)
 
 
 
-
+/*
  clock_t start_time = 0;
 
 long get_Clock()
@@ -129,7 +109,7 @@ int timer(int timestart)
     double seconds = (double)(elapsed_time*100 /CLOCKS_PER_SEC);
     
     return seconds;
-}
+}*/
 
 void add_highscore(double score)
 {
