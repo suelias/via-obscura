@@ -86,7 +86,12 @@ Elias 5.12, 20:14
     lev2 wurde verbessert
    
 Johannes 8.12
-unity tests laufen -> make test
-Highscore txt speichert immer aktuellen highscore-> unbeschrieben lassen.
-display_highscore() funktoniert noch nicht, aber du machst ja alles was mit ui zu tun hat <3
+    unity tests laufen -> make test
+	Highscore txt speichert immer aktuellen highscore-> unbeschrieben lassen.
+    display_highscore() funktoniert noch nicht, aber du machst ja alles was mit ui zu tun hat <3
     
+Elias 8.12,17:01
+    deinen scheiß repariert. Highscore system läuft. timer auch
+    die <time.h> hat so nen bisschen ihre tücken deswegen ist zeit noch nicht perfekt
+    aber weiß jetzt auch nicht wie ich das verbessern soll.
+    sigma sigma boy sigma boy sigma boy

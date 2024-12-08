@@ -10,8 +10,13 @@ int is_valid_move(int input);
 int start_timer();
 long get_Clock();*/
 void get_level_path(int ycurservalue, char* path);
+void get_highscore_path(int ycurservalue, char* path);
 bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning);
-void add_highscore(double score);
-void display_highscore();
+bool add_highscore(int score, char* highscorepath);
+void display_highscore(bool newhighscore, bool isWin, char* highscorefilename);
+void print_time();
+void init_time();
+int get_time();
+
 
 #endif // UTILS_H

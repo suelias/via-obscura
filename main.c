@@ -24,6 +24,8 @@ int main()
     Player player = {0, 0, '@', COLOR_GREEN}; 
     Keys keys = {keyCount, COLOR_YELLOW};
     int inputKey;                                   //stores pressed key info
+    char highscorefile[20];
+
 
     while(gameRunning)
     {
@@ -47,19 +49,20 @@ int main()
                 }
                 usleep((int)10000);                 //just for performance that the cpu gets some vacation
             }                 
-            get_level_path(y1, levelName);               
+            get_level_path(y1, levelName);
+            get_highscore_path(y1, highscorefile);
         }
-      
+
         //----------- Gamescreen ----------------
+        bool newhighscore = false;
         draw_Game(&player.x,&player.y,levelName);   
         draw_Charakter(&player);
         
         bool isBorderHit = false;
-
-        clock_t start_time = clock();
-        double seconds = 0;
+        init_time();
         while(!gameWon)                             //gamescreen keycheckup loop
         {
+            print_time();
             //mvprintw(5, 5, "%d", keyCount);       //just for debugging
             inputKey = getch();         
 
@@ -71,27 +74,15 @@ int main()
             {
                 break;
             }
-
-            clock_t elapsed_time = clock() - start_time;
-            seconds = (double)elapsed_time/CLOCKS_PER_SEC;
-            mvprintw(5,5,"Time %.2f seconds", seconds);
-            refresh();
-
-
-
             usleep((int)10000);                     //just for performance
         }
-        
-        if(isBorderHit == false)
+        if(gameWon)
         {
-             add_highscore(seconds);
+            newhighscore = add_highscore(get_time(),highscorefile);
         }
-       
-        
-        
         //------------- EndScreen ------------
         draw_bye_bye_screen(gameWon);
-
+        display_highscore(newhighscore, gameWon, highscorefile);
         gameWon = false;                            
         showStart = true;
 
@@ -105,7 +96,6 @@ int main()
             }
             usleep((int)10000);                     //just for performance
         }
-         
     }
     game_End();         
     return 0;

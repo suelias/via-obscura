@@ -1,5 +1,6 @@
 #include <ncurses.h>
 #include "header_files/utils.h"
+#include "header_files/ui.h"
 #include <time.h>
 #include <unistd.h>
 #include <string.h>
@@ -60,8 +61,19 @@ void get_level_path(int ycurservalue, char* path)
         strcpy(path,"lev3.txt");
     }
 }
-
-
+void get_highscore_path(int ycurservalue, char* path)
+{
+    if(ycurservalue == (int)(get_terminal_size_y_center()))
+    {
+        strcpy(path, "highscore1.txt");
+    }else if(ycurservalue == (int)(get_terminal_size_y_center())+2)
+    {
+        strcpy(path,"highscore2.txt");
+    }else
+    {
+        strcpy(path,"highscore3.txt");
+    }
+}
 
 bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning)
 {
@@ -81,44 +93,16 @@ bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning)
     }
 }
 
-
-
-/*
- clock_t start_time = 0;
-
-long get_Clock()
+int currenttime;
+bool add_highscore(int score,char* highscorefilename)
 {
-    clock_t start = clock();
-    
-    return (long)(clock()-start);
-}
-
-
-
-int start_timer()
-{
-    start_time = clock();
-    return clock();
-
-}
-
-int timer(int timestart)
-{
-    clock_t elapsed_time = clock() - start_time;
-
-    double seconds = (double)(elapsed_time*100 /CLOCKS_PER_SEC);
-    
-    return seconds;
-}*/
-
-void add_highscore(double score)
-{
-    FILE* fp = fopen("highscore.txt","r");
-    double current_highscore = 1e9;
-    
+    FILE* fp = fopen(highscorefilename,"r");
+    int current_highscore = 1e9;
+    bool newhighscore = false;
+    currenttime = score;
     if(fp != NULL)
     {
-        if(fscanf(fp,"Time %lf seconds", &current_highscore) != 1)
+        if(fscanf(fp,"%d", &current_highscore) != 1)
         {
             current_highscore = 1e9;
         }
@@ -127,38 +111,76 @@ void add_highscore(double score)
 
     if(score < current_highscore)
     {
-        fp = fopen("highscore.txt", "w");
-        if(fp == NULL)
+        fp = fopen(highscorefilename, "w");
+        if(fp != NULL)
+        {
+            fprintf(fp, "%d", score);
+            fclose(fp);
+            newhighscore = true;
+            //return;
+        }else
         {
             perror("Could not open file");
-            return;
-        }
-        fprintf(fp, "Time %.2f seconds\n", score);
-        fclose(fp);
-    }
-
-    
-
+        }   
+    }    
+    return newhighscore;
 }
 
-void display_highscore()
+void display_highscore(bool newhighscore, bool isWin, char* highscorefilename)
 {
-    FILE* fp = fopen("highscore.txt","r");
+    FILE* fp = fopen(highscorefilename,"r");
     if(fp == NULL)
     {
         perror("Could not open file");
         return;
     }
-    char buffer[256]; // only a temporer variable to store input from data
-    int row = 0;
-    while(fgets(buffer, sizeof(buffer),fp)!= NULL)
+    int highscoresek;
+    if(fscanf(fp,"%d", &highscoresek) != 1)
     {
-        mvprintw(row++, (get_terminal_size_y()/2), "%s", buffer);
+        highscoresek = -1;
+    }
+    if(newhighscore)
+    {
+        set_Color(COLOR_RED);
+        mvprintw(1,1,"new Highscore: %02d:%02d", (int)highscoresek/60,highscoresek%60);
+        reset_Color();
+    } else
+    {
+        mvprintw(1,1,"Highscore: %02d:%02d", (int)highscoresek/60,highscoresek%60);
+    }
+    if(isWin)
+    {
+        mvprintw(2,1,"your time: %02d:%02d", (int)currenttime/60,currenttime%60);
     }
     fclose(fp);
     refresh();
 }
 
+//time bums----------------
+time_t starttime;
+time_t now;
+//int countfordebugging = 0;
+
+void init_time()
+{
+    starttime = time(NULL);
+}
+
+void print_time()
+{
+    now = time(NULL);
+    int diff = now - starttime;
+    int min = (int)(diff/60);
+    int sek = diff % 60;
+    //countfordebugging++;        
+    mvprintw(1,1,"%02d:%02d",min,sek);
+    refresh();
+}
+
+int get_time()
+{
+    return time(NULL)-starttime;
+}
 
 
 

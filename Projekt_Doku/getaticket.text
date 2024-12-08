@@ -1,12 +1,13 @@
--game over screen
--start screen 
--player am anfang an die richtige stelle setzen
--timer wie lange man braucht
+-end screen sowohl steuerung als auch anweisungen wellche tasten man drück überarbeiten
+-bei endscreen kleinen sleep einbauen damit nicht tasteneingaben vom spiel mitgelesen werden versehentlich weil man noch drückt
+-taste gedrückthalten stoppen
+-unity bullshit und sowas
+-comments
+-aufräumen
 -
--
--(anpassen ans terminalsize)
--
--
+
+
+Du ließt das hier eh nicht du fauler sack.
 
 
 

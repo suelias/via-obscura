@@ -58,6 +58,7 @@
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
   "files.associations": {
     "utils.h": "c",
-    "maze.h": "c"
+    "maze.h": "c",
+    "ncurses.h": "c"
   }
 }
