@@ -126,6 +126,7 @@ int start_input(int y1, int keyInput)
         refresh();
         return y1;
     }
+    return y1;
 }
 
 void draw_bye_bye_screen(bool winCheck) 
