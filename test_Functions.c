@@ -7,17 +7,12 @@
 #include <signal.h>
 #include <string.h>                             //manupulation of chars and strings
 
-#include <unistd.h>                             //sleep for elias thanks nur vorrübergehend!
+#include <unistd.h>     
+                      //sleep for elias thanks nur vorrübergehend!
 
 //------------------------HEADER-----------------------------------------
 
-#include "header_files/main.h" //"test Kommentar"
+//"test Kommentar"
 
 
 //----------------------- MAIN ------------------------------------------
-/*
-int main()
-{
-    game_Setup();
-    print_Start_Screen();
-}*/
