@@ -85,5 +85,8 @@ Elias 5.12, 20:14
     code aufgeräumt kommentiert und variablen sinvoller benannt weil ich dich lieb hab Johannes <3
     lev2 wurde verbessert
    
-
+Johannes 8.12
+unity tests laufen -> make test
+Highscore txt speichert immer aktuellen highscore-> unbeschrieben lassen.
+display_highscore() funktoniert noch nicht, aber du machst ja alles was mit ui zu tun hat <3
     
