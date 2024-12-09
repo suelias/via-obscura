@@ -56,7 +56,7 @@ int main()
 
         //----------- Gamescreen ----------------
         bool newhighscore = false;
-        draw_Game(&player.x,&player.y,levelName);   
+        draw_map(&player.x,&player.y,levelName);   
         draw_Charakter(&player);
         
         bool isBorderHit = false;
