@@ -52,26 +52,27 @@ void get_level_path(int ycurservalue, char* path)
     
     if(ycurservalue == (int)(get_terminal_size_y_center()))
     {
-        strcpy(path, "lev1.txt");
+        strcpy(path, LEVEL_1_PATH);
     }else if(ycurservalue == (int)(get_terminal_size_y_center())+2)
     {
-        strcpy(path,"lev2.txt");
+        strcpy(path, LEVEL_2_PATH);
     }else
     {
-        strcpy(path,"lev3.txt");
+        strcpy(path, LEVEL_3_PATH);
     }
 }
+
 void get_highscore_path(int ycurservalue, char* path)
 {
     if(ycurservalue == (int)(get_terminal_size_y_center()))
     {
-        strcpy(path, "highscore1.txt");
+        strcpy(path, HIGHSCORE_1_PATH);
     }else if(ycurservalue == (int)(get_terminal_size_y_center())+2)
     {
-        strcpy(path,"highscore2.txt");
+        strcpy(path, HIGHSCORE_2_PATH);
     }else
     {
-        strcpy(path,"highscore3.txt");
+        strcpy(path, HIGHSCORE_3_PATH);
     }
 }
 
@@ -94,6 +95,7 @@ bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning)
 }
 
 int currenttime;
+
 bool add_highscore(int score,char* highscorefilename)
 {
     FILE* fp = fopen(highscorefilename,"r");
@@ -141,9 +143,9 @@ void display_highscore(bool newhighscore, bool isWin, char* highscorefilename)
     }
     if(newhighscore)
     {
-        set_Color(COLOR_RED);
+        set_color(COLOR_RED);
         mvprintw(1,1,"new Highscore: %02d:%02d", (int)highscoresek/60,highscoresek%60);
-        reset_Color();
+        reset_color();
     } else
     {
         mvprintw(1,1,"Highscore: %02d:%02d", (int)highscoresek/60,highscoresek%60);
@@ -156,10 +158,9 @@ void display_highscore(bool newhighscore, bool isWin, char* highscorefilename)
     refresh();
 }
 
-//time bums----------------
+//------- time ----
 time_t starttime;
 time_t now;
-//int countfordebugging = 0;
 
 void init_time()
 {
@@ -169,10 +170,11 @@ void init_time()
 void print_time()
 {
     now = time(NULL);
+
     int diff = now - starttime;
     int min = (int)(diff/60);
     int sek = diff % 60;
-    //countfordebugging++;        
+
     mvprintw(1,1,"%02d:%02d",min,sek);
     refresh();
 }

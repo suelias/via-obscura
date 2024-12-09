@@ -7,7 +7,7 @@
 #include "header_files/ui.h"
 #include "header_files/player.h"
 
-void game_Setup() 
+void game_setup() 
 {
     initscr();                          // Initialize the ncurses screen
     cbreak();                           // Disable line buffering, pass on everything to the program
@@ -19,7 +19,7 @@ void game_Setup()
     keypad(stdscr, TRUE);               // Enable keypad input for the standard screen
 }
 
-void game_End() 
+void game_end() 
 {
     nocbreak();                         // Return to normal line buffering
     echo();                             // Echo pressed keys to the screen

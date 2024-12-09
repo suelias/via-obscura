@@ -5,34 +5,38 @@
 #include "header_files/utils.h"
 #include "header_files/maze.h"
 
-int keyCount =0;
+int keyCount = 0;                       //global variable for *
 bool gameWon = false;
-int inputCopy;
+int inputCopy;                          //copy of input that we also know the KeyInput in draw charakter 
 
-bool draw_Charakter(Player *player) 
+bool draw_charakter(Player *player) 
 {
     move(player->y, player->x); 
-    char current = inch();              //get prev char at new location of player
+    char current = inch();                              //get prev char at new location of player
     if(current == BORDER_CHAR)
     {
-        return true;                    //true -> borderhit
+        return true;                                    //true -> borderhit
     }
     else 
     {
-        if(current == KEY_CHAR)              //true -> key collected
+        if(current == KEY_CHAR)                         //true -> key collected
         {
             keyCount--;
         }
-        if(current == FINISH_CHAR && keyCount == 0)
+        if(current == FINISH_CHAR && keyCount == 0) 
         {
             gameWon = true;
         }
-        if(current == FINISH_CHAR && keyCount != 0)
+        if(current == FINISH_CHAR && keyCount != 0)     //cannot go in Finish while not collected all keys
         {
-            int y = player->y;
+            int y = player->y;                          //Finish_char got deleted in handle_input so draw it again
             int x = player->x;
+            move(y,x);
+            set_color(FINISH_COLOR);
+            addch(FINISH_CHAR);
+            reset_color();
 
-            switch (inputCopy)
+            switch (inputCopy)                          //reverse input to send player back to old position
             {
             case KEY_UP:
                 inputCopy = KEY_DOWN;
@@ -50,20 +54,15 @@ bool draw_Charakter(Player *player)
                 break;
             }
             handle_input(player, inputCopy);
-            move(y,x);
-            set_Color(FINISH_COLOR);
-            addch(FINISH_CHAR);
-            reset_Color();
-        } else
+
+        } else                                          //normal movementcase
         {
-            set_Color(player->color);
+            set_color(player->color);
             addch(player->symbol);
-            reset_Color();
+            reset_color();
         }
-        
         refresh();
-       
-        return false;
+        return false;       
     }
 }
 
@@ -73,9 +72,9 @@ bool handle_input(Player *player, int input)
 {
     inputCopy = input;
     move(player->y, player->x); 
-    addch(' ');
+    addch(' ');                     //delete playerchar at old position
 
-    if(is_valid_move(input))    //validcheck nicht mehr in der main also nicht löschen Johannes!!
+    if(is_valid_move(input))        //validcheck nicht mehr in der main also nicht löschen Johannes!!
     {
         switch (input)
         {
@@ -95,7 +94,8 @@ bool handle_input(Player *player, int input)
             break;
         }
     }
-    bool i =  draw_Charakter(player);
-    return i;
+
+    bool isBorderHit =  draw_charakter(player);
+    return isBorderHit;
 }
 
