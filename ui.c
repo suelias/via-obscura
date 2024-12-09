@@ -180,7 +180,8 @@ void draw_bye_bye_screen(bool winCheck)
         }
     }
     reset_Color();
-    print_At_Hight("presse <ENTER> to restart",(int)3*terminalsizey/2,-1,1);        
+    print_At_Hight("press <ENTER> to restart",(int)3*terminalsizey/2,-1,1); 
+    print_At_Hight("press any key to return to start", (int)(3*terminalsizey/2)+2,-1,1);       
 }
 
 //------------------------change Color-------------------------------------------

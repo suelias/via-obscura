@@ -33,7 +33,8 @@ int main()
         char levelName[20];                         //stores level path
 
         if(showStart)                               //dont show startscreen if we want to replay level
-        {
+        {   
+            usleep((int)1000);
             int y1 = print_Start_Screen();
 
             while(true)                             //startscreen keycheck loop
@@ -81,6 +82,7 @@ int main()
             newhighscore = add_highscore(get_time(),highscorefile);
         }
         //------------- EndScreen ------------
+        usleep((int)1000);
         draw_bye_bye_screen(gameWon);
         display_highscore(newhighscore, gameWon, highscorefile);
         gameWon = false;                            
