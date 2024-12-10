@@ -94,7 +94,7 @@ bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning)
     }
 }
 
-int currenttime;
+int currenttime;        //wird gebraucht für Kommunikation zwischen display_highscore und add highscore
 
 bool add_highscore(int score,char* highscorefilename)
 {
