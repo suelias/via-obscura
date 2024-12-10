@@ -117,7 +117,7 @@ void draw_bye_bye_screen(bool winCheck)
 {
     clear();
 
-    char documentName[20];
+    char documentName[50];
 
     if(winCheck)
     {
