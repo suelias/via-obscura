@@ -1,12 +1,12 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-#define LEVEL_1_PATH "lev1.txt"
-#define LEVEL_2_PATH "lev2.txt"
-#define LEVEL_3_PATH "lev3.txt"
-#define HIGHSCORE_1_PATH "highscore1.txt"
-#define HIGHSCORE_2_PATH "highscore2.txt"
-#define HIGHSCORE_3_PATH "highscore3.txt"
+#define LEVEL_1_PATH "txt_files/lev1.txt"
+#define LEVEL_2_PATH "txt_files/lev2.txt"
+#define LEVEL_3_PATH "txt_files/lev3.txt"
+#define HIGHSCORE_1_PATH "txt_files/highscore1.txt"
+#define HIGHSCORE_2_PATH "txt_files/highscore2.txt"
+#define HIGHSCORE_3_PATH "txt_files/highscore3.txt"
 #define BORDER_CHAR '#'
 
 int get_terminal_size_x(void); // Gibt die Breite des Terminals zurück
@@ -22,7 +22,7 @@ void display_highscore(bool newhighscore, bool isWin, char* highscorefilename);
 void print_time();
 void init_time();
 int get_time();
-bool is_borderhit(char current);
+bool is_border_hit(char current);
 
 
 #endif // UTILS_H

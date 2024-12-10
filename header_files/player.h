@@ -1,5 +1,6 @@
 #ifndef PLAYER_H
 #define PLAYER_H
+#include "utils.h"
 
 extern int keyCount;
 extern bool gameWon;
@@ -11,7 +12,7 @@ typedef struct {
     short color;
 } Player;
 
-int draw_charakter(Player *player); // Zeichnet den Charakter
+bool draw_charakter(Player *player); // Zeichnet den Charakter
 bool handle_input(Player *player, int input);
 
 
