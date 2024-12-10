@@ -16,5 +16,6 @@ typedef struct
 
 void game_Setup(); // Bereitet das Terminal für das Spiel vor
 void game_End(); // Beendet das Spiel und stellt das Terminal wieder her
+void draw_Game(int *startX, int *startY, char* levname); // Zeichnet das Spielfeld
 
 #endif // GAME_H

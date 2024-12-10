@@ -7,86 +7,70 @@
 #include <time.h>
 
 
-void print_At_Hight(char* Text, int y, int xpos, int animation)   //animation ==> boolean (1=true) | y = ycoords | Text = text u wanna print
+void print_at_hight(char* Text, int ycoord, int xpos, int animation)   //animation ==> boolean (1=true) | y = ycoords | Text = text u wanna print
 {                                                               //xpos = xpos of print but if xpos == -1 than print in the center of the terminal
-    char* c = Text;                                             //c is initialized extra so that it can be moved and set back to text
-    int x;                                                      //is going to be the x coord
+    char* current = Text;                                             //c is initialized extra so that it can be moved and set back to text
+    int xcoord;                                                      
 
     if(xpos == -1)                                              //if -1 then it should be printed in the middle of the terminal
     {
-        int charcount = 0;                                      //We count all the chars to determine at which point we have to start 
-        while (*c != '\0')                                      //printing in the console so that it is really in the middle
+        int textLength = 0;                                      //We count all the chars to determine at which point we have to start 
+        while (*current != '\0')                                      
         {
-            charcount++;
-            c++;
+            textLength++;
+            current++;
         }
-        x = (int)((get_terminal_size_x_center())-charcount/2);          //we set x to the middle of console - half of the text
+        xcoord = (int)((get_terminal_size_x_center())-textLength/2);     
 
-
-    }else if (xpos > 0 && xpos <get_terminal_size_x())             //if xpos is in range it makes sense and we set x to xpos
+    }else if (xpos > 0 && xpos <get_terminal_size_x())             //Errorcheck
     {
-        x = xpos;
-    }else                                                       //else we have an error
+        xcoord = xpos;
+    }else                                                       
     {
         return;
     }
     
 
-    move(y,x);                                                  //move curser to x,y (move is a function of ncurses)
-
-    c = Text;                                                   //c is set back to the first char of Array
-    while (*c != '\0') {
-        addch(*c);                                              //prints char on witch c points at the current curserposition and 
-//                                                              //shifts curser one to the rigth(addch is function of ncurses)
-        c++;                                                    //pointer c is shifted to the next char
-
+    move(ycoord,xcoord);                                                  
+    current = Text;                                             //c set back to the first char
+    while (*current != '\0') 
+    {
+        addch(*current);                                         
+        current++;                                              
 
         if(animation==1)                                        //if "animationmode" is true --> drawing effect
         {
-            usleep((int)(30000));                               //wait to get drawingeffect
+            usleep((int)(30000));                               
         }
-        refresh();                                              //refresh to refresh
+        refresh();                                             
     }
 }
 
-int print_Start_Screen()
+int print_start_screen()
 {
     clear();
-    struct Leveldat level1;                             //struct for level1
-    level1.name = "Level 1";                            
-    level1.filename = "lev1.txt";
-
-    struct Leveldat level2;                             //struct for level2
-    level2.name = "Level 2";
-    level2.filename = "lev2.txt";
-
-    struct Leveldat level3;                             //struct for level3
-    level3.name = "Level 3";
-    level3.filename = "lev3.txt";
-
     
-    set_Color(COLOR_MAGENTA);
-    print_At_Hight("Via Obscura - Der dunkle Weg",(int)get_terminal_size_y()/4,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title (via...)
-    reset_Color();
+    set_color(COLOR_MAGENTA);
+    print_at_hight("Via Obscura - Der dunkle Weg",(int)get_terminal_size_y()/4,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title
+    reset_color();
 
-    int y1 = (int)get_terminal_size_y_center();
-    for(int i = 0; i<3; i++)
+    int ycenter = (int)get_terminal_size_y_center();
+    for(int i = 0; i<3; i++)                                    //print the 3 Level selections on start screen
     {
         char c[8];
         sprintf(c,"Level %d",i+1);
-        print_At_Hight(c,(y1 + i*2),-1,0);
+        print_at_hight(c,(ycenter + i*2),-1,0);
         usleep(300000);
     }
-    set_Color(COLOR_YELLOW);
+
+    set_color(COLOR_YELLOW);                                    //print yellow arrows
     move((int)get_terminal_size_y_center(),(int)(get_terminal_size_x_center())-4);
     addch('>');
     move((int)get_terminal_size_y_center(),(int)(get_terminal_size_x_center())+4);
     addch('<');
-    reset_Color();
-        
+    reset_color();
     refresh();
-    return y1;
-    
+    return ycenter;
 }
 
 int start_input(int y1, int keyInput)
@@ -117,12 +101,12 @@ int start_input(int y1, int keyInput)
             y1 = (int)(get_terminal_size_y_center());
         }
         
-        set_Color(COLOR_YELLOW);
+        set_color(COLOR_YELLOW);
         move(y1,(int)(get_terminal_size_x_center())-4);
         addch('>');
         move(y1,(int)(get_terminal_size_x_center())+4);
         addch('<');
-        reset_Color();
+        reset_color();
         refresh();
         return y1;
     }
@@ -152,8 +136,8 @@ void draw_bye_bye_screen(bool winCheck)
         return;
     }
                                         
-    int mapsizex = get_Map_Size_x(documentName);    //get sizes
-    int mapsizey = get_Map_Size_y(documentName);
+    int mapsizex = get_map_size_x(documentName);    //get sizes
+    int mapsizey = get_map_size_y(documentName);
     int terminalsizex = get_terminal_size_x_center();
     int terminalsizey = get_terminal_size_y_center();
 
@@ -166,7 +150,7 @@ void draw_bye_bye_screen(bool winCheck)
 
     char current;
 
-    set_Color(COLOR_YELLOW);
+    set_color(COLOR_YELLOW);
     while ((current = fgetc(fp)) != EOF) 
     {
 
@@ -179,16 +163,16 @@ void draw_bye_bye_screen(bool winCheck)
             mvprintw(row, column++, "%c", current); 
         }
     }
-    reset_Color();
-    print_At_Hight("press <ENTER> to restart",(int)3*terminalsizey/2,-1,1); 
-    print_At_Hight("press any key to return to start", (int)(3*terminalsizey/2)+2,-1,1);       
+    reset_color();
+    print_at_hight("press <ENTER> to restart",(int)3*terminalsizey/2,-1,1); 
+    print_at_hight("press any key to return to start", (int)(3*terminalsizey/2)+2,-1,1);       
 }
 
 //------------------------change Color-------------------------------------------
 
-void set_Color(short color)
+void set_color(short color)
 {
-    switch (color)                          //Define color pair 1 as selected Color for text on black background
+    switch (color)                          
     {
     case COLOR_MAGENTA:
         init_pair(1, COLOR_MAGENTA, COLOR_BLACK); 
@@ -221,10 +205,9 @@ void set_Color(short color)
     default:
         break;
     }
-                      //turns color-attribut (Pair 1 (the one e defiend)) on
 }
 
-void reset_Color()                           //turns color-attribut off
+void reset_color()                           //turns color-attribut off
 {
     attroff(COLOR_PAIR(1));
     attroff(COLOR_PAIR(2));

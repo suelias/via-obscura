@@ -11,38 +11,36 @@
 
 //------------------------HEADER-----------------------------------------
 
-#include "header_files/main.h" //"test Kommentar"
+#include "header_files/main.h" 
 #include<time.h>
 
 //----------------------- MAIN ------------------------------------------
 
 int main()
 {
-    game_Setup();
+    game_setup();
     bool gameRunning = true;
     bool showStart = true;
     Player player = {0, 0, '@', COLOR_GREEN}; 
     Keys keys = {keyCount, COLOR_YELLOW};
     int inputKey;                                   //stores pressed key info
-    char highscorefile[20];
-
+    char highscorefile[20];                         //stores highscore filepath
+    char levelName[20];                             //stores level path
 
     while(gameRunning)
     {
         //------------- Startscreen ------------
-        char levelName[20];                         //stores level path
-
-        if(showStart)                               //dont show startscreen if we want to replay level
+        
+        if(showStart)                               //skip show startscreen if we want to replay level
         {   
-            usleep((int)1000);
-            int y1 = print_Start_Screen();
+            int selectedLevcoord = print_start_screen();  //selectedLevcoord stores ycoords of yellow arrows on start screen
 
             while(true)                             //startscreen keycheck loop
             {
                 inputKey = getch();
                 if(inputKey != ERR)
                 {
-                    y1 = start_input(y1, inputKey);
+                    selectedLevcoord = start_input(selectedLevcoord, inputKey); //stores new ycoords of yellow arrows
                 }
                 if (inputKey == '\n')
                 {
@@ -50,21 +48,23 @@ int main()
                 }
                 usleep((int)10000);                 //just for performance that the cpu gets some vacation
             }                 
-            get_level_path(y1, levelName);
-            get_highscore_path(y1, highscorefile);
+            get_level_path(selectedLevcoord, levelName);
+            get_highscore_path(selectedLevcoord, highscorefile);
         }
 
         //----------- Gamescreen ----------------
+
         bool newhighscore = false;
         draw_map(&player.x,&player.y,levelName);   
-        draw_Charakter(&player);
+        draw_charakter(&player);
         
         bool isBorderHit = false;
         init_time();
+
         while(!gameWon)                             //gamescreen keycheckup loop
         {
             print_time();
-            //mvprintw(5, 5, "%d", keyCount);       //just for debugging
+
             inputKey = getch();         
 
             if(inputKey != ERR)
@@ -77,14 +77,18 @@ int main()
             }
             usleep((int)10000);                     //just for performance
         }
-        if(gameWon)
+        if(gameWon)                                
         {
             newhighscore = add_highscore(get_time(),highscorefile);
         }
+
         //------------- EndScreen ------------
-        usleep((int)1000);
+
         draw_bye_bye_screen(gameWon);
         display_highscore(newhighscore, gameWon, highscorefile);
+
+        usleep((int)1000000);                           //dumpuserprotection
+
         gameWon = false;                            
         showStart = true;
 
@@ -99,7 +103,7 @@ int main()
             usleep((int)10000);                     //just for performance
         }
     }
-    game_End();         
+    game_end();         
     return 0;
 }
 

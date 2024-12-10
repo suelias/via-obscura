@@ -7,7 +7,7 @@
 #include "header_files/ui.h"
 #include "header_files/player.h"
 
-int get_Map_Size_x(char* filename)         
+int get_map_size_x(char* filename)         
 {
     FILE* fp =fopen(filename, "r");         
 
@@ -16,16 +16,17 @@ int get_Map_Size_x(char* filename)
         return 0;
     }
 
-    int xcoord=0;                           
+    int xmax=0;    
     while(fgetc(fp)!='\n')                  
     {
-        xcoord++;
+        xmax++;
     }
+
     fclose(fp);                             
-    return xcoord;
+    return xmax;
 }
 
-int get_Map_Size_y(char* filename)         
+int get_map_size_y(char* filename)         
 {
     FILE* fp =fopen(filename, "r");
 
@@ -34,27 +35,25 @@ int get_Map_Size_y(char* filename)
         return 0;
     }
 
-    int ycoord=1;                           
-    char current;
-    while((current=fgetc(fp))!=EOF)               
+    int ymax=1;                           
+    char current;   //fgetc keeps jumping on every call, so it only called once per run and stored
+
+    while((current=fgetc(fp))!=EOF)   
     {
         if(current=='\n')                         
         {
-            ycoord++;
+            ymax++;
         }
     }
+
     fclose(fp);                             
-    return ycoord;
+    return ymax;
 }
 
 void draw_map(int *startX, int *startY, char* levname) 
 {
     clear();
-    keyCount = 0;
-    /*
-    char filepath[256];
-    snprintf(filepath, sizeof(filepath), "../LevelFiles/%s", levname);
-    */
+    keyCount = 0;                       //map is printed new so set keycount back to 0 and count new
 
     FILE* fp = fopen(levname, "r");     //open file and READ ("r")
 
@@ -65,8 +64,8 @@ void draw_map(int *startX, int *startY, char* levname)
         return;
     }
                                         
-    int mapsizex = get_Map_Size_x(levname);    //get sizes
-    int mapsizey = get_Map_Size_y(levname);
+    int mapsizex = get_map_size_x(levname);    //get sizes
+    int mapsizey = get_map_size_y(levname);
     int terminalsizex = get_terminal_size_x_center();
     int terminalsizey = get_terminal_size_y_center();
 
@@ -87,7 +86,6 @@ void draw_map(int *startX, int *startY, char* levname)
 
     while ((current = fgetc(fp)) != EOF) 
     {
-
         if(current == '\n') 
         {                           
             row++;
@@ -104,22 +102,21 @@ void draw_map(int *startX, int *startY, char* levname)
 
             mvprintw(row, column++, "%c", current); 
 
-            if(current == KEY_CHAR)
+            if(current == KEY_CHAR)         //go back to the position an print the special char again in color
             {
                 keyCount++;
-                set_Color(KEY_COLOR);
-                move(row, column-1);
+                set_color(KEY_COLOR);
+                move(row, column-1);        
                 addch(current);
-                reset_Color();
+                reset_color();
             }
             if(current == FINISH_CHAR)    
             {
-                set_Color(FINISH_COLOR);
+                set_color(FINISH_COLOR);
                 move(row, column-1);
                 addch(current);
-                reset_Color();
+                reset_color();
             }
-               
         }
     }
     fclose(fp);
