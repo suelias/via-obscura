@@ -22,7 +22,7 @@ void display_highscore(bool newhighscore, bool isWin, char* highscorefilename);
 void print_time();
 void init_time();
 int get_time();
-bool is_border_hit(char current);
+bool is_border_hit(char* current);
 
 
 #endif // UTILS_H

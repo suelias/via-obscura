@@ -7,68 +7,27 @@
 
 
 int keyCount = 0;                       //global variable for *
-bool gameWon = false;
+bool gameWon = false;                   //also global variable
 int inputCopy;                          //copy of input that we also know the KeyInput in draw charakter 
 
 bool draw_charakter(Player *player) 
 {
     move(player->y, player->x); 
     char current = inch();                              //get prev char at new location of player
-    if(is_border_hit(current))
+    
+    if(is_border_hit(&current))
     {
         return false;                                   //true -> borderhit
     }
-    else 
+    else if(new_player_location_check(player, &current))     //does player try to go in finish while not collected all keys?
     {
-        if(current == KEY_CHAR)                         //true -> key collected
-        {
-            keyCount--;
-        }
-        if(current == FINISH_CHAR && keyCount == 0) 
-        {
-            gameWon = true;
-        }
-        if(current == FINISH_CHAR && keyCount != 0)     //cannot go in Finish while not collected all keys
-        {
-            int y = player->y;                          //Finish_char got deleted in handle_input so draw it again
-            int x = player->x;
-            
-
-            switch (inputCopy)                          //reverse input to send player back to old position
-            {
-            case KEY_UP:
-                inputCopy = KEY_DOWN;
-                break;
-            case KEY_DOWN:
-                inputCopy = KEY_UP;
-                break;
-                case KEY_LEFT:
-                inputCopy = KEY_RIGHT;
-                break;
-                case KEY_RIGHT:
-                inputCopy = KEY_LEFT;
-                break;
-            default:
-                break;
-            }
-            handle_input(player, inputCopy);
-            move(y,x);      //FEHLER
-            set_color(FINISH_COLOR);
-            addch(FINISH_CHAR);
-            reset_color();
-            
-        } else                                          //normal movementcase
-        {
-            set_color(player->color);
-            addch(player->symbol);
-            reset_color();
-        }
-        refresh();
-        return true;       
+        set_color(player->color);
+        addch(player->symbol);
+        reset_color();
     }
+    refresh();
+    return true;
 }
-
-
 
 bool handle_input(Player *player, int input)
 {
@@ -101,3 +60,64 @@ bool handle_input(Player *player, int input)
     return isBorderHit;
 }
 
+void key_check(char* charToCheck)
+{
+    if(*charToCheck == KEY_CHAR)                         //true -> key collected
+        {
+            keyCount--;
+        }
+}
+
+void game_won_check(char* charToCheck)
+{
+    if(*charToCheck == FINISH_CHAR && keyCount == 0) 
+        {
+            gameWon = true;
+        }
+}
+
+void set_player_back(Player* player)
+{
+    int y = player->y;                          //Finish_char got deleted in handle_input so draw it again
+            int x = player->x;
+            
+
+            switch (inputCopy)                          //reverse input to send player back to old position
+            {
+            case KEY_UP:
+                inputCopy = KEY_DOWN;
+                break;
+            case KEY_DOWN:
+                inputCopy = KEY_UP;
+                break;
+                case KEY_LEFT:
+                inputCopy = KEY_RIGHT;
+                break;
+                case KEY_RIGHT:
+                inputCopy = KEY_LEFT;
+                break;
+            default:
+                break;
+            }
+            handle_input(player, inputCopy);
+            move(y,x);      
+            set_color(FINISH_COLOR);
+            addch(FINISH_CHAR);
+            reset_color();
+}
+
+bool new_player_location_check(Player* player, char* current)
+{
+    key_check(current);                              //keyCount update
+    game_won_check(current);
+
+    if(*current == FINISH_CHAR && keyCount != 0)     //does player try to go in finish while not collected all keys?
+    {
+        set_player_back(player);
+        return false;
+    }else
+    {
+        return true;
+    }
+    
+}
