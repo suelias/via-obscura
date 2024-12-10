@@ -31,10 +31,7 @@ bool draw_charakter(Player *player)
         {
             int y = player->y;                          //Finish_char got deleted in handle_input so draw it again
             int x = player->x;
-            move(y,x);
-            set_color(FINISH_COLOR);
-            addch(FINISH_CHAR);
-            reset_color();
+            
 
             switch (inputCopy)                          //reverse input to send player back to old position
             {
@@ -54,7 +51,11 @@ bool draw_charakter(Player *player)
                 break;
             }
             handle_input(player, inputCopy);
-
+            move(y,x);      //FEHLER
+            set_color(FINISH_COLOR);
+            addch(FINISH_CHAR);
+            reset_color();
+            
         } else                                          //normal movementcase
         {
             set_color(player->color);
