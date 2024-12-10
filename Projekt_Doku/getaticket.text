@@ -1,13 +1,17 @@
--end screen sowohl steuerung als auch anweisungen wellche tasten man drück überarbeiten
--bei endscreen kleinen sleep einbauen damit nicht tasteneingaben vom spiel mitgelesen werden versehentlich weil man noch drückt
--taste gedrückthalten stoppen
--unity bullshit und sowas
--comments
--aufräumen
+Todo ELias:
+
+-unity bullshit und sowas (elias muss noch machen)
+-draw Startscreen mit level select nicht so hard coden (--> nochmal neu machen)
+-draw_charakter überarbeiten und aufsplitten
+-utils funktionen raus nehmen und in sinnvolle files packen
+-gucken welche header in welchen files relevant sind
 -
 
 
-Du ließt das hier eh nicht du fauler sack.
+Todo John:
+-ordnerstruktur anpassen (+makefile anpassen)
+-dukumentationa
+-Level2!
 
 
 
