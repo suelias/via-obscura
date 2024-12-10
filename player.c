@@ -9,13 +9,13 @@ int keyCount = 0;                       //global variable for *
 bool gameWon = false;
 int inputCopy;                          //copy of input that we also know the KeyInput in draw charakter 
 
-bool draw_charakter(Player *player) 
+int draw_charakter(Player *player) 
 {
     move(player->y, player->x); 
     char current = inch();                              //get prev char at new location of player
-    if(current == BORDER_CHAR)
+    if(is_border_hit(current))
     {
-        return true;                                    //true -> borderhit
+        return 0;                                    //true -> borderhit
     }
     else 
     {
@@ -63,7 +63,7 @@ bool draw_charakter(Player *player)
             reset_color();
         }
         refresh();
-        return false;       
+        return 1;       
     }
 }
 

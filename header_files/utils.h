@@ -7,6 +7,7 @@
 #define HIGHSCORE_1_PATH "highscore1.txt"
 #define HIGHSCORE_2_PATH "highscore2.txt"
 #define HIGHSCORE_3_PATH "highscore3.txt"
+#define BORDER_CHAR '#'
 
 int get_terminal_size_x(void); // Gibt die Breite des Terminals zurück
 int get_terminal_size_x_center(void);
@@ -21,6 +22,7 @@ void display_highscore(bool newhighscore, bool isWin, char* highscorefilename);
 void print_time();
 void init_time();
 int get_time();
+bool is_borderhit(char current);
 
 
 #endif // UTILS_H

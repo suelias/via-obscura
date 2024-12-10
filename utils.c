@@ -184,5 +184,14 @@ int get_time()
     return time(NULL)-starttime;
 }
 
+bool is_border_hit(char current)
+{
+    if(current == BORDER_CHAR)
+    {
+        return true;
+
+    }
+    return false;
+}
 
 
