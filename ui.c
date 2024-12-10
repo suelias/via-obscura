@@ -121,10 +121,10 @@ void draw_bye_bye_screen(bool winCheck)
 
     if(winCheck)
     {
-        strcpy(documentName,"win.txt");
+        strcpy(documentName,"txt_files/win.txt");
     } else
     {
-        strcpy(documentName,"gameover.txt");
+        strcpy(documentName,"txt_files/gameover.txt");
     }
     
     FILE* fp = fopen(documentName, "r");     //open file and READ ("r")

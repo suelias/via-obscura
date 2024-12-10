@@ -5,6 +5,7 @@
 #include "header_files/utils.h"
 #include "header_files/maze.h"
 
+
 int keyCount = 0;                       //global variable for *
 bool gameWon = false;
 int inputCopy;                          //copy of input that we also know the KeyInput in draw charakter 
@@ -13,9 +14,9 @@ bool draw_charakter(Player *player)
 {
     move(player->y, player->x); 
     char current = inch();                              //get prev char at new location of player
-    if(current == BORDER_CHAR)
+    if(is_border_hit(current))
     {
-        return true;                                    //true -> borderhit
+        return false;                                   //true -> borderhit
     }
     else 
     {
@@ -63,7 +64,7 @@ bool draw_charakter(Player *player)
             reset_color();
         }
         refresh();
-        return false;       
+        return true;       
     }
 }
 
@@ -96,7 +97,7 @@ bool handle_input(Player *player, int input)
         }
     }
 
-    bool isBorderHit =  draw_charakter(player);
+    bool isBorderHit =  !draw_charakter(player);
     return isBorderHit;
 }
 
