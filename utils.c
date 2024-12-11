@@ -47,35 +47,6 @@ int is_valid_move(int input)
     }
 }
 
-void get_level_path(int ycurservalue, char* path)
-{
-    
-    if(ycurservalue == (int)(get_terminal_size_y_center()))
-    {
-        strcpy(path, LEVEL_1_PATH);
-    }else if(ycurservalue == (int)(get_terminal_size_y_center())+2)
-    {
-        strcpy(path, LEVEL_2_PATH);
-    }else
-    {
-        strcpy(path, LEVEL_3_PATH);
-    }
-}
-
-void get_highscore_path(int ycurservalue, char* path)
-{
-    if(ycurservalue == (int)(get_terminal_size_y_center()))
-    {
-        strcpy(path, HIGHSCORE_1_PATH);
-    }else if(ycurservalue == (int)(get_terminal_size_y_center())+2)
-    {
-        strcpy(path, HIGHSCORE_2_PATH);
-    }else
-    {
-        strcpy(path, HIGHSCORE_3_PATH);
-    }
-}
-
 bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning)
 {
     switch (keyInput)

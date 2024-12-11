@@ -7,6 +7,7 @@
 #include <time.h>
 
 
+
 void print_at_hight(char* Text, int ycoord, int xpos, int animation)   //animation ==> boolean (1=true) | y = ycoords | Text = text u wanna print
 {                                                               //xpos = xpos of print but if xpos == -1 than print in the center of the terminal
     char* current = Text;                                             //c is initialized extra so that it can be moved and set back to text
@@ -46,23 +47,21 @@ void print_at_hight(char* Text, int ycoord, int xpos, int animation)   //animati
     }
 }
 
-int print_start_screen()
+void print_start_screen(int amountLevel)
 {
     clear();
-    
     set_color(COLOR_MAGENTA);
     print_at_hight("Via Obscura - Der dunkle Weg",(int)get_terminal_size_y()/4,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title
     reset_color();
 
     int ycenter = (int)get_terminal_size_y_center();
-    for(int i = 0; i<3; i++)                                    //print the 3 Level selections on start screen
+    for(int i = 0; i<amountLevel; i++)                                    //print the 3 Level selections on start screen
     {
-        char c[8];
+        char c[17];
         sprintf(c,"Level %d",i+1);
         print_at_hight(c,(ycenter + i*2),-1,0);
         usleep(300000);
     }
-
     set_color(COLOR_YELLOW);                                    //print yellow arrows
     move((int)get_terminal_size_y_center(),(int)(get_terminal_size_x_center())-4);
     addch('>');
@@ -70,47 +69,72 @@ int print_start_screen()
     addch('<');
     reset_color();
     refresh();
-    return ycenter;
 }
 
-int start_input(int y1, int keyInput)
+int selectedLevel = 1;
+
+int update_start_screen(int keyInput)
 {
+    int ycoord = (int)get_terminal_size_y_center()+2*(selectedLevel-1);
+
     if(keyInput == KEY_UP || keyInput == KEY_DOWN)
     {
-        move(y1,(int)(get_terminal_size_x_center())-4);
+        move(ycoord,(int)(get_terminal_size_x_center())-4);
         addch(' ');
-        move(y1,(int)(get_terminal_size_x_center())+4);
+        move(ycoord,(int)(get_terminal_size_x_center())+4);
         addch(' ');
         switch (keyInput)
         {
         case KEY_UP:
-            y1 -= 2;
+            ycoord -= 2;
             break;
         case KEY_DOWN:
-            y1 += 2;
+            ycoord += 2;
             break;
         default:
             break;
         }
-        if(y1<(int)(get_terminal_size_y_center()))
+        if(ycoord<(int)(get_terminal_size_y_center()))
         {
-            y1 = (int)(get_terminal_size_y_center()) + 4;
+            ycoord = (int)(get_terminal_size_y_center()) + 4;
         }
-        if(y1>(int)(get_terminal_size_y_center()) + 4)
+        if(ycoord>(int)(get_terminal_size_y_center()) + 4)
         {
-            y1 = (int)(get_terminal_size_y_center());
+            ycoord = (int)(get_terminal_size_y_center());
         }
         
         set_color(COLOR_YELLOW);
-        move(y1,(int)(get_terminal_size_x_center())-4);
+        move(ycoord,(int)(get_terminal_size_x_center())-4);
         addch('>');
-        move(y1,(int)(get_terminal_size_x_center())+4);
+        move(ycoord,(int)(get_terminal_size_x_center())+4);
         addch('<');
         reset_color();
         refresh();
-        return y1;
+        selectedLevel = (ycoord-(int)get_terminal_size_y_center())/2+1;
+        return selectedLevel;
     }
-    return y1;
+    return selectedLevel;
+}
+
+void get_level_path(int level, char* levelPath, char* highscorePath)
+{
+    if(level == 1)
+    {
+        strcpy(levelPath, LEVEL_1_PATH);
+        strcpy(highscorePath, HIGHSCORE_1_PATH);
+    }else if(level == 2)
+    {
+        strcpy(levelPath, LEVEL_2_PATH);
+        strcpy(highscorePath, HIGHSCORE_2_PATH);
+    }else if(level == 3)
+    {
+        strcpy(levelPath, LEVEL_3_PATH);
+        strcpy(highscorePath, HIGHSCORE_3_PATH);
+    }else 
+    {
+        strcpy(levelPath, "ERROR no such lev");
+        strcpy(highscorePath, "ERROR no such lev");
+    }
 }
 
 void draw_bye_bye_screen(bool winCheck) 

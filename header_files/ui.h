@@ -2,11 +2,14 @@
 #define UI_H
 
 void print_at_hight(char* Text, int higth, int xpos, int animation); // Druckt Text an einer bestimmten Höhe
-int print_start_screen(); // Druckt den Startbildschirm
+
 void set_color(short color);
 void reset_color();
-int start_input(int y1, int keyInput);
+
 void draw_bye_bye_screen(bool winCheck);
+void print_start_screen(int amountLevel);
+int update_start_screen(int keyInput);
+void get_level_path(int level, char* levelPath, char* highscorePath);
 
 
 #endif // UI_H

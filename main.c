@@ -33,14 +33,15 @@ int main()
         
         if(showStart)                               //skip show startscreen if we want to replay level
         {   
-            int selectedLevcoord = print_start_screen();  //selectedLevcoord stores ycoords of yellow arrows on start screen
+            print_start_screen(3);
+            int selectedLevel;
 
             while(true)                             //startscreen keycheck loop
             {
                 inputKey = getch();
                 if(inputKey != ERR)
                 {
-                    selectedLevcoord = start_input(selectedLevcoord, inputKey); //stores new ycoords of yellow arrows
+                    selectedLevel = update_start_screen(inputKey);
                 }
                 if (inputKey == '\n')
                 {
@@ -48,8 +49,7 @@ int main()
                 }
                 usleep((int)10000);                 //just for performance that the cpu gets some vacation
             }                 
-            get_level_path(selectedLevcoord, levelName);
-            get_highscore_path(selectedLevcoord, highscorefile);
+            get_level_path(selectedLevel, levelName, highscorefile);
         }
 
         //----------- Gamescreen ----------------
