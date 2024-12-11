@@ -88,6 +88,13 @@ void draw_map(int *startX, int *startY, char* levName)
 
             mvprintw(row, column++, "%c", current); 
 
+            if(current != '#')         //go back to the position an print the special char again in color
+            {
+                set_color(COLOR_MAGENTA);
+                move(row, column-1);        
+                addch(current);
+                reset_color();
+            }
             if(current == KEY_CHAR)         //go back to the position an print the special char again in color
             {
                 keyCount++;
