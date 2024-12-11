@@ -130,31 +130,36 @@ void display_highscore(bool newhighscore, bool isWin, char* highscorefilename)
 }
 
 //------- time ----
-time_t starttime;
-time_t now;
 
+struct timespec start, end;
 void init_time()
 {
-    starttime = time(NULL);
+    clock_gettime(TRUE, &start);
 }
 
 void print_time()
 {
-    now = time(NULL);
+    clock_gettime(TRUE, &end);
 
-    int diff = now - starttime;
-    int min = (int)(diff/60);
-    int sek = diff % 60;
-
+    long seconds = end.tv_sec - start.tv_sec;
+    long nanoseconds = end.tv_nsec - start.tv_nsec;
+    double elapsed = seconds + nanoseconds * 1e-9;
+    
+    int min = (int)(elapsed/60);
+    int sek = (int)elapsed % 60;
+    
     mvprintw(1,1,"%02d:%02d",min,sek);
     refresh();
 }
 
 int get_time()
 {
-    return time(NULL)-starttime;
+    clock_gettime(TRUE, &end);
+    long seconds = end.tv_sec - start.tv_sec;
+    long nanoseconds = end.tv_nsec - start.tv_nsec;
+    double elapsed = seconds + nanoseconds * 1e-9;
+    return ((int)elapsed);
 }
-
 //-----------------
 
 bool is_border_hit(char* current)
