@@ -2,7 +2,7 @@
 #include "header_files/game.h"
 #include "header_files/ui.h"
 #include "header_files/player.h"
-//header aufgeräumt
+
 
 void get_map_size(int* x, int* y, char* filename)
 {
