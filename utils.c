@@ -159,4 +159,7 @@ bool is_border_hit(char* current)
     return false;
 }
 
+bool error_check(char* levelname)   //soll checken ob terminal groß genug ist für level displayen sonst game running = false und break;
+{
 
+}

@@ -7,36 +7,24 @@
 #include "header_files/ui.h"
 #include "header_files/player.h"
 
-int get_map_size_x(char* filename)         
+void get_map_size(int* x, int* y, char* filename)
 {
-    FILE* fp =fopen(filename, "r");         
+    FILE* fp =fopen(filename, "r");    
 
     if(fp == NULL)                        
     {
-        return 0;
+        return;
     }
 
-    int xmax=0;    
-    while(fgetc(fp)!='\n')                  
+    int xmax=0, ymax=1;
+
+    char current;   //fgetc keeps jumping on every call, so it only called once per run and stored
+
+    while(current= fgetc(fp)!='\n')                  
     {
         xmax++;
     }
-
-    fclose(fp);                             
-    return xmax;
-}
-
-int get_map_size_y(char* filename)         
-{
-    FILE* fp =fopen(filename, "r");
-
-    if(fp == NULL)                          
-    {
-        return 0;
-    }
-
-    int ymax=1;                           
-    char current;   //fgetc keeps jumping on every call, so it only called once per run and stored
+    *x = xmax;
 
     while((current=fgetc(fp))!=EOF)   
     {
@@ -45,9 +33,9 @@ int get_map_size_y(char* filename)
             ymax++;
         }
     }
+    *y = ymax;
 
-    fclose(fp);                             
-    return ymax;
+    fclose(fp);
 }
 
 void draw_map(int *startX, int *startY, char* levname) 
@@ -64,8 +52,8 @@ void draw_map(int *startX, int *startY, char* levname)
         return;
     }
                                         
-    int mapsizex = get_map_size_x(levname);    //get sizes
-    int mapsizey = get_map_size_y(levname);
+    int mapsizex, mapsizey;
+    get_map_size(&mapsizex, &mapsizey, levname);
     int terminalsizex, terminalsizey; 
     get_terminal_size_center(&terminalsizex, &terminalsizey);
      

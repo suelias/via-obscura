@@ -49,8 +49,11 @@ void print_at_hight(char* Text, int ycoord, int xpos, int animation)   //animati
     }
 }
 
+int selectedLevel = 1;  //muss in print start screen wieder auf eins gesetzt werden
+
 void print_start_screen(int amountLevel)
 {
+    selectedLevel = 1;
     int terminalsizex, terminalsizey;
     get_terminal_size_center(&terminalsizex, &terminalsizey);
     clear();
@@ -74,8 +77,6 @@ void print_start_screen(int amountLevel)
     reset_color();
     refresh();
 }
-
-int selectedLevel = 1;
 
 int update_start_screen(int keyInput)
 {
@@ -169,8 +170,8 @@ void draw_bye_bye_screen(bool winCheck)
         return;
     }
                                         
-    int mapsizex = get_map_size_x(documentName);    //get sizes
-    int mapsizey = get_map_size_y(documentName);
+    int mapsizex, mapsizey;
+    get_map_size(&mapsizex, &mapsizey, documentName);
 
     
 
