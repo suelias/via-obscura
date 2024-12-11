@@ -95,3 +95,17 @@ Elias 8.12,17:01
     die <time.h> hat so nen bisschen ihre tücken deswegen ist zeit noch nicht perfekt
     aber weiß jetzt auch nicht wie ich das verbessern soll.
     sigma sigma boy sigma boy sigma boy
+
+Elias 11.12,19:22
+    Startscreen verbessern
+    drawCharakter verbessert
+    ALLE header außer test_Functions aufgeräumt.
+    get_map_size und get_terminal_size verschlankt nur noch eine funktion mit pointern
+    printAtHight mit bool für animationsanfrage
+    level auswahl bug gefixed
+    paths zu win.txt und gameover.txt jetzt auch defiend
+
+    untiy bums habe ich noch nicht gemacht muss ich nochmal mit chat mich dran setzen.
+
+    Info für Johannes:  display_highscore muss in utils bleiben (steht da erklärt) es sei denn du setzt dich nochmal nh stunde hin
+    test_Functions ist jetzt fehlerhaft weil ich ja ein paar Funktionen umgeschrieben habe aber ist mir egal mache ich freitag <3

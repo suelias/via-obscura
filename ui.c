@@ -1,14 +1,14 @@
 #include <ncurses.h>
+#include <unistd.h>  
 #include <string.h>
 #include "header_files/ui.h"
 #include "header_files/utils.h"
-#include "header_files/maze.h"
-#include <unistd.h>  
-#include <time.h>
+#include "header_files/maze.h" 
+//header bereits aufgeräumt
 
 
 
-void print_at_hight(char* Text, int ycoord, int xpos, int animation)   //animation ==> boolean (1=true) | y = ycoords | Text = text u wanna print
+void print_at_hight(char* Text, int ycoord, int xpos, bool animation)   //animation ==> boolean (1=true) | y = ycoords | Text = text u wanna print
 {                                                               //xpos = xpos of print but if xpos == -1 than print in the center of the terminal
     int terminalsizex, terminalsizey;
     get_terminal_size_center(&terminalsizex, &terminalsizey);
@@ -41,7 +41,7 @@ void print_at_hight(char* Text, int ycoord, int xpos, int animation)   //animati
         addch(*current);                                         
         current++;                                              
 
-        if(animation==1)                                        //if "animationmode" is true --> drawing effect
+        if(animation)                                        //if "animationmode" is true --> drawing effect
         {
             usleep((int)(30000));                               
         }
@@ -58,7 +58,7 @@ void print_start_screen(int amountLevel)
     get_terminal_size_center(&terminalsizex, &terminalsizey);
     clear();
     set_color(COLOR_MAGENTA);
-    print_at_hight("Via Obscura - Der dunkle Weg",(int)terminalsizey/2,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title
+    print_at_hight("Via Obscura - Der dunkle Weg",(int)terminalsizey/2,-1,true);    //print in thr center (but y just 1/4 down) and with animation Title
     reset_color();
 
     int ycenter = terminalsizey;
@@ -66,7 +66,7 @@ void print_start_screen(int amountLevel)
     {
         char c[17];
         sprintf(c,"Level %d",i+1);
-        print_at_hight(c,(ycenter + i*2),-1,0);
+        print_at_hight(c,(ycenter + i*2),-1,false);
         usleep(300000);
     }
     set_color(COLOR_YELLOW);                                    //print yellow arrows
@@ -196,8 +196,8 @@ void draw_bye_bye_screen(bool winCheck)
         }
     }
     reset_color();
-    print_at_hight("press <ENTER> to restart",(int)3*terminalsizey/2,-1,1); 
-    print_at_hight("press any key to return to start", (int)(3*terminalsizey/2)+2,-1,1);       
+    print_at_hight("press <ENTER> to restart",(int)3*terminalsizey/2,-1,true); 
+    print_at_hight("press any key to return to start", (int)(3*terminalsizey/2)+2,-1,true);       
 }
 
 //------------------------change Color-------------------------------------------

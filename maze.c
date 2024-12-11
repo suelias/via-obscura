@@ -1,11 +1,8 @@
-#include <stdio.h>
 #include <ncurses.h>
-#include <stdlib.h>
-#include "header_files/maze.h"
 #include "header_files/game.h"
-#include "header_files/utils.h"
 #include "header_files/ui.h"
 #include "header_files/player.h"
+//header aufgeräumt
 
 void get_map_size(int* x, int* y, char* filename)
 {
@@ -38,22 +35,22 @@ void get_map_size(int* x, int* y, char* filename)
     fclose(fp);
 }
 
-void draw_map(int *startX, int *startY, char* levname) 
+void draw_map(int *startX, int *startY, char* levName) 
 {
     clear();
     keyCount = 0;                       //map is printed new so set keycount back to 0 and count new
 
-    FILE* fp = fopen(levname, "r");     //open file and READ ("r")
+    FILE* fp = fopen(levName, "r");     //open file and READ ("r")
 
     if(fp == NULL)                      //Errorcheck
     {                    
-        mvprintw(0, 0, "Error: Could not open file %s", levname);
+        mvprintw(0, 0, "Error: Could not open file %s", levName);
         refresh();
         return;
     }
                                         
     int mapsizex, mapsizey;
-    get_map_size(&mapsizex, &mapsizey, levname);
+    get_map_size(&mapsizex, &mapsizey, levName);
     int terminalsizex, terminalsizey; 
     get_terminal_size_center(&terminalsizex, &terminalsizey);
      
@@ -110,4 +107,23 @@ void draw_map(int *startX, int *startY, char* levname)
     }
     fclose(fp);
     refresh();
+}
+
+bool error_check(char* levelName)   //soll checken ob terminal groß genug ist für level displayen sonst game running = false und break;
+{
+    int mapx, mapy;
+    get_map_size(&mapx, &mapy, levelName);
+
+    int terminalx, terminaly;
+    get_terminal_size_center(&terminalx, &terminaly);
+
+    terminalx*=2;       //because we got just center value 
+    terminaly*=2;
+
+    if(mapx <=terminalx && mapy <= terminaly)
+    {
+        return true;
+    }
+    
+    return false;
 }

@@ -1,9 +1,10 @@
 #include <ncurses.h>
+#include <time.h>
 #include "header_files/utils.h"
 #include "header_files/ui.h"
-#include <time.h>
-#include <unistd.h>
-#include <string.h>
+//header aufgeräumt
+
+
 
 
 void get_terminal_size_center(int* x, int* y)
@@ -86,7 +87,7 @@ bool add_highscore(int score,char* highscorefilename)
     return newhighscore;
 }
 
-void display_highscore(bool newhighscore, bool isWin, char* highscorefilename)
+void display_highscore(bool newhighscore, bool isWin, char* highscorefilename) //notiz für John: kannst du nicht so einfach in ui.c packen weil currenttime kommuniziert zwischen beiden :)
 {
     FILE* fp = fopen(highscorefilename,"r");
     if(fp == NULL)
@@ -159,7 +160,4 @@ bool is_border_hit(char* current)
     return false;
 }
 
-bool error_check(char* levelname)   //soll checken ob terminal groß genug ist für level displayen sonst game running = false und break;
-{
 
-}

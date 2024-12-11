@@ -1,18 +1,11 @@
 //----------------------LIBRARYS---------------------------------------
 
-#include <stdio.h>
-#include <ncurses.h>                            //used for interface interaction and input
-                                                //include interface of main-functions
-#include <stdlib.h>                             // standard C-bib
-#include <signal.h>
-#include <string.h>                             //manupulation of chars and strings
-
-#include <unistd.h>                             //sleep 
+#include <ncurses.h>                                                                  
+#include <unistd.h>                             
 
 //------------------------HEADER-----------------------------------------
 
 #include "header_files/main.h" 
-#include<time.h>
 
 //----------------------- MAIN ------------------------------------------
 
@@ -58,6 +51,12 @@ int main()
         draw_map(&player.x,&player.y,levelName);   
         draw_charakter(&player);
         
+        if(!error_check(levelName))
+        {
+            break;
+        }
+
+
         bool isBorderHit = false;
         init_time();
 

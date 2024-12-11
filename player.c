@@ -2,8 +2,8 @@
 #include "header_files/ui.h"
 #include "header_files/player.h"
 #include "header_files/game.h"      //enthält char definitionen
-#include "header_files/utils.h"
-#include "header_files/maze.h"
+//header aufgeräumt
+
 
 
 int keyCount = 0;                       //global variable for *
