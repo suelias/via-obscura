@@ -5,24 +5,11 @@
 #include <unistd.h>
 #include <string.h>
 
-int get_terminal_size_x(void) 
-{
-    return getmaxx(stdscr);     
-}
 
-int get_terminal_size_x_center(void)
+void get_terminal_size_center(int* x, int* y)
 {
-    return (int)getmaxx(stdscr)/2; 
-}
-
-int get_terminal_size_y(void) 
-{
-   return getmaxy(stdscr);     
-}
-
-int get_terminal_size_y_center(void) 
-{
-   return (int)getmaxy(stdscr)/2;     
+    *x = (int)getmaxx(stdscr)/2;
+    *y = (int)getmaxy(stdscr)/2;
 }
 
 int is_valid_move(int input)
@@ -132,6 +119,7 @@ void display_highscore(bool newhighscore, bool isWin, char* highscorefilename)
 //------- time ----
 
 struct timespec start, end;
+
 void init_time()
 {
     clock_gettime(TRUE, &start);

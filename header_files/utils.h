@@ -9,10 +9,7 @@
 #define HIGHSCORE_3_PATH "txt_files/highscore3.txt"
 #define BORDER_CHAR '#'
 
-int get_terminal_size_x(void); // Gibt die Breite des Terminals zurück
-int get_terminal_size_x_center(void);
-int get_terminal_size_y(void); // Gibt die Höhe des Terminals zurück
-int get_terminal_size_y_center(void);
+void get_terminal_size_center(int* x, int* y);
 int is_valid_move(int input);
 bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning);
 bool add_highscore(int score, char* highscorepath);

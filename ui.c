@@ -10,6 +10,8 @@
 
 void print_at_hight(char* Text, int ycoord, int xpos, int animation)   //animation ==> boolean (1=true) | y = ycoords | Text = text u wanna print
 {                                                               //xpos = xpos of print but if xpos == -1 than print in the center of the terminal
+    int terminalsizex, terminalsizey;
+    get_terminal_size_center(&terminalsizex, &terminalsizey);
     char* current = Text;                                             //c is initialized extra so that it can be moved and set back to text
     int xcoord;                                                      
 
@@ -21,9 +23,9 @@ void print_at_hight(char* Text, int ycoord, int xpos, int animation)   //animati
             textLength++;
             current++;
         }
-        xcoord = (int)((get_terminal_size_x_center())-textLength/2);     
+        xcoord = (int)(terminalsizex-textLength/2);     
 
-    }else if (xpos > 0 && xpos <get_terminal_size_x())             //Errorcheck
+    }else if (xpos > 0 && xpos <terminalsizex*2)             //Errorcheck
     {
         xcoord = xpos;
     }else                                                       
@@ -49,12 +51,14 @@ void print_at_hight(char* Text, int ycoord, int xpos, int animation)   //animati
 
 void print_start_screen(int amountLevel)
 {
+    int terminalsizex, terminalsizey;
+    get_terminal_size_center(&terminalsizex, &terminalsizey);
     clear();
     set_color(COLOR_MAGENTA);
-    print_at_hight("Via Obscura - Der dunkle Weg",(int)get_terminal_size_y()/4,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title
+    print_at_hight("Via Obscura - Der dunkle Weg",(int)terminalsizey/2,-1,1);    //print in thr center (but y just 1/4 down) and with animation Title
     reset_color();
 
-    int ycenter = (int)get_terminal_size_y_center();
+    int ycenter = terminalsizey;
     for(int i = 0; i<amountLevel; i++)                                    //print the 3 Level selections on start screen
     {
         char c[17];
@@ -63,9 +67,9 @@ void print_start_screen(int amountLevel)
         usleep(300000);
     }
     set_color(COLOR_YELLOW);                                    //print yellow arrows
-    move((int)get_terminal_size_y_center(),(int)(get_terminal_size_x_center())-4);
+    move(terminalsizey,terminalsizex-4);
     addch('>');
-    move((int)get_terminal_size_y_center(),(int)(get_terminal_size_x_center())+4);
+    move(terminalsizey,terminalsizex+4);
     addch('<');
     reset_color();
     refresh();
@@ -75,13 +79,16 @@ int selectedLevel = 1;
 
 int update_start_screen(int keyInput)
 {
-    int ycoord = (int)get_terminal_size_y_center()+2*(selectedLevel-1);
+    int terminalsizex, terminalsizey;
+    get_terminal_size_center(&terminalsizex, &terminalsizey);
+
+    int ycoord = terminalsizey+2*(selectedLevel-1);
 
     if(keyInput == KEY_UP || keyInput == KEY_DOWN)
     {
-        move(ycoord,(int)(get_terminal_size_x_center())-4);
+        move(ycoord,terminalsizex-4);
         addch(' ');
-        move(ycoord,(int)(get_terminal_size_x_center())+4);
+        move(ycoord,terminalsizex+4);
         addch(' ');
         switch (keyInput)
         {
@@ -94,23 +101,23 @@ int update_start_screen(int keyInput)
         default:
             break;
         }
-        if(ycoord<(int)(get_terminal_size_y_center()))
+        if(ycoord<terminalsizey)
         {
-            ycoord = (int)(get_terminal_size_y_center()) + 4;
+            ycoord = terminalsizey + 4;
         }
-        if(ycoord>(int)(get_terminal_size_y_center()) + 4)
+        if(ycoord>terminalsizey + 4)
         {
-            ycoord = (int)(get_terminal_size_y_center());
+            ycoord = terminalsizey;
         }
         
         set_color(COLOR_YELLOW);
-        move(ycoord,(int)(get_terminal_size_x_center())-4);
+        move(ycoord,terminalsizex-4);
         addch('>');
-        move(ycoord,(int)(get_terminal_size_x_center())+4);
+        move(ycoord,terminalsizex+4);
         addch('<');
         reset_color();
         refresh();
-        selectedLevel = (ycoord-(int)get_terminal_size_y_center())/2+1;
+        selectedLevel = (ycoord-terminalsizey)/2+1;
         return selectedLevel;
     }
     return selectedLevel;
@@ -140,6 +147,8 @@ void get_level_path(int level, char* levelPath, char* highscorePath)
 void draw_bye_bye_screen(bool winCheck) 
 {
     clear();
+    int terminalsizex, terminalsizey;
+    get_terminal_size_center(&terminalsizex, &terminalsizey);
 
     char documentName[50];
 
@@ -162,8 +171,6 @@ void draw_bye_bye_screen(bool winCheck)
                                         
     int mapsizex = get_map_size_x(documentName);    //get sizes
     int mapsizey = get_map_size_y(documentName);
-    int terminalsizex = get_terminal_size_x_center();
-    int terminalsizey = get_terminal_size_y_center();
 
     
 

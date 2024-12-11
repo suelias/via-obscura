@@ -66,8 +66,9 @@ void draw_map(int *startX, int *startY, char* levname)
                                         
     int mapsizex = get_map_size_x(levname);    //get sizes
     int mapsizey = get_map_size_y(levname);
-    int terminalsizex = get_terminal_size_x_center();
-    int terminalsizey = get_terminal_size_y_center();
+    int terminalsizex, terminalsizey; 
+    get_terminal_size_center(&terminalsizex, &terminalsizey);
+     
 
     if(mapsizex == -1 || mapsizey == -1)    //Errorcheck
     {
