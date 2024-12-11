@@ -7,6 +7,8 @@
 #define HIGHSCORE_1_PATH "txt_files/highscore1.txt"
 #define HIGHSCORE_2_PATH "txt_files/highscore2.txt"
 #define HIGHSCORE_3_PATH "txt_files/highscore3.txt"
+#define WIN_PATH "txt_files/win.txt"
+#define GAMEOVER_PATH "txt_files/gameover.txt"
 #define BORDER_CHAR '#'
 
 void get_terminal_size_center(int* x, int* y);
