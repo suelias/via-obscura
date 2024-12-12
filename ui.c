@@ -78,7 +78,7 @@ void print_start_screen(int amountLevel)
     refresh();
 }
 
-int update_start_screen(int keyInput)
+int update_start_screen(int keyInput, int levelCount)
 {
     int terminalsizex, terminalsizey;
     get_terminal_size_center(&terminalsizex, &terminalsizey);
@@ -104,9 +104,9 @@ int update_start_screen(int keyInput)
         }
         if(ycoord<terminalsizey)
         {
-            ycoord = terminalsizey + 4;
+            ycoord = terminalsizey + 2*(levelCount-1);
         }
-        if(ycoord>terminalsizey + 4)
+        if(ycoord>terminalsizey + 2*(levelCount-1))
         {
             ycoord = terminalsizey;
         }
@@ -126,22 +126,24 @@ int update_start_screen(int keyInput)
 
 void get_level_path(int level, char* levelPath, char* highscorePath)
 {
-    if(level == 1)
+    switch (level)
     {
+    case 1:
         strcpy(levelPath, LEVEL_1_PATH);
         strcpy(highscorePath, HIGHSCORE_1_PATH);
-    }else if(level == 2)
-    {
+        break;
+    case 2:
         strcpy(levelPath, LEVEL_2_PATH);
         strcpy(highscorePath, HIGHSCORE_2_PATH);
-    }else if(level == 3)
-    {
+        break;
+    case 3:
         strcpy(levelPath, LEVEL_3_PATH);
         strcpy(highscorePath, HIGHSCORE_3_PATH);
-    }else 
-    {
+        break;
+    default:
         strcpy(levelPath, "ERROR no such lev");
         strcpy(highscorePath, "ERROR no such lev");
+        break;
     }
 }
 

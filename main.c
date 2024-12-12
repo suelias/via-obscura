@@ -19,6 +19,7 @@ int main()
     int inputKey;                                   //stores pressed key info
     char highscorefile[20];                         //stores highscore filepath
     char levelName[20];                             //stores level path
+    int levelAmount = 3;
 
     while(gameRunning)
     {
@@ -26,7 +27,7 @@ int main()
         
         if(showStart)                               //skip show startscreen if we want to replay level
         {   
-            print_start_screen(3);
+            print_start_screen(levelAmount);
             int selectedLevel;
 
             while(true)                             //startscreen keycheck loop
@@ -34,7 +35,7 @@ int main()
                 inputKey = getch();
                 if(inputKey != ERR)
                 {
-                    selectedLevel = update_start_screen(inputKey);
+                    selectedLevel = update_start_screen(inputKey, levelAmount);
                 }
                 if (inputKey == '\n')
                 {

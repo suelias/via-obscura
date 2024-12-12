@@ -6,7 +6,7 @@ void set_color(short color);
 void reset_color();
 void draw_bye_bye_screen(bool winCheck);
 void print_start_screen(int amountLevel);
-int update_start_screen(int keyInput);
+int update_start_screen(int keyInput, int levelCount);
 void get_level_path(int level, char* levelPath, char* highscorePath);
 
 
