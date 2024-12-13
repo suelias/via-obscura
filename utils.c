@@ -1,4 +1,4 @@
-#define _POSIX_C_SOURCE 199309L
+#define _POSIX_C_SOURCE 199309L //mit chat gemacht
 #include <ncurses.h>
 #include <time.h>
 #include "header_files/utils.h"
@@ -118,7 +118,7 @@ void display_highscore(bool newhighscore, bool isWin, char* highscorefilename) /
     refresh();
 }
 
-//------- time ----
+//------- time ---- mit chat gemacht
 
 struct timespec start, end;
 
