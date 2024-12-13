@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 199309L
 #include <ncurses.h>
 #include <time.h>
 #include "header_files/utils.h"
@@ -123,12 +124,12 @@ struct timespec start, end;
 
 void init_time()
 {
-    clock_gettime(TRUE, &start);
+    clock_gettime(CLOCK_MONOTONIC, &start);
 }
 
 void print_time()
 {
-    clock_gettime(TRUE, &end);
+    clock_gettime(CLOCK_MONOTONIC, &end);
 
     long seconds = end.tv_sec - start.tv_sec;
     long nanoseconds = end.tv_nsec - start.tv_nsec;
@@ -143,12 +144,13 @@ void print_time()
 
 int get_time()
 {
-    clock_gettime(TRUE, &end);
+    clock_gettime(CLOCK_MONOTONIC, &end);
     long seconds = end.tv_sec - start.tv_sec;
     long nanoseconds = end.tv_nsec - start.tv_nsec;
     double elapsed = seconds + nanoseconds * 1e-9;
     return ((int)elapsed);
 }
+
 //-----------------
 
 bool is_border_hit(char* current)
