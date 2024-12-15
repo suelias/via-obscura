@@ -122,14 +122,19 @@ void display_highscore(bool newhighscore, bool isWin, char* highscorefilename) /
 
 struct timespec start, end;
 
+int cock_gettime(clockid_t clockId, struct timespec *pointer)
+{
+    clock_gettime(clockId, pointer);
+}
+
 void init_time()
 {
-    clock_gettime(CLOCK_MONOTONIC, &start);
+    cock_gettime(CLOCK_MONOTONIC, &start);
 }
 
 void print_time()
 {
-    clock_gettime(CLOCK_MONOTONIC, &end);
+    cock_gettime(CLOCK_MONOTONIC, &end);
 
     long seconds = end.tv_sec - start.tv_sec;
     long nanoseconds = end.tv_nsec - start.tv_nsec;
@@ -144,7 +149,7 @@ void print_time()
 
 int get_time()
 {
-    clock_gettime(CLOCK_MONOTONIC, &end);
+    cock_gettime(CLOCK_MONOTONIC, &end);
     long seconds = end.tv_sec - start.tv_sec;
     long nanoseconds = end.tv_nsec - start.tv_nsec;
     double elapsed = seconds + nanoseconds * 1e-9;
@@ -161,5 +166,6 @@ bool is_border_hit(char* current)
     }
     return false;
 }
+
 
 
