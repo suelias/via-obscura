@@ -17,7 +17,7 @@ void get_map_size(int* x, int* y, char* filename)
 
     char current;   //fgetc keeps jumping on every call, so it only called once per run and stored
 
-    while(current= fgetc(fp)!='\n')                  
+    while((current= fgetc(fp))!='\n')                  
     {
         xmax++;
     }

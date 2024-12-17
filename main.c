@@ -1,7 +1,8 @@
 //----------------------LIBRARYS---------------------------------------
 
 #include <ncurses.h>                                                                  
-#include <unistd.h>                             
+#include <unistd.h>      
+#include <stdio.h>                       
 
 //------------------------HEADER-----------------------------------------
 
@@ -16,8 +17,8 @@ int main()
     bool showStart = true;
     Player player = {0, 0, '@', COLOR_GREEN}; 
     Keys keys = {keyCount, COLOR_YELLOW};
-    int inputKey;                                   //stores pressed key info
-    char highscorefile[20];                         //stores highscore filepath
+    int inputKey;                                   
+    char highscorefile[20];                       
     char levelName[20];                             //stores level path
     int levelAmount = 3;
 
@@ -48,11 +49,11 @@ int main()
 
         //----------- Gamescreen ----------------
 
-        bool newhighscore = false;
+        bool newHighscore = false;
         draw_map(&player.x,&player.y,levelName);   
         draw_charakter(&player);
         
-        if(!error_check(levelName))
+        if(!error_check(levelName))                 //checks if terminal is big enough to print map
         {
             break;
         }
@@ -79,13 +80,13 @@ int main()
         }
         if(gameWon)                                
         {
-            newhighscore = add_highscore(get_time(),highscorefile);
+            newHighscore = add_highscore(get_time(),highscorefile);
         }
 
         //------------- EndScreen ------------
 
         draw_bye_bye_screen(gameWon);
-        display_highscore(newhighscore, gameWon, highscorefile);
+        display_highscore(newHighscore, gameWon, highscorefile);
 
         usleep((int)1000000);                           //dumpuserprotection
 
