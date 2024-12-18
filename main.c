@@ -71,11 +71,12 @@ int main()
             if(inputKey != ERR)
             {
                 isBorderHit = handle_input(&player, inputKey); 
-            }
             if(isBorderHit)
             {
                 break;
             }
+            }
+           
             usleep((int)10000);                     //just for performance
         }
         if(gameWon)                                
