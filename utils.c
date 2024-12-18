@@ -146,9 +146,7 @@ void print_time()
 int get_time()
 {
     long seconds = end.tv_sec - start.tv_sec;
-    long nanoseconds = end.tv_nsec - start.tv_nsec;
-    double elapsed = seconds + nanoseconds * 1e-9;
-    return ((int)elapsed);
+    return ((int)seconds);
 }
 
 //-----------------
