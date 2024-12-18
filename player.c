@@ -13,13 +13,13 @@ int inputCopy;                          //copy of input that we also know the Ke
 bool draw_charakter(Player *player) 
 {
     move(player->y, player->x); 
-    char current = inch();                              //get prev char at new location of player
+    char current = inch();                              
     
     if(is_border_hit(&current))
     {
-        return false;                                   //true -> borderhit
+        return false;                                   
     }
-    else if(new_player_location_check(player, &current))     //does player try to go in finish while not collected all keys?
+    else if(new_player_location_check(player, &current))     //only false if user wants to go to finish without collecting all keys 
     {
         set_color(player->color);
         addch(player->symbol);
@@ -79,7 +79,7 @@ void game_won_check(char* charToCheck)
 void set_player_back(Player* player)
 {
     int y = player->y;                          //Finish_char got deleted in handle_input so draw it again
-            int x = player->x;
+    int x = player->x;
             
 
             switch (inputCopy)                          //reverse input to send player back to old position

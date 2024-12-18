@@ -85,7 +85,7 @@ int main()
 
         //------------- EndScreen ------------
 
-        draw_bye_bye_screen(gameWon);
+        print_end_screen(gameWon);
         display_highscore(newHighscore, gameWon, highscorefile);
 
         usleep((int)1000000);                           //dumpuserprotection

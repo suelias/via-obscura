@@ -3,7 +3,7 @@
 #include <time.h>
 #include "header_files/utils.h"
 #include "header_files/ui.h"
-
+#include <string.h>
 
 
 
@@ -116,6 +116,29 @@ void display_highscore(bool newhighscore, bool isWin, char* highscorefilename) /
     }
     fclose(fp);
     refresh();
+}
+
+void get_level_path(int level, char* levelPath, char* highscorePath)
+{
+    switch (level)
+    {
+    case 1:
+        strcpy(levelPath, LEVEL_1_PATH);
+        strcpy(highscorePath, HIGHSCORE_1_PATH);
+        break;
+    case 2:
+        strcpy(levelPath, LEVEL_2_PATH);
+        strcpy(highscorePath, HIGHSCORE_2_PATH);
+        break;
+    case 3:
+        strcpy(levelPath, LEVEL_3_PATH);
+        strcpy(highscorePath, HIGHSCORE_3_PATH);
+        break;
+    default:
+        strcpy(levelPath, "ERROR no such lev");
+        strcpy(highscorePath, "ERROR no such lev");
+        break;
+    }
 }
 
 //------- time ---- mit chat gemacht

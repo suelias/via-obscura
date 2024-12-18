@@ -4,7 +4,7 @@
 void print_at_hight(char* Text, int higth, int xpos, bool animation); // Druckt Text an einer bestimmten Höhe
 void set_color(short color);
 void reset_color();
-void draw_bye_bye_screen(bool winCheck);
+void print_end_screen(bool winCheck);
 void print_start_screen(int amountLevel);
 int update_start_screen(int keyInput, int levelCount);
 void get_level_path(int level, char* levelPath, char* highscorePath);

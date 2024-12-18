@@ -20,6 +20,8 @@ void print_time();
 void init_time();
 int get_time();
 bool is_border_hit(char* current);
+void get_level_path(int level, char* levelPath, char* highscorePath);
+
 
 
 #endif // UTILS_H
