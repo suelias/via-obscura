@@ -18,8 +18,19 @@ void tearDown(void){}
 void test_get_level_path(void)
 {
     char levelName[20];
-    get_level_path(0,levelName);
-    TEST_ASSERT_EQUAL_STRING("lev1.txt",levelName); // tests if y1 equals correct txt-input
+    char highscorepath[20];
+
+    get_level_path(1,levelName,highscorepath);
+    TEST_ASSERT_EQUAL_STRING(LEVEL_1_PATH,levelName);
+    TEST_ASSERT_EQUAL_STRING(HIGHSCORE_1_PATH,highscorepath);
+
+    get_level_path(2,levelName,highscorepath);
+    TEST_ASSERT_EQUAL_STRING(LEVEL_2_PATH,levelName);
+    TEST_ASSERT_EQUAL_STRING(HIGHSCORE_2_PATH,highscorepath);
+    
+    get_level_path(3,levelName,highscorepath);
+    TEST_ASSERT_EQUAL_STRING(LEVEL_3_PATH,levelName);
+    TEST_ASSERT_EQUAL_STRING(HIGHSCORE_3_PATH,highscorepath);
 }
 
 void test_handle_input(void) // tests if player coordinates gets updated correctly
