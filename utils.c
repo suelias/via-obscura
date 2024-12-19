@@ -105,7 +105,10 @@ void display_highscore(bool newHighscore, bool isWin, char* highscoreFileName)
         reset_color();
     } else
     {
-        mvprintw(1,1,"Highscore: %02d:%02d", (int)highscoreSek/60,highscoreSek%60);
+        if(highscoreSek != 10000)       //default value = 10000
+        {
+            mvprintw(1,1,"Highscore: %02d:%02d", (int)highscoreSek/60,highscoreSek%60);
+        }
     }
     if(isWin)
     {
