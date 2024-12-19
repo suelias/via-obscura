@@ -116,7 +116,7 @@ void draw_map(int *startX, int *startY, char* levName)
     refresh();
 }
 
-bool error_check(char* levelName)   //soll checken ob terminal groß genug ist für level displayen sonst game running = false und break;
+bool error_check(char* levelName)   //is terminal big enough?
 {
     int mapx, mapy;
     get_map_size(&mapx, &mapy, levelName);
