@@ -51,7 +51,7 @@ bool handle_end_user_input(int keyInput, bool* showStart)
     }
 }
 
-int currenttime;        //wird gebraucht für Kommunikation zwischen display_highscore und add highscore
+int currenttime;        //communication between display_highscore & add highscore
 
 bool add_highscore(int score,char* highscorefilename)
 {
@@ -76,7 +76,7 @@ bool add_highscore(int score,char* highscorefilename)
             fprintf(fp, "%d", score);
             fclose(fp);
             newhighscore = true;
-            //return;
+            
         }else
         {
             perror("Could not open file");
@@ -85,7 +85,7 @@ bool add_highscore(int score,char* highscorefilename)
     return newhighscore;
 }
 
-void display_highscore(bool newhighscore, bool isWin, char* highscorefilename) //notiz für John: kannst du nicht so einfach in ui.c packen weil currenttime kommuniziert zwischen beiden :)
+void display_highscore(bool newhighscore, bool isWin, char* highscorefilename) 
 {
     FILE* fp = fopen(highscorefilename,"r");
     if(fp == NULL)
@@ -138,9 +138,9 @@ void get_level_path(int level, char* levelPath, char* highscorePath)
     }
 }
 
-//------- time ---- mit chat gemacht
+//------- time ---- (made with chatgpt)
 
-struct timespec start, end;
+struct timespec start, end; 
 
 
 void init_time()
