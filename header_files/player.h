@@ -12,7 +12,7 @@ typedef struct {
     short color;
 } Player;
 
-bool draw_charakter(Player *player); // Zeichnet den Charakter
+bool draw_charakter(Player *player);
 bool handle_input(Player *player, int input);
 bool new_player_location_check(Player* player, char* current);
 void key_check(char* chartToCheck);

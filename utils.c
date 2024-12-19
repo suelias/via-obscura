@@ -1,4 +1,4 @@
-#define _POSIX_C_SOURCE 199309L //for Timer
+#define _POSIX_C_SOURCE 199309L //for timer
 #include <ncurses.h>
 #include <time.h>
 #include "header_files/utils.h"
@@ -182,10 +182,10 @@ bool is_border_hit(char* current)
 
 bool esc_game(int inputKey)
 {
-    if(inputKey == KEY_END)
+    if(inputKey == 27)          // 27 equals ESC-button
     {
         game_end();  
-        return true;       
+        return true;
     }
     return false;
 }

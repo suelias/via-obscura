@@ -110,7 +110,7 @@ int main()
         showStart = true;
 
         bool selectionMade = false;
-        while (!selectionMade)
+       while(!selectionMade)
         {
             inputKey = getch();
             if(inputKey!= ERR)

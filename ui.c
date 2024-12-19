@@ -133,7 +133,7 @@ bool check_start_size(int levelAmount)
     if(maxX <25 || maxY < levelAmount*2-1)
     {
         game_end();
-        printf("\n\nERROR: Terminal too small!!!\n\n");
+        printf("\n\nERROR: Terminal too small!\n\n");
         return false;
     }else
     {
@@ -159,7 +159,7 @@ void print_end_screen(bool winCheck)
     
     FILE* fp = fopen(documentName, "r");    
 
-    if(fp == NULL)                      //for error checking
+    if(fp == NULL)                                  //for error checking
     {                    
         mvprintw(0, 0, "Error: Could not open file %s", documentName);
         refresh();

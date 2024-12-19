@@ -14,8 +14,8 @@ typedef struct
     short color;
 }Keys;
 
-void game_setup(); // Bereitet das Terminal für das Spiel vor
-void game_end(); // Beendet das Spiel und stellt das Terminal wieder her
-void draw_Game(int *startX, int *startY, char* levname); // Zeichnet das Spielfeld
+void game_setup(); 
+void game_end(); 
+void draw_Game(int *startX, int *startY, char* levname); /
 
 #endif // GAME_H
