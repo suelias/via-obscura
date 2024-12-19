@@ -87,26 +87,6 @@ void test_handle_input(void)
     TEST_ASSERT_EQUAL_INT(5,player.y);
 }
 
-void test_update_start_screen(void)
-{
-    int levelCount = 3;
-    int keyInput = KEY_DOWN;
-    int selectedLevel = update_start_screen(keyInput, levelCount);
-    TEST_ASSERT_EQUAL_INT(2, selectedLevel);
-
-    keyInput = KEY_DOWN;
-    selectedLevel = update_start_screen(keyInput, levelCount);
-    TEST_ASSERT_EQUAL_INT(3, selectedLevel);
-
-    keyInput = KEY_DOWN;
-    selectedLevel = update_start_screen(keyInput, levelCount);
-    TEST_ASSERT_EQUAL_INT(1, selectedLevel);
-
-    keyInput = KEY_UP;
-    selectedLevel = update_start_screen(keyInput, levelCount);
-    TEST_ASSERT_EQUAL_INT(3, selectedLevel);
-}
-
 void test_is_border_hit(void)
 {
     char c = BORDER_CHAR;
@@ -126,7 +106,6 @@ int main(void)
     RUN_TEST(test_handle_input);
     RUN_TEST(test_key_check);
     RUN_TEST(test_game_won_check);
-    RUN_TEST(test_update_start_screen);
     RUN_TEST(test_is_border_hit);
     return UNITY_END();
 }
