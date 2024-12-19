@@ -16,6 +16,6 @@ typedef struct
 
 void game_setup(); 
 void game_end(); 
-void draw_Game(int *startX, int *startY, char* levname); 
+
 
 #endif // GAME_H
