@@ -1,14 +1,14 @@
 #include <ncurses.h>
 #include "header_files/ui.h"
 #include "header_files/player.h"
-#include "header_files/game.h"      //enthält char definitionen
+#include "header_files/game.h"     
 
 
 
 
-int keyCount = 0;                       //global variable for *
-bool gameWon = false;                   //also global variable
-int inputCopy;                          //copy of input that we also know the KeyInput in draw charakter 
+int keyCount = 0;                      
+bool gameWon = false;                   
+int inputCopy;                                              //copy of input, necessary for set_player_back()
 
 bool draw_charakter(Player *player) 
 {
@@ -33,7 +33,7 @@ bool handle_input(Player *player, int input)
 {
     inputCopy = input;
     move(player->y, player->x); 
-    addch(' ');                     //delete old playerchar 
+    addch(' ');                                                 //delete old player char 
 
     if(is_valid_move(input))        
     {
@@ -62,7 +62,7 @@ bool handle_input(Player *player, int input)
 
 void key_check(char* charToCheck)
 {
-    if(*charToCheck == KEY_CHAR)                         //true -> key collected
+    if(*charToCheck == KEY_CHAR)                        
         {
             keyCount--;
         }
@@ -78,7 +78,7 @@ void game_won_check(char* charToCheck)
 
 void set_player_back(Player* player)
 {
-    int y = player->y;                          //Finish_char got deleted in handle_input so draw it again
+    int y = player->y;                          //finish char got deleted in handle_input so draw it again
     int x = player->x;
             
 
@@ -108,10 +108,10 @@ void set_player_back(Player* player)
 
 bool new_player_location_check(Player* player, char* current)
 {
-    key_check(current);                              //keyCount update
+    key_check(current);                              
     game_won_check(current);
 
-    if(*current == FINISH_CHAR && keyCount != 0)     //does player try to go in finish while not collected all keys?
+    if(*current == FINISH_CHAR && keyCount != 0)     
     {
         set_player_back(player);
         return false;

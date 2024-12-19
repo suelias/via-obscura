@@ -1,11 +1,9 @@
-//----------------------LIBRARYS---------------------------------------
-
 #include <stdio.h>
-#include <ncurses.h>                            //used for interface interaction and input
-                                                //include interface of main-functions
-#include <stdlib.h>                             // standard C-bib
+#include <ncurses.h>                            
+                                                
+#include <stdlib.h>                            
 #include <signal.h>
-#include <string.h>                             //manupulation of chars and strings
+#include <string.h>                             
 
 #include <unistd.h>
 #include "unity/unity.h"
@@ -68,7 +66,7 @@ void test_game_won_check(void)
     TEST_ASSERT_EQUAL_INT(true,gameWon);
 }
 
-void test_handle_input(void) // tests if player coordinates gets updated correctly
+void test_handle_input(void) 
 {
     Player player = {5,5,'@',COLOR_GREEN};
 

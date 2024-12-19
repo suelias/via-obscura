@@ -8,7 +8,7 @@ void get_map_size(int* x, int* y, char* filename)
 {
     FILE* fp =fopen(filename, "r");    
 
-    if(fp == NULL)       //Errorcheck
+    if(fp == NULL)                                          //checking for error
     {
         return;
     }
@@ -38,24 +38,24 @@ void get_map_size(int* x, int* y, char* filename)
 void draw_map(int *startX, int *startY, char* levName) 
 {
     clear();
-    keyCount = 0;                       //map is printed new so set keycount back to 0 and count new
+    keyCount = 0;                      
 
     FILE* fp = fopen(levName, "r");     
 
-    if(fp == NULL)                      //Errorcheck
+    if(fp == NULL)                      
     {                    
         mvprintw(0, 0, "Error: Could not open file %s", levName);
         refresh();
         return;
     }
                                         
-    int mapsizex, mapsizey;
-    get_map_size(&mapsizex, &mapsizey, levName);
-    int terminalsizex, terminalsizey; 
-    get_terminal_size_center(&terminalsizex, &terminalsizey);
+    int mapSizeX, mapSizeY;
+    get_map_size(&mapSizeX, &mapSizeY, levName);
+    int terminalSizeX, terminalSizeY; 
+    get_terminal_size_center(&terminalSizeX, &terminalSizeY);
      
 
-    if(mapsizex == -1 || mapsizey == -1)    //Errorcheck
+    if(mapSizeX == -1 || mapSizeY == -1)    
     {
         mvprintw(0,0,"Error: Could not get map size");
         refresh();
@@ -65,8 +65,8 @@ void draw_map(int *startX, int *startY, char* levName)
 
 
     char current;
-    int row = (int)((terminalsizey)-mapsizey/2);    //startvalues to CENTER map
-    int column = (int)((terminalsizex)-mapsizex/2); 
+    int row = (int)((terminalSizeY)-mapSizeY/2);            //centers map
+    int column = (int)((terminalSizeX)-mapSizeX/2); 
     bool foundStart = false; 
     
 
@@ -75,20 +75,26 @@ void draw_map(int *startX, int *startY, char* levName)
         if(current == '\n') 
         {                           
             row++;
-            column = (int)((terminalsizex)-mapsizex/2);   //column set to startvalue after \n
+            column = (int)((terminalSizeX)-mapSizeX/2);     //column set to startvalue after \n
         } else 
         {
             
             if(!foundStart && current == START_POSITION_CHAR)
             {
-                *startX = column;   //if startposition found: set player coords
-                *startY = row;
+                *startX = column;                          //if startposition found: set player coords
+                *startY = row;  
                 foundStart = true;  
             } 
+            if(current == '#')
+            {   
+                mvprintw(row, column++, "%c", current); 
+            }
+            else 
+            {
+                column++;
+            }
 
-            mvprintw(row, column++, "%c", current); 
-
-            if(current != '#')         //go back to the position an print the special char again in color
+            if(current != '#')                              //change the color of special chars
             {
                 set_color(COLOR_MAGENTA);
                 move(row, column-1);        
@@ -116,18 +122,18 @@ void draw_map(int *startX, int *startY, char* levName)
     refresh();
 }
 
-bool error_check(char* levelName)   //is terminal big enough?
+bool is_terminal_big_enough(char* levelName)                       
 {
-    int mapx, mapy;
-    get_map_size(&mapx, &mapy, levelName);
+    int mapX, mapY;
+    get_map_size(&mapX, &mapY, levelName);
 
-    int terminalx, terminaly;
-    get_terminal_size_center(&terminalx, &terminaly);
+    int terminalX, terminalY;
+    get_terminal_size_center(&terminalX, &terminalY);
 
-    terminalx*=2;       //because we got just center value 
-    terminaly*=2;
+    terminalX*=2;                                       
+    terminalY*=2;
 
-    if(mapx <=terminalx && mapy <= terminaly)
+    if(mapX <=terminalX && mapY <= terminalY)
     {
         return true;
     }

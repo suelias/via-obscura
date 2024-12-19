@@ -26,7 +26,7 @@ int main()
     while(true)
     {
         //------------- Startscreen ------------
-        if(showStart)                               //skip startscreen if replay level
+        if(showStart)                               
         {   
             if(!check_start_size(levelAmount))
             {
@@ -35,7 +35,7 @@ int main()
             print_start_screen(levelAmount);
             int selectedLevel;
 
-            while(true)                             //startscreen keycheck loop
+            while(true)                             //startscreen loop
             {
                 inputKey = getch();
                 if(inputKey != ERR)
@@ -63,7 +63,7 @@ int main()
         draw_map(&player.x,&player.y,levelPath);   
         draw_charakter(&player);
         
-        if(!error_check(levelPath))                 //check terminal = big enough?
+        if(!is_terminal_big_enough(levelPath))                 
         {
             break;
         }
@@ -72,7 +72,7 @@ int main()
         bool isBorderHit = false;
         init_time();
 
-        while(!gameWon)                             //gamescreen keycheckup loop
+        while(!gameWon)                             //gamescreen loop
         {
             print_time();
 
@@ -104,7 +104,7 @@ int main()
         print_end_screen(gameWon);
         display_highscore(newHighscore, gameWon, highscorePath);
 
-        usleep((int)1000000);                           //dump-user-protection
+        usleep((int)1000000);                           //prevent inputs from ending the end screen too early
 
         gameWon = false;                            
         showStart = true;

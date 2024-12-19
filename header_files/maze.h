@@ -3,6 +3,6 @@
 
 void get_map_size(int* x, int* y, char* filename);
 void draw_map(int *startX, int *startY, char* levName);
-bool error_check(char* levelName);
+bool is_terminal_big_enough(char* levelName);
 
 #endif // MAZE_H

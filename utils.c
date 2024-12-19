@@ -51,7 +51,7 @@ bool handle_end_user_input(int keyInput, bool* showStart)
     }
 }
 
-int currenttime;        //communication between display_highscore & add highscore
+int currenttime;                                                    
 
 bool add_highscore(int score,char* highscorefilename)
 {
@@ -182,7 +182,7 @@ bool is_border_hit(char* current)
 
 bool esc_game(int inputKey)
 {
-    if(inputKey == 27)          // 27 equals ESC-button
+    if(inputKey == 27)                  //27 equals ESC-button
     {
         game_end();  
         return true;

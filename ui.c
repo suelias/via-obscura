@@ -9,34 +9,34 @@
 
 
 
-void print_at_hight(char* Text, int ycoord, int xpos, bool animation)    //xpos == -1 -> centerd
+void print_at_hight(char* text, int yCoord, int xPos, bool animation)    
 {                                                               
-    int terminalsizex, terminalsizey;
-    get_terminal_size_center(&terminalsizex, &terminalsizey);
-    char* current = Text;                                             
-    int xcoord;                                                      
+    int terminalSizeX, terminalSizeY;
+    get_terminal_size_center(&terminalSizeX, &terminalSizeY);
+    char* current = text;                                             
+    int xCoord;                                                      
 
-    if(xpos == -1)                                              //if -1 then centerd
+    if(xPos == -1)                                              //if -1 then centerd
     {
-        int textLength = 0;                                      //get textLength 
+        int textLength = 0;                                      
         while (*current != '\0')                                      
         {
             textLength++;
             current++;
         }
-        xcoord = (int)(terminalsizex-textLength/2);     
+        xCoord = (int)(terminalSizeX-textLength/2);     
 
-    }else if (xpos > 0 && xpos <terminalsizex*2)             
+    }else if (xPos > 0 && xPos <terminalSizeX*2)             
     {
-        xcoord = xpos;
+        xCoord = xPos;
     }else                                                       
     {
         return;
     }
     
 
-    move(ycoord,xcoord);                                                  
-    current = Text;                                             
+    move(yCoord,xCoord);                                                  
+    current = text;                                             
     while (*current != '\0') 
     {
         addch(*current);                                         
@@ -50,7 +50,7 @@ void print_at_hight(char* Text, int ycoord, int xpos, bool animation)    //xpos 
     }
 }
 
-int selectedLevel;  //init global var
+int selectedLevel;  
 
 void print_start_screen(int amountLevel)
 {
@@ -84,42 +84,42 @@ int update_start_screen(int keyInput, int levelCount)
     int terminalsizex, terminalsizey;
     get_terminal_size_center(&terminalsizex, &terminalsizey);
 
-    int ycoord = terminalsizey+2*(selectedLevel-1); //translate level into y coord
+    int yCoord = terminalsizey+2*(selectedLevel-1);                                  //translate level into y coord
 
     if(keyInput == KEY_UP || keyInput == KEY_DOWN)
     {
-        move(ycoord,terminalsizex-4);
+        move(yCoord,terminalsizex-4);
         addch(' ');
-        move(ycoord,terminalsizex+4);
+        move(yCoord,terminalsizex+4);
         addch(' ');
         switch (keyInput)
         {
         case KEY_UP:
-            ycoord -= 2;
+            yCoord -= 2;
             break;
         case KEY_DOWN:
-            ycoord += 2;
+            yCoord += 2;
             break;
         default:
             break;
         }
-        if(ycoord<terminalsizey)            //wraps selection at edges
+        if(yCoord<terminalsizey)                                                       
         {
-            ycoord = terminalsizey + 2*(levelCount-1);
+            yCoord = terminalsizey + 2*(levelCount-1);
         }
-        if(ycoord>terminalsizey + 2*(levelCount-1))
+        if(yCoord>terminalsizey + 2*(levelCount-1))
         {
-            ycoord = terminalsizey;
+            yCoord = terminalsizey;
         }
         
         set_color(COLOR_YELLOW);
-        move(ycoord,terminalsizex-4);
+        move(yCoord,terminalsizex-4);
         addch('>');
-        move(ycoord,terminalsizex+4);
+        move(yCoord,terminalsizex+4);
         addch('<');
         reset_color();
         refresh();
-        selectedLevel = (ycoord-terminalsizey)/2+1;
+        selectedLevel = (yCoord-terminalsizey)/2+1;
         return selectedLevel;
     }
     return selectedLevel;
