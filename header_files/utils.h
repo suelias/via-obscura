@@ -21,6 +21,8 @@ void init_time();
 int get_time();
 bool is_border_hit(char* current);
 void get_level_path(int level, char* levelPath, char* highscorePath);
+bool esc_game(int inputKey);
+
 
 
 

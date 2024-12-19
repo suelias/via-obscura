@@ -18,16 +18,21 @@ int main()
     Player player = {0, 0, '@', COLOR_GREEN}; 
     Keys keys = {keyCount, COLOR_YELLOW};
     int inputKey;                                   
-    char highscorefile[20];                       
-    char levelName[20];                             //stores level path
+    char highscorePath[30];                       
+    char levelPath[30];                             
     int levelAmount = 3;
+
+    
 
     while(gameRunning)
     {
         //------------- Startscreen ------------
-        
-        if(showStart)                               //skip show startscreen if we want to replay level
+        if(showStart)                               //skip startscreen if replay level
         {   
+            if(!check_start_size(levelAmount))
+            {
+                return 0;
+            }
             print_start_screen(levelAmount);
             int selectedLevel;
 
@@ -38,22 +43,28 @@ int main()
                 {
                     selectedLevel = update_start_screen(inputKey, levelAmount);
                 }
-                if (inputKey == '\n')
+                if(inputKey == '\n')
                 {
                     break;
                 }
-                usleep((int)10000);                 //just for performance that the cpu gets some vacation
+
+                if(esc_game(inputKey))
+                {        
+                    return 0;
+                }
+
+                usleep((int)10000);                 
             }                 
-            get_level_path(selectedLevel, levelName, highscorefile);
+            get_level_path(selectedLevel, levelPath, highscorePath);
         }
 
         //----------- Gamescreen ----------------
 
         bool newHighscore = false;
-        draw_map(&player.x,&player.y,levelName);   
+        draw_map(&player.x,&player.y,levelPath);   
         draw_charakter(&player);
         
-        if(!error_check(levelName))                 //checks if terminal is big enough to print map
+        if(!error_check(levelPath))                 //check terminal = big enough?
         {
             break;
         }
@@ -75,21 +86,26 @@ int main()
                 {
                     break;
                 }
+
+                if(esc_game(inputKey))
+                {        
+                    return 0;
+                }
             }
            
-            usleep((int)10000);                     //just for performance
+            usleep((int)10000);                     
         }
         if(gameWon)                                
         {
-            newHighscore = add_highscore(get_time(),highscorefile);
+            newHighscore = add_highscore(get_time(),highscorePath);
         }
 
         //------------- EndScreen ------------
 
         print_end_screen(gameWon);
-        display_highscore(newHighscore, gameWon, highscorefile);
+        display_highscore(newHighscore, gameWon, highscorePath);
 
-        usleep((int)1000000);                           //dumpuserprotection
+        usleep((int)1000000);                           //dump-user-protection
 
         gameWon = false;                            
         showStart = true;
@@ -101,8 +117,13 @@ int main()
             if(inputKey!= ERR)
             {
                 selectionMade = handle_end_user_input(inputKey, &showStart, &gameRunning);
+                
+                if(esc_game(inputKey))
+                {        
+                    return 0;
+                }
             }
-            usleep((int)10000);                     //just for performance
+            usleep((int)10000);                     
         }
     }
     game_end();         

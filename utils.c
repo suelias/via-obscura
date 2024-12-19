@@ -3,6 +3,7 @@
 #include <time.h>
 #include "header_files/utils.h"
 #include "header_files/ui.h"
+#include "header_files/game.h"
 #include <string.h>
 
 
@@ -179,6 +180,16 @@ bool is_border_hit(char* current)
     if(*current == BORDER_CHAR)
     {
         return true;
+    }
+    return false;
+}
+
+bool esc_game(int inputKey)
+{
+    if(inputKey == KEY_END)
+    {
+        game_end();  
+        return true;       
     }
     return false;
 }

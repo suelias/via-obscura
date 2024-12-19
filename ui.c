@@ -4,6 +4,7 @@
 #include "header_files/ui.h"
 #include "header_files/utils.h"
 #include "header_files/maze.h" 
+#include "header_files/game.h" 
 
 
 
@@ -124,7 +125,21 @@ int update_start_screen(int keyInput, int levelCount)
     return selectedLevel;
 }
 
+bool check_start_size(int levelAmount)
+{
+    int maxX, maxY;
+    get_terminal_size_center(&maxX,&maxY);
 
+    if(maxX <25 || maxY < levelAmount*2-1)
+    {
+        game_end();
+        printf("\n\nERROR: Terminal too small!!!\n\n");
+        return false;
+    }else
+    {
+        return true;
+    }
+}
 
 void print_end_screen(bool winCheck) 
 {

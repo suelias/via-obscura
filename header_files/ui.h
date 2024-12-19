@@ -8,6 +8,6 @@ void print_end_screen(bool winCheck);
 void print_start_screen(int amountLevel);
 int update_start_screen(int keyInput, int levelCount);
 void get_level_path(int level, char* levelPath, char* highscorePath);
-
+bool check_start_size(int levelAmount);
 
 #endif // UI_H
