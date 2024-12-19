@@ -4,9 +4,9 @@
 #include "header_files/player.h"
 
 
-void get_map_size(int* x, int* y, char* filename)
+void get_map_size(int* x, int* y, char* fileName)
 {
-    FILE* fp =fopen(filename, "r");    
+    FILE* fp =fopen(fileName, "r");    
 
     if(fp == NULL)                                          //checking for error
     {
