@@ -182,7 +182,7 @@ bool is_border_hit(char* current)
 
 bool esc_game(int inputKey)
 {
-    if(inputKey == KEY_END)
+    if(inputKey == 27)      //27 --> esc-button
     {
         game_end();  
         return true;       
