@@ -34,8 +34,8 @@ test: test_functions.o unity.o player.o maze.o ui.o game.o utils.o
 	gcc test_functions.o unity.o player.o maze.o ui.o game.o utils.o -o test_main -Iheader_files -lncurses
 	./test_main
 
-test_functions.o: test_Functions.c header_files/utils.h
-	gcc -c test_Functions.c -o test_functions.o -Iheader_files
+test_functions.o: test_functions.c header_files/utils.h
+	gcc -c test_functions.c -o test_functions.o -Iheader_files
 
 unity.o: unity/unity.c unity/unity.h
 	gcc -c unity/unity.c -o unity.o -Iunity

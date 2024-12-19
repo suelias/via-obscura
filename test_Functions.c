@@ -17,8 +17,8 @@ void tearDown(void){}
 
 void test_get_level_path(void)
 {
-    char levelName[20];
-    char highscorepath[20];
+    char levelName[30];
+    char highscorepath[30];
 
     get_level_path(1,levelName,highscorepath);
     TEST_ASSERT_EQUAL_STRING(LEVEL_1_PATH,levelName);

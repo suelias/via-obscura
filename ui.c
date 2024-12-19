@@ -26,7 +26,7 @@ void print_at_hight(char* Text, int ycoord, int xpos, bool animation)    //xpos 
         }
         xcoord = (int)(terminalsizex-textLength/2);     
 
-    }else if (xpos > 0 && xpos <terminalsizex*2)             //Errorcheck
+    }else if (xpos > 0 && xpos <terminalsizex*2)             
     {
         xcoord = xpos;
     }else                                                       
@@ -159,7 +159,7 @@ void print_end_screen(bool winCheck)
     
     FILE* fp = fopen(documentName, "r");    
 
-    if(fp == NULL)                      //Errorcheck
+    if(fp == NULL)                      //for error checking
     {                    
         mvprintw(0, 0, "Error: Could not open file %s", documentName);
         refresh();
@@ -196,7 +196,7 @@ void print_end_screen(bool winCheck)
     print_at_hight("press any key to return to start", (int)(3*terminalSizeY/2)+2,-1,true);       
 }
 
-//------------------------change Color-------------------------------------------
+//------------------------change color-------------------------------------------
 
 void set_color(short color)
 {
@@ -246,4 +246,3 @@ void reset_color()
     attroff(COLOR_PAIR(7));                
 }
 
-//---------------------------

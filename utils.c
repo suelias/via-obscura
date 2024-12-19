@@ -1,4 +1,4 @@
-#define _POSIX_C_SOURCE 199309L //mit chat gemacht
+#define _POSIX_C_SOURCE 199309L //for Timer
 #include <ncurses.h>
 #include <time.h>
 #include "header_files/utils.h"
@@ -138,7 +138,7 @@ void get_level_path(int level, char* levelPath, char* highscorePath)
     }
 }
 
-//------- time ---- (made with chatgpt)
+//------------ timer ----------------------
 
 struct timespec start, end; 
 
