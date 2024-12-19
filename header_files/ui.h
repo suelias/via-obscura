@@ -1,7 +1,7 @@
 #ifndef UI_H
 #define UI_H
 
-void print_at_hight(char* Text, int higth, int xpos, bool animation); 
+void print_at_hight(char* text, int higth, int xPos, bool animation); 
 void set_color(short color);
 void reset_color();
 void print_end_screen(bool winCheck);
