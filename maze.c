@@ -8,14 +8,14 @@ void get_map_size(int* x, int* y, char* filename)
 {
     FILE* fp =fopen(filename, "r");    
 
-    if(fp == NULL)                        
+    if(fp == NULL)       //Errorcheck
     {
         return;
     }
 
     int xmax=0, ymax=1;
 
-    char current;   //fgetc keeps jumping on every call, so it only called once per run and stored
+    char current;   
 
     while((current= fgetc(fp))!='\n')                  
     {
@@ -40,7 +40,7 @@ void draw_map(int *startX, int *startY, char* levName)
     clear();
     keyCount = 0;                       //map is printed new so set keycount back to 0 and count new
 
-    FILE* fp = fopen(levName, "r");     //open file and READ ("r")
+    FILE* fp = fopen(levName, "r");     
 
     if(fp == NULL)                      //Errorcheck
     {                    
@@ -95,7 +95,7 @@ void draw_map(int *startX, int *startY, char* levName)
                 addch(current);
                 reset_color();
             }
-            if(current == KEY_CHAR)         //go back to the position an print the special char again in color
+            if(current == KEY_CHAR)         
             {
                 keyCount++;
                 set_color(KEY_COLOR);

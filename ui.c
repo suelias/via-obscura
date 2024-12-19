@@ -9,16 +9,16 @@
 
 
 
-void print_at_hight(char* Text, int ycoord, int xpos, bool animation)   //animation ==> boolean (1=true) | y = ycoords | Text = text u wanna print
-{                                                               //xpos = xpos of print but if xpos == -1 than print in the center of the terminal
+void print_at_hight(char* Text, int ycoord, int xpos, bool animation)    //xpos == -1 -> centerd
+{                                                               
     int terminalsizex, terminalsizey;
     get_terminal_size_center(&terminalsizex, &terminalsizey);
-    char* current = Text;                                             //c is initialized extra so that it can be moved and set back to text
+    char* current = Text;                                             
     int xcoord;                                                      
 
-    if(xpos == -1)                                              //if -1 then it should be printed in the middle of the terminal
+    if(xpos == -1)                                              //if -1 then centerd
     {
-        int textLength = 0;                                      //We count all the chars to determine at which point we have to start 
+        int textLength = 0;                                      //get textLength 
         while (*current != '\0')                                      
         {
             textLength++;
@@ -36,13 +36,13 @@ void print_at_hight(char* Text, int ycoord, int xpos, bool animation)   //animat
     
 
     move(ycoord,xcoord);                                                  
-    current = Text;                                             //c set back to the first char
+    current = Text;                                             
     while (*current != '\0') 
     {
         addch(*current);                                         
         current++;                                              
 
-        if(animation)                                        //if "animationmode" is true --> drawing effect
+        if(animation)                                        
         {
             usleep((int)(30000));                               
         }
@@ -50,7 +50,7 @@ void print_at_hight(char* Text, int ycoord, int xpos, bool animation)   //animat
     }
 }
 
-int selectedLevel = 1;  //muss in print start screen wieder auf eins gesetzt werden
+int selectedLevel;  //init global var
 
 void print_start_screen(int amountLevel)
 {
@@ -59,18 +59,18 @@ void print_start_screen(int amountLevel)
     get_terminal_size_center(&terminalsizex, &terminalsizey);
     clear();
     set_color(COLOR_MAGENTA);
-    print_at_hight("Via Obscura - Der dunkle Weg",(int)terminalsizey/2,-1,true);    //print in thr center (but y just 1/4 down) and with animation Title
+    print_at_hight("Via Obscura - Der dunkle Weg",(int)terminalsizey/2,-1,true);    // -1 = print centered
     reset_color();
 
     int ycenter = terminalsizey;
-    for(int i = 0; i<amountLevel; i++)                                    //print the 3 Level selections on start screen
+    for(int i = 0; i<amountLevel; i++)            
     {
         char c[17];
         sprintf(c,"Level %d",i+1);
         print_at_hight(c,(ycenter + i*2),-1,false);
         usleep(300000);
     }
-    set_color(COLOR_YELLOW);                                    //print yellow arrows
+    set_color(COLOR_YELLOW);                                    
     move(terminalsizey,terminalsizex-4);
     addch('>');
     move(terminalsizey,terminalsizex+4);
@@ -84,7 +84,7 @@ int update_start_screen(int keyInput, int levelCount)
     int terminalsizex, terminalsizey;
     get_terminal_size_center(&terminalsizex, &terminalsizey);
 
-    int ycoord = terminalsizey+2*(selectedLevel-1);
+    int ycoord = terminalsizey+2*(selectedLevel-1); //translate level into y coord
 
     if(keyInput == KEY_UP || keyInput == KEY_DOWN)
     {
@@ -103,7 +103,7 @@ int update_start_screen(int keyInput, int levelCount)
         default:
             break;
         }
-        if(ycoord<terminalsizey)
+        if(ycoord<terminalsizey)            //wraps selection at edges
         {
             ycoord = terminalsizey + 2*(levelCount-1);
         }
@@ -144,8 +144,8 @@ bool check_start_size(int levelAmount)
 void print_end_screen(bool winCheck) 
 {
     clear();
-    int terminalsizex, terminalsizey;
-    get_terminal_size_center(&terminalsizex, &terminalsizey);
+    int terminalSizeX, terminalSizeY;
+    get_terminal_size_center(&terminalSizeX, &terminalSizeY);
 
     char documentName[50];
 
@@ -157,7 +157,7 @@ void print_end_screen(bool winCheck)
         strcpy(documentName,GAMEOVER_PATH);
     }
     
-    FILE* fp = fopen(documentName, "r");     //open file and READ ("r")
+    FILE* fp = fopen(documentName, "r");    
 
     if(fp == NULL)                      //Errorcheck
     {                    
@@ -166,14 +166,14 @@ void print_end_screen(bool winCheck)
         return;
     }
                                         
-    int mapsizex, mapsizey;
-    get_map_size(&mapsizex, &mapsizey, documentName);
+    int mapSizeX, mapSizeY;
+    get_map_size(&mapSizeX, &mapSizeY, documentName);
 
     
 
     
-    int row = (int)((terminalsizey)-mapsizey/2);    //startvalues to CENTER map
-    int column = (int)((terminalsizex)-mapsizex/2); 
+    int row = (int)((terminalSizeY)-mapSizeY/2);    //startvalues to CENTER map
+    int column = (int)((terminalSizeX)-mapSizeX/2); 
     
 
     char current;
@@ -185,15 +185,15 @@ void print_end_screen(bool winCheck)
         if(current == '\n') 
         {                           
             row++;
-            column = (int)((terminalsizex)-mapsizex/2);   //column set to startvalue after \n
+            column = (int)((terminalSizeX)-mapSizeX/2);   //column set to startvalue after \n
         } else 
         {
             mvprintw(row, column++, "%c", current); 
         }
     }
     reset_color();
-    print_at_hight("press <ENTER> to restart",(int)3*terminalsizey/2,-1,true); 
-    print_at_hight("press any key to return to start", (int)(3*terminalsizey/2)+2,-1,true);       
+    print_at_hight("press <ENTER> to restart",(int)3*terminalSizeY/2,-1,true); 
+    print_at_hight("press any key to return to start", (int)(3*terminalSizeY/2)+2,-1,true);       
 }
 
 //------------------------change Color-------------------------------------------
@@ -235,7 +235,7 @@ void set_color(short color)
     }
 }
 
-void reset_color()                           //turns color-attribut off
+void reset_color()                           
 {
     attroff(COLOR_PAIR(1));
     attroff(COLOR_PAIR(2));

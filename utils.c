@@ -37,16 +37,12 @@ int is_valid_move(int input)
     }
 }
 
-bool handle_end_user_input(int keyInput, bool* showStart, bool* gameRunning)
+bool handle_end_user_input(int keyInput, bool* showStart)
 {
     switch (keyInput)
     {
         case '\n':
             *showStart = false;
-            return true;
-            break;
-        case 27:
-            *gameRunning = false;
             return true;
             break;
         default:

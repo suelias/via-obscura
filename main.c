@@ -13,7 +13,6 @@
 int main()
 {
     game_setup();
-    bool gameRunning = true;
     bool showStart = true;
     Player player = {0, 0, '@', COLOR_GREEN}; 
     Keys keys = {keyCount, COLOR_YELLOW};
@@ -24,7 +23,7 @@ int main()
 
     
 
-    while(gameRunning)
+    while(true)
     {
         //------------- Startscreen ------------
         if(showStart)                               //skip startscreen if replay level
@@ -116,7 +115,7 @@ int main()
             inputKey = getch();
             if(inputKey!= ERR)
             {
-                selectionMade = handle_end_user_input(inputKey, &showStart, &gameRunning);
+                selectionMade = handle_end_user_input(inputKey, &showStart);
                 
                 if(esc_game(inputKey))
                 {        

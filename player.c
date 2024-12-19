@@ -19,7 +19,7 @@ bool draw_charakter(Player *player)
     {
         return false;                                   
     }
-    else if(new_player_location_check(player, &current))     //only false if user wants to go to finish without collecting all keys 
+    else if(new_player_location_check(player, &current))     //false if user wants to go to finish without collecting all keys 
     {
         set_color(player->color);
         addch(player->symbol);
@@ -33,9 +33,9 @@ bool handle_input(Player *player, int input)
 {
     inputCopy = input;
     move(player->y, player->x); 
-    addch(' ');                     //delete playerchar at old position
+    addch(' ');                     //delete old playerchar 
 
-    if(is_valid_move(input))        //validcheck nicht mehr in der main also nicht löschen Johannes!!
+    if(is_valid_move(input))        
     {
         switch (input)
         {
@@ -82,28 +82,28 @@ void set_player_back(Player* player)
     int x = player->x;
             
 
-            switch (inputCopy)                          //reverse input to send player back to old position
-            {
-            case KEY_UP:
-                inputCopy = KEY_DOWN;
-                break;
-            case KEY_DOWN:
-                inputCopy = KEY_UP;
-                break;
-                case KEY_LEFT:
-                inputCopy = KEY_RIGHT;
-                break;
-                case KEY_RIGHT:
-                inputCopy = KEY_LEFT;
-                break;
-            default:
-                break;
-            }
-            handle_input(player, inputCopy);
-            move(y,x);      
-            set_color(FINISH_COLOR);
-            addch(FINISH_CHAR);
-            reset_color();
+    switch (inputCopy)                          //reverse input to send player back to old position
+    {
+        case KEY_UP:
+            inputCopy = KEY_DOWN;
+            break;
+        case KEY_DOWN:
+            inputCopy = KEY_UP;
+            break;
+        case KEY_LEFT:
+            inputCopy = KEY_RIGHT;
+            break;
+        case KEY_RIGHT:
+            inputCopy = KEY_LEFT;
+            break;
+        default:
+            break;
+    }
+    handle_input(player, inputCopy);
+    move(y,x);      
+    set_color(FINISH_COLOR);
+    addch(FINISH_CHAR);
+    reset_color();
 }
 
 bool new_player_location_check(Player* player, char* current)
