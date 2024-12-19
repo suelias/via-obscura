@@ -51,65 +51,65 @@ bool handle_end_user_input(int keyInput, bool* showStart)
     }
 }
 
-int currenttime;                                                    
+int currentTime;                                                    
 
-bool add_highscore(int score,char* highscorefilename)
+bool add_highscore(int score,char* highscoreFileName)
 {
-    FILE* fp = fopen(highscorefilename,"r");
-    int current_highscore = 1e9;
-    bool newhighscore = false;
-    currenttime = score;
+    FILE* fp = fopen(highscoreFileName,"r");
+    int currentHighscore = 1e9;
+    bool newHighscore = false;
+    currentTime = score;
     if(fp != NULL)
     {
-        if(fscanf(fp,"%d", &current_highscore) != 1)
+        if(fscanf(fp,"%d", &currentHighscore) != 1)
         {
-            current_highscore = 1e9;
+            currentHighscore = 1e9;
         }
         fclose(fp);
     }
 
-    if(score < current_highscore)
+    if(score < currentHighscore)
     {
-        fp = fopen(highscorefilename, "w");
+        fp = fopen(highscoreFileName, "w");
         if(fp != NULL)
         {
             fprintf(fp, "%d", score);
             fclose(fp);
-            newhighscore = true;
+            newHighscore = true;
             
         }else
         {
             perror("Could not open file");
         }   
     }    
-    return newhighscore;
+    return newHighscore;
 }
 
-void display_highscore(bool newhighscore, bool isWin, char* highscorefilename) 
+void display_highscore(bool newHighscore, bool isWin, char* highscoreFileName) 
 {
-    FILE* fp = fopen(highscorefilename,"r");
+    FILE* fp = fopen(highscoreFileName,"r");
     if(fp == NULL)
     {
         perror("Could not open file");
         return;
     }
-    int highscoresek;
-    if(fscanf(fp,"%d", &highscoresek) != 1)
+    int highscoreSek;
+    if(fscanf(fp,"%d", &highscoreSek) != 1)
     {
-        highscoresek = -1;
+        highscoreSek = -1;
     }
-    if(newhighscore)
+    if(newHighscore)
     {
         set_color(COLOR_RED);
-        mvprintw(1,1,"new Highscore: %02d:%02d", (int)highscoresek/60,highscoresek%60);
+        mvprintw(1,1,"new Highscore: %02d:%02d", (int)highscoreSek/60,highscoreSek%60);
         reset_color();
     } else
     {
-        mvprintw(1,1,"Highscore: %02d:%02d", (int)highscoresek/60,highscoresek%60);
+        mvprintw(1,1,"Highscore: %02d:%02d", (int)highscoreSek/60,highscoreSek%60);
     }
     if(isWin)
     {
-        mvprintw(2,1,"your time: %02d:%02d", (int)currenttime/60,currenttime%60);
+        mvprintw(2,1,"your time: %02d:%02d", (int)currentTime/60,currentTime%60);
     }
     fclose(fp);
     refresh();
@@ -153,8 +153,8 @@ void print_time()
     clock_gettime(CLOCK_MONOTONIC, &end);
 
     long seconds = end.tv_sec - start.tv_sec;
-    long nanoseconds = end.tv_nsec - start.tv_nsec;
-    double elapsed = seconds + nanoseconds * 1e-9;
+    long nanoSeconds = end.tv_nsec - start.tv_nsec;
+    double elapsed = seconds + nanoSeconds * 1e-9;
     
     int min = (int)(elapsed/60);
     int sek = (int)elapsed % 60;

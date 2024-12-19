@@ -55,25 +55,25 @@ int selectedLevel;
 void print_start_screen(int amountLevel)
 {
     selectedLevel = 1;
-    int terminalsizex, terminalsizey;
-    get_terminal_size_center(&terminalsizex, &terminalsizey);
+    int terminalSizeX, terminalSizeY;
+    get_terminal_size_center(&terminalSizeX, &terminalSizeY);
     clear();
     set_color(COLOR_MAGENTA);
-    print_at_hight("Via Obscura - Der dunkle Weg",(int)terminalsizey/2,-1,true);    // -1 = print centered
+    print_at_hight("Via Obscura - Der dunkle Weg",(int)terminalSizeY/2,-1,true);    // -1 = print centered
     reset_color();
 
-    int ycenter = terminalsizey;
+    int yCenter = terminalSizeY;
     for(int i = 0; i<amountLevel; i++)            
     {
         char c[17];
         sprintf(c,"Level %d",i+1);
-        print_at_hight(c,(ycenter + i*2),-1,false);
+        print_at_hight(c,(yCenter + i*2),-1,false);
         usleep(300000);
     }
     set_color(COLOR_YELLOW);                                    
-    move(terminalsizey,terminalsizex-4);
+    move(terminalSizeY,terminalSizeX-4);
     addch('>');
-    move(terminalsizey,terminalsizex+4);
+    move(terminalSizeY,terminalSizeX+4);
     addch('<');
     reset_color();
     refresh();
@@ -81,16 +81,16 @@ void print_start_screen(int amountLevel)
 
 int update_start_screen(int keyInput, int levelCount)
 {
-    int terminalsizex, terminalsizey;
-    get_terminal_size_center(&terminalsizex, &terminalsizey);
+    int terminalSizeX, terminalSizeY;
+    get_terminal_size_center(&terminalSizeX, &terminalSizeY);
 
-    int yCoord = terminalsizey+2*(selectedLevel-1);                                  //translate level into y coord
+    int yCoord = terminalSizeY+2*(selectedLevel-1);                                  //translate level into y coord
 
     if(keyInput == KEY_UP || keyInput == KEY_DOWN)
     {
-        move(yCoord,terminalsizex-4);
+        move(yCoord,terminalSizeX-4);
         addch(' ');
-        move(yCoord,terminalsizex+4);
+        move(yCoord,terminalSizeX+4);
         addch(' ');
         switch (keyInput)
         {
@@ -103,23 +103,23 @@ int update_start_screen(int keyInput, int levelCount)
         default:
             break;
         }
-        if(yCoord<terminalsizey)                                                       
+        if(yCoord<terminalSizeY)                                                       
         {
-            yCoord = terminalsizey + 2*(levelCount-1);
+            yCoord = terminalSizeY + 2*(levelCount-1);
         }
-        if(yCoord>terminalsizey + 2*(levelCount-1))
+        if(yCoord>terminalSizeY + 2*(levelCount-1))
         {
-            yCoord = terminalsizey;
+            yCoord = terminalSizeY;
         }
         
         set_color(COLOR_YELLOW);
-        move(yCoord,terminalsizex-4);
+        move(yCoord,terminalSizeX-4);
         addch('>');
-        move(yCoord,terminalsizex+4);
+        move(yCoord,terminalSizeX+4);
         addch('<');
         reset_color();
         refresh();
-        selectedLevel = (yCoord-terminalsizey)/2+1;
+        selectedLevel = (yCoord-terminalSizeY)/2+1;
         return selectedLevel;
     }
     return selectedLevel;

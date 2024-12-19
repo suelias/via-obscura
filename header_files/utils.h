@@ -14,8 +14,8 @@
 void get_terminal_size_center(int* x, int* y);
 int is_valid_move(int input);
 bool handle_end_user_input(int keyInput, bool* showStart);
-bool add_highscore(int score, char* highscorepath);
-void display_highscore(bool newhighscore, bool isWin, char* highscorefilename);
+bool add_highscore(int score, char* highscorePath);
+void display_highscore(bool newHighscore, bool isWin, char* highscoreFileName);
 void print_time();
 void init_time();
 int get_time();

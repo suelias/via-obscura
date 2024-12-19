@@ -16,19 +16,19 @@ void tearDown(void){}
 void test_get_level_path(void)
 {
     char levelName[30];
-    char highscorepath[30];
+    char highscorePath[30];
 
-    get_level_path(1,levelName,highscorepath);
+    get_level_path(1,levelName,highscorePath);
     TEST_ASSERT_EQUAL_STRING(LEVEL_1_PATH,levelName);
-    TEST_ASSERT_EQUAL_STRING(HIGHSCORE_1_PATH,highscorepath);
+    TEST_ASSERT_EQUAL_STRING(HIGHSCORE_1_PATH,highscorePath);
 
-    get_level_path(2,levelName,highscorepath);
+    get_level_path(2,levelName,highscorePath);
     TEST_ASSERT_EQUAL_STRING(LEVEL_2_PATH,levelName);
-    TEST_ASSERT_EQUAL_STRING(HIGHSCORE_2_PATH,highscorepath);
+    TEST_ASSERT_EQUAL_STRING(HIGHSCORE_2_PATH,highscorePath);
 
-    get_level_path(3,levelName,highscorepath);
+    get_level_path(3,levelName,highscorePath);
     TEST_ASSERT_EQUAL_STRING(LEVEL_3_PATH,levelName);
-    TEST_ASSERT_EQUAL_STRING(HIGHSCORE_3_PATH,highscorepath);
+    TEST_ASSERT_EQUAL_STRING(HIGHSCORE_3_PATH,highscorePath);
 }
 
 void test_key_check(void)
@@ -110,12 +110,12 @@ void test_update_start_screen(void)
 void test_is_border_hit(void)
 {
     char c = BORDER_CHAR;
-    bool returnvalue =  is_border_hit(&c);
-    TEST_ASSERT_EQUAL_INT(true, returnvalue);
+    bool returnValue =  is_border_hit(&c);
+    TEST_ASSERT_EQUAL_INT(true, returnValue);
 
     c = KEY_CHAR;
-    returnvalue =  is_border_hit(&c);
-    TEST_ASSERT_EQUAL_INT(false, returnvalue);
+    returnValue =  is_border_hit(&c);
+    TEST_ASSERT_EQUAL_INT(false, returnValue);
 }
 
 
